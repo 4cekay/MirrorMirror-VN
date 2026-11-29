@@ -1,4 +1,4 @@
-# Initialization 
+﻿# Initialization 
 init python:
     princess_name = "Posh Voice"
     doll_name = "Childish Voice"
@@ -28,12 +28,12 @@ init python:
     princess_mode = False
 
 # Player Character Setup
-define mc = Character("[player_name]")
+define mc = Character("[player_name]", who_font="fonts/Leander.ttf")
 
 # Story Characters Setup
-define pr = Character("[princess_name]")
-define td = Character ("[doll_name]")
-define ch = Character ("[cat_name]")
+define pr = Character("[princess_name]", who_font="fonts/Cintarini.ttf")
+define td = Character ("[doll_name]", who_font="fonts/Buttons.ttf")
+define ch = Character ("[cat_name]", who_font="fonts/Marching Brush.otf")
 
 # Assets Setup
 image shot cat_food = Transform("/beginning_scenes/shot cat_food.png", xsize=1920, ysize=1080)
