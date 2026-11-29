@@ -28,15 +28,20 @@ init python:
     princess_mode = False
 
 # Player Character Setup
-define mc = Character("[player_name]")
+define mc = Character("[player_name]", who_font="fonts/Leander.ttf")
 
 # Story Characters Setup
-define pr = Character("[princess_name]")
-define td = Character ("[doll_name]")
-define ch = Character ("[cat_name]")
+define pr = Character("[princess_name]", who_font="fonts/Cintarini.ttf")
+define td = Character ("[doll_name]", who_font="fonts/Buttons.ttf")
+define ch = Character ("[cat_name]", who_font="fonts/Marching Brush.otf")
 
 # Assets Setup
 image shot cat_food = Transform("/beginning_scenes/shot cat_food.png", xsize=1920, ysize=1080)
+image shot cat_flashback = Transform("/beginning_scenes/shot cat_flashback.png", xsize=1920, ysize=1080)
+image shot cat_chase_flashback = Transform("/beginning_scenes/shot cat_chase_flashback.png", xsize=1920, ysize=1080)
+image shot gwen_squeeze_flashback = Transform("/beginning_scenes/shot gwen_squeeze_flashback.png", xsize=1920, ysize=1080)
+image shot wonderland_transition_flashback = Transform("/beginning_scenes/shot wonderland_transition_flashback.png", xsize=1920, ysize=1080)
+
 image bg street_blurry = Transform("/backgrounds/bg street_blurry.png", xsize=1920, ysize=1080)
 
 image bg blue_wonderland_dark = Transform("/backgrounds/bg blue_wonderland_dark.png", xsize=1920, ysize=1080)
@@ -787,7 +792,7 @@ label meeting_charlie_5:
     mc "No! Nothing was your fault, buddy, not ever."
     mc "I'm just glad to be here with you again."
 
-    scene bg wonderland with dissolve
+    show bg wonderland with dissolve
     "You finally notice the colourful world surrounding you both once more."
 
     mc "Wherever {i}here{/i} even is, haha."
@@ -797,14 +802,128 @@ label meeting_charlie_5:
     "His expression is somber in a way you had yet to see."
 
     ch "That's just the thing."
-    ch "You can't be here with me, [player_name]."
 
-    "You shake your head, shooting down his negativity right away."
+    menu:
+        ch "You can't be here with me, [player_name]."
 
-    mc "I'm literally right here, Charlie."
-    mc "And now that we're together again, I'm not leaving your side if I can help it!"
+        "How could you say that to me?": # pained, grief-absorbed response
+            $ charlie_bad_1 = True
 
-    show charlie neutral
+            show bg wonderland_dark with dissolve
+            
+            mc "Don't you know how devastated I was to lose you?"
+            mc "I was so lonely, I could barely leave my bed when I woke up and remembered that you were gone!"
+            mc "It's like you want to break my heart all over again..."
+
+            ch "[player_name], that's not it, and you know it."
+            
+            show charlie neutral with flash_charlie
+            mc "Do I?!"
+
+            ch "...!"
+
+            mc "I missed you like crazy, Charles."
+            mc "I know you missed me too!"
+            mc "And now that we're together again, I'm not leaving your side if I can help it!"
+
+            pass
+
+        "I'm already here, though.": # copium response, still some hints of pragmatism
+            show bg wonderland_dark with dissolve
+
+            mc "I'm literally right here, Charlie."
+            mc "For better or for worse, something led me here."
+            mc "And I'm pretty sure that \"something\" was you! "
+
+            show charlie shy with dissolve
+
+            ch "No..."
+            ch "I didn't— I mean, that couldn't have been me."
+            ch "Even if it somehow was, I'd never intend on leading you to a place like this."
+
+            "You scoff incredulously, gesturing to the world of colour around you."
+            
+            mc "You mean to a literal fairytale land?"
+            mc "There are worse places to be on a Wednesday morning, if you ask me!"
+
+            ch "That's not what I mean."
+
+            "You shake your head, shooting down his negativity."
+
+            mc "I don't know how this all works, or why it happened,"
+            mc "but what I {i}do{/i} know, is that I have my best friend back."
+
+            ch "[player_name]..."
+
+            mc "So I'm not gonna waste any more of this precious time."
+            mc "Come on, let's go see what the rest of this place has to offer!"
+
+            pass
+
+        "Aren't you happy to see me, too?": # sentimental, potentially unhealthy response
+            show bg wonderland_dark with dissolve
+
+            "You can't help your voice breaking as you look at Charlie with pleading eyes."
+
+            mc "I've been so lonely without you, y'know that, Charles?"
+            
+            show charlie neutral with dissolve
+            
+            mc "Everyone's always so busy, but the one thing I was always sure of?"
+            mc "It was that I could come back home to you, {w}\nsitting in your spot by the window, waiting for me."
+            mc "I have no one to talk to, nothing on the foot of my bed when I wake up."
+
+            show charlie shy with dissolve 
+
+            mc "I can't even look at our pictures anymore!"
+            
+            "You wipe furiously at the tears rolling down your face as you try to get ahold of yourself."
+
+            menu:
+                "Isn't it lonely here without me?":
+                    mc "I know this place is basically Wonderland, but surely you've missed me too..."
+                    mc "Don't you miss curling up by my feet while I watch trashy T.V.? Or knocking over all the things on my desk?"
+
+                    ch "..."
+                    ch "Of course I miss you, [player_name]."
+                    ch "But that doesn't change the reality of things."
+
+                    "You shake your head, taking a resolute breath."
+
+                    mc "As far as I'm concerned, the current reality of things is that you're here, and I'm here."
+                    mc "I don't really care where we are, Charlie!"
+                    mc "As long as we're together, I can be happy, I promise."
+                    mc "So I'm not leave you alone again!"
+
+                    pass
+
+                "Maybe I don't belong here, but neither do you!":
+                    $ charlie_bad_1 = True
+
+                    show charlie angry with dissolve
+                    ch "You're {i}really{/i} not listening, [player_name]!"
+
+                    mc "Listening to what?!"
+                    mc "To you telling me to leave after I'd just gotten you back?!"
+                    mc "Do you really think I could just turn my back on you?"
+
+                    show charlie shy with dissolve
+
+                    ch "...{w=0.85}It's not about turning your back on anyone, [player_name]."
+                    ch "This isn't real, it can't be."
+
+                    mc "It looks pretty real to me!"
+                    mc "And lemme tell you, I'm still aching from the fall I took when the world {i}dropped me{/i} face-flat into this place."
+                    mc "So, y'know what?"
+
+                    show charlie neutral with dissolve
+
+                    mc "I'm done arguing."
+                    mc "I'm just gonna show you what a real good time we can have in a place like this instead!"
+
+                    pass
+
+    show charlie neutral_one_hand with dissolve 
 
     ch "Huh? No, I—"
 
@@ -2115,10 +2234,174 @@ label teddy_route_8:
 
     return
 
-
-
 label charlie_route_8:
-    "Are you sure?"
+    
+    scene bg blue_wonderland with fade
+
+    "You proceed in the direction you saw Charlie retreat to, treading carefully to avoid stirring up a ruckus and alerting him."
+
+    "After some sneaking about, you catch a vague glimpse of a familiar pointy-eared hood sticking out from behind a fluorescent bush."
+
+    show bg blue_wonderland_dark
+    show charlie neutral_hood
+    with dissolve
+
+    mc "(Charlie...!)"
+
+    hide charlie with dissolve 
+    "Holding your breath, you tip-toe up to the bush and crouch down before it."
+
+    mc "...{w=0.75}Charlie?"
+    "You speak gently, before reaching forward to rustle the bush just enough to get his attention."
+
+    ch "!!!"
+    show charlie angry with flash_charlie
+        
+    "The figure behind the bush screeches in surprise, springing out from behind to land behind you with a hiss."
+    hide charlie with dissolve
+    
+    mc "Sorry!"
+
+    "Charlie's face softens upon recognizing you, retracting his defensive stance to curl up within himself."
+    
+    show charlie shy with dissolve
+
+    ch "[player_name], I thought I told you to leave this place..."
+
+    "You sigh. It's not as if you were given any reason to expect a different response, but a part of you had hoped regardless."
+
+    mc "I couldn't just leave you here!"
+    mc "Where did you go earlier, anyway?"
+
+    "Charlie's brows furrow as he mutters under his breath."
+
+    ch "{i}She really doesn't listen...{/i}"
+ 
+    ch "[player_name], you don't need to worry about me. Please worry about yourself first."
+    ch "You need to get out of here."
+    ch "I'll be fine."
+
+    "You blink at him, confused."
+    "His words make so little sense to you, they may as well go in one ear, and out the other."
+
+    mc "What’re you talking about, Charlie?"
+    mc "We {i}just{/i} met again. Can't we just explore this place a little more?"
+    mc "It’s so much better than back home, don't you think?"
+
+
+
+
+#Ch “No Gwen, we have to get you out of here now.”
+
+#“You frown, why does Charlie keep telling you to leave?”
+
+#Mc “Come on, I just got here and it’s the first time the world has felt so bright in ages.”
+
+#ch “Stop Gwen, you’re not supposed to be here, this isn’t a place for you”
+
+#Mc “STOP SAYING THAT! I don’t know how I got here, but YOU’RE here and that’s all I really care about. I’ve been so lonely without you Charlie… but the moment I see you, you’re just trying to push me away.”
+
+#Ch “Oh Gwen… I’m sorry I left you…but you need to go home.”
+
+#“Your vision blurs as hot tears streak down your face”
+
+#Mc “Do you remember when I first found you in the cardboard box? You were just a little kitten back then. I miss having you around Charlie… I just want to be with you again… is that too much to ask?”
+
+#“Charlie reaches out and puts his hand on your shoulder”
+
+#Ch “I’m sorry Gwen… but we can’t be together anymore, you need to let go.”
+
+#Mc “How could I just let go? Everything reminds me of you, and I’m constantly questioning if there was something I could’ve done differently”
+
+#Ch “No Gwen, you did so much for me already. You gave me my name, and my home.”
+
+#Mc “But this place looks so nice, I can escape from my problems and be with you, and the others I met.”
+
+#Ch “Gwen that’s not true. This place is not paradise, it’s not real. You’re meant to be in the real world, living.”
+
+#Mc “I don’t even know how I got here, let alone how to get out. Can’t I just stay with you? I don’t know how to live life without you, without my only friend.“
+
+#Ch “I know Gwen… I know you're sad but it was my time.”
+
+#“You try to take a breath, feeling a sharp pang in your chest.”
+
+#Mc “I know… I’m just so lost… how am I supposed to just not be sad after losing you?”
+
+#Ch “It’s okay Gwen, you don’t have to figure it out right away. It’s okay to be sad and grieve, but you need to eventually move on.”
+
+#Mc “I just want more time with you, It feels like we never got to say goodbye.”
+
+#Ch “Oh Gwen, I’m so grateful that you found me that day when I was a kitten. You were the light in my life, you gave me a new life full of love.”
+
+#Mc “Living is so hard Charlie. Look at me, I’m pathetic.”
+
+#Ch “Don’t say that. You were my world… but your world doesn’t end with me.”
+
+#“You look into Charlie’s eyes, the same eyes you missed greeting you every day.”
+
+#Mc “I miss you Charlie.”
+
+#Ch “I know Gwen, I miss you too. But it’s not safe here.”
+
+#Mc “what about you…? What’s gonna happen to you?”
+
+#“The corners of Charlie’s eyes crinkle with a warm gaze on you.”
+
+#Ch “Don’t worry about me Gwen, I’ll be alright. I’ll always be with you in your heart. You’ve done a great job taking care of me,  you need to take care of yourself too.”
+
+#Mc “I don’t know how I’m gonna do this Charlie… but I trust you.”
+
+#“You can’t stop the tears streaming down your face and your uneven breaths. Charlie reaches out and embraces you.”
+
+#Ch “You’re doing great Gwen, I know it. I’ll be watching over you, take care.”
+
+#Mc “Bye Charlie… I’ll miss you.”
+
+#Ch “Goodbye Gwen.”
+
+#   scene bg shot_charliefade
+#with fade
+#	Show text “SFX: SHIMMERING”
+
+#“You feel a force pulling the two of you apart. You look up at Charlie and his reassuring grin one last time as he begins to disintegrate into sparkles. The world around you begins to dim as you look down at your own hands that have begun to disintegrate.”
+
+#scene bg blue_wonderland_broken
+#show text "SFX: GLASS SHATTERING"
+
+#“Everything around you shatters into darkness.” 
+
+#cene bg shot_endingtransition
+#With fade
+#show text "SFX: SHIMMERING?”
+
+#“A bright light calls out as stars soar around you.”
+
+#scene bg shot_gwenasleep
+
+#“One side of your face feels warm as you’re greeted by ringing in your ears. That was not a good sleep was it? You open your eyes, squinting from the sunlight hitting your eyes.”
+
+#scene bg shot_gwenawake
+
+#“You lay there for a while, realizing that your pillow is damp. Oh how you miss Charlie.”
+
+#“You can’t lie here forever, that’s not what Charlie would want.”
+
+#scene bg ending_bedroom
+
+#“Glass is scattered across the floor and your mirror is shattered on the other side of the room. You look at yourself in the mirror, a crack going above your grown out blonde.”
+
+#“(I’ve been meaning to cut my hair for a while…) you pick up a shard of glass and give yourself an impromptu haircut.”
+
+#scene bg ending_bedroom
+#Show gwen haircut
+#Show text “SFX: HAIR CUTTING (TANGLED VIBE)
+
+#“Your foot nudges Charlie’s old food bowl when you try to walk across the room. With a deep breath, you pick it up and put it away for the first time in a year.”
+
+#scene bg shot_catfood_empty
+
+#“You glance up at the photo of you and Charlie perched on the windowsill with a smile before stepping out of your bedroom.”
+
 
 
     return
