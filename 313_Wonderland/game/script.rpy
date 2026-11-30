@@ -167,6 +167,8 @@ label start:
     window hide Dissolve(.2)
 
     jump morning_rush_1
+
+
     
 label morning_rush_1:
     # 1: Morning Rush
@@ -522,7 +524,7 @@ label alley_chase_3:
     # [SQUEEZING THROUGH TIGHT WALL]
     show text "SFX: SQUEEZING THROUGH TIGHT WALL" 
 
-    mc "You're really giving me a tough time here, huh, Charles?"
+    mc "You're really giving me a tough time here, huh, Charlie?"
     mc "(At least I'm no stranger to things going sideways...)"
 
     "You continue struggling towards what you hope is an end to this passageway."

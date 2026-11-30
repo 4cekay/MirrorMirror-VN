@@ -81,8 +81,7 @@ style frame:
 screen say(who, what):
 
     if who is None:
-        window:
-            id "window"
+        frame:
             style "narration"
             text what id "what" style "narration_text"
     else:
@@ -106,7 +105,7 @@ init python:
 style window is default
 style say_label is default
 style say_dialogue is default
-style say_thought is narration_text
+style say_thought is say_dialogue
 
 
 style window:
@@ -237,7 +236,7 @@ screen quick_menu():
     ## Ensure this appears on top of other screens.
     zorder 100
 
-    if quick_menu:
+    if quick_menu and not is_narrator:
 
         vbox:
             style_prefix "quick"
@@ -536,7 +535,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    #background "gui/overlay/game_menu.png"
+    background "gui/overlay/game_menu.png"
 
 style game_menu_navigation_frame:
     xsize 420
@@ -557,14 +556,13 @@ style game_menu_side:
     spacing 15
 
 style game_menu_label:
-    xalign 0.12
+    xpos 75
     ysize 180
 
 style game_menu_label_text:
-    size 48
+    size 75
     color gui.accent_color
-    yalign 1.5
-    bold True
+    yalign 0.5
 
 style return_button:
     xpos gui.navigation_xpos
@@ -696,7 +694,7 @@ screen settings():
     use game_menu(_("Settings"), scroll="viewport"):
 
         vbox:
-            yalign 1.0
+            
             hbox:
                 box_wrap True
 
@@ -900,14 +898,7 @@ screen history():
 
         style_prefix "history"
 
-
-        for idx, h in enumerate(_history_list):
-
-            if idx > 0 and _history_list[idx - 1].who != h.who:
-                add "gui/history_screen/history_divider.png":
-                        xsize 1200
-                        xalign 0.5
-                        yalign 0.2
+        for h in _history_list:
 
             window:
 
@@ -1191,13 +1182,6 @@ screen confirm(message, yes_action, no_action):
 
     ## Right-click and escape answer "no".
     key "game_menu" action no_action
-
-
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
     background Frame("gui/popups/quit_window.png", gui.confirm_frame_borders, tile=gui.frame_tile)

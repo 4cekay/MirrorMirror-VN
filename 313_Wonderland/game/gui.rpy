@@ -135,7 +135,7 @@ define gui.dialogue_text_xalign = 0.0
 ## NARRATION
 define gui.narration_ypos = 0.25
 
-define gui.narration_text_width = 1200
+define gui.narration_width = 1150
 define gui.narration_text_xpos = 0.5
 define gui.narration_text_xalign = 0.5
 
@@ -183,10 +183,7 @@ define gui.radio_button_borders = Borders(27, 6, 6, 6)
 
 define gui.check_button_borders = Borders(27, 6, 6, 6)
 
-define gui.confirm_prompt_text_size = 29
-
 define gui.confirm_button_text_xalign = 0.5
-define gui.confirm_button_text_color = "#140c0c"
 
 define gui.page_button_borders = Borders(15, 6, 15, 6)
 
@@ -285,7 +282,7 @@ define gui.main_menu_text_xalign = 1.0
 define gui.frame_borders = Borders(6, 6, 6, 6)
 
 ## The frame that is used as part of the confirm screen.
-define gui.confirm_frame_borders = Borders(60, 60, 60, 60, 35, 35, 35, 35)
+define gui.confirm_frame_borders = Borders(60, 60, 60, 60)
 
 ## The frame that is used as part of the skip screen.
 define gui.skip_frame_borders = Borders(24, 8, 75, 8)
