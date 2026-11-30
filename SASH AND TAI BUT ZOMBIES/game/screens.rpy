@@ -97,8 +97,19 @@ style frame:
 
 screen say(who, what):
 
+<<<<<<< Updated upstream:SASH AND TAI BUT ZOMBIES/game/screens.rpy
     window:
         id "window"
+=======
+    if who is None:
+        window:
+            id "window"
+            style "narration"
+            text what id "what" style "narration_text"
+    else:
+        window:
+            id "window"
+>>>>>>> Stashed changes:313_Wonderland/game/screens.rpy
 
         if who is not None:
 
@@ -123,7 +134,7 @@ init python:
 style window is default
 style say_label is default
 style say_dialogue is default
-style say_thought is say_dialogue
+style say_thought is narration_text
 
 style namebox is default
 style namebox_label is say_label
@@ -161,6 +172,18 @@ style say_dialogue:
 
     adjust_spacing False
 
+<<<<<<< Updated upstream:SASH AND TAI BUT ZOMBIES/game/screens.rpy
+=======
+style narration_text:
+    properties gui.text_properties("narration")
+
+    xalign gui.narration_text_xalign
+    text_align gui.narration_text_xalign
+    xsize gui.narration_text_width
+    yalign 0.65
+
+
+>>>>>>> Stashed changes:313_Wonderland/game/screens.rpy
 ## Input screen ################################################################
 ##
 ## This screen is used to display renpy.input. The prompt parameter is used to
@@ -313,6 +336,7 @@ screen navigation():
 
         if _in_replay:
 
+<<<<<<< Updated upstream:SASH AND TAI BUT ZOMBIES/game/screens.rpy
             textbutton _("End Replay") action EndReplay(confirm=True)
 
         elif not main_menu:
@@ -332,6 +356,17 @@ screen navigation():
             ## Web.
             textbutton _("Quit") action Quit(confirm=not main_menu)
 
+=======
+    if main_menu and renpy.variant("pc"):
+        if not renpy.get_screen("load") and not renpy.get_screen("save") and not renpy.get_screen("settings"):
+            textbutton _("Quit") action Quit(confirm=True)
+
+    textbutton _("Settings") action ShowMenu("settings")
+
+    if not main_menu:
+        textbutton _("Title Screen") action MainMenu(confirm=True)
+
+>>>>>>> Stashed changes:313_Wonderland/game/screens.rpy
 
 style navigation_button is gui_button
 style navigation_button_text is gui_button_text
@@ -503,7 +538,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
+    #background "gui/overlay/game_menu.png"
 
 style game_menu_navigation_frame:
     xsize 420
@@ -524,13 +559,14 @@ style game_menu_side:
     spacing 15
 
 style game_menu_label:
-    xpos 75
+    xalign 0.12
     ysize 180
 
 style game_menu_label_text:
-    size 75
+    size 48
     color gui.accent_color
-    yalign 0.5
+    yalign 1.5
+    bold True
 
 style return_button:
     xpos gui.navigation_xpos
@@ -901,7 +937,14 @@ screen history():
 
         style_prefix "history"
 
-        for h in _history_list:
+
+        for idx, h in enumerate(_history_list):
+
+            if idx > 0 and _history_list[idx - 1].who != h.who:
+                add "gui/history_screen/history_divider.png":
+                        xsize 1200
+                        xalign 0.5
+                        yalign 0.2
 
             window:
 
@@ -1150,10 +1193,18 @@ screen confirm(message, yes_action, no_action):
 
     ## Ensure other screens do not get input while this screen is displayed.
     modal True
-
     zorder 200
-
     style_prefix "confirm"
+
+    python:
+        if message == "Are you sure you want to quit?":
+            message = gui.QUIT_PROMPT
+        elif message == "Are you sure you want to overwrite your save?":
+            message = gui.OVERWRITE_PROMPT
+        elif message == "Loading will lose unsaved progress.\nAre you sure you want to do this?":
+            message = gui.LOADING_PROMPT
+        elif message == "Are you sure you want to return to the main menu?\nThis will lose unsaved progress.":
+            message = gui.MENU_PROMPT
 
     add "gui/overlay/confirm.png"
 
@@ -1186,20 +1237,25 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Frame("gui/popups/quit_window.png", gui.confirm_frame_borders, tile=gui.frame_tile)
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
 
 style confirm_prompt_text:
+    size gui.confirm_prompt_text_size
     textalign 0.5
     layout "subtitle"
+    color "#140908"
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
+    hover_size 32
+    hover_color "#320f0f"
+    hover_bold True
 
 
 ## Skip indicator screen #######################################################
