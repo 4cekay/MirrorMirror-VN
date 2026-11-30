@@ -1,45 +1,180 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/script.rpy", line 790, in script
-    show charlie neutral with dissolve
-FileNotFoundError: Couldn't find file 'gui/window_icon.png'.
+  File "game/script.rpy", line 1625, in script
+    "PLEASE click carefully, we don't have all day."
+Exception: ui.interact called with non-empty widget/layer stack. Did you forget a ui.close() somewhere?
+Stack was <Layer: 'transient'>
+<Many: <renpy.display.layout.Fixed object at 0x0000000009794380>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000033d1d370>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d70a840>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d765430>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d70b4a0>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d769490>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d76d5b0>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d769820>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7dfc80>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7685c0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa80bd70>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7df440>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8083e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83d3a0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa80baa0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa85a300>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa882600>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa826390>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d768b60>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d76b7d0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83fe90>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7dd940>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa893920>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83f560>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa880140>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8820f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83f620>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83f1d0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa893470>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa88c7a0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8595e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa891bb0>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7a55e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8276e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2d2a50>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2d2780>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8d2120>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2be960>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2bf020>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2be840>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa88f890>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8902f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa891910>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa890a10>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb31a600>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb30f3e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb31b800>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb31a810>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb30d1c0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018642c0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb38e720>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001864c50>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001866d80>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001865fd0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018654f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018c8170>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001864ce0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018a8c80>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001866330>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018c9ee0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018ab8f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d1dc0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018f9b50>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d1010>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d02f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018fa240>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000194d2b0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d0620>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d16a0>>
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/script.rpy", line 790, in script
-    show charlie neutral with dissolve
-  File "renpy/ast.py", line 1588, in execute
-    renpy.exports.with_statement(trans, paired=paired)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/exports/statementexports.py", line 253, in with_statement
-    return renpy.game.interface.do_with(trans, paired, clear=clear)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 1478, in do_with
-    return self.interact(
-           ~~~~~~~~~~~~~^
-        trans_pause=True, suppress_overlay=not renpy.config.overlay_during_with, mouse="with", clear=clear
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/script.rpy", line 1625, in script
+    "PLEASE click carefully, we don't have all day."
+  File "renpy/ast.py", line 2935, in execute
+    Say.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "renpy/ast.py", line 994, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/sayexports.py", line 129, in say
+    who(what, *args, **kwargs)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 1565, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 1220, in do_display
+    display_say(who, what, self.do_show, **display_args)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 902, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/ui.py", line 297, in interact
+    raise Exception(
+    ...<2 lines>...
     )
-    ^
-  File "renpy/display/core.py", line 2117, in interact
-    self.start()
-    ~~~~~~~~~~^^
-  File "renpy/display/core.py", line 918, in start
-    self.post_init()
-    ~~~~~~~~~~~~~~^^
-  File "renpy/display/core.py", line 1001, in post_init
-    self.set_icon()
-    ~~~~~~~~~~~~~^^
-  File "renpy/display/core.py", line 1054, in set_icon
-    with renpy.loader.load(icon, directory="images") as f:
-         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^      
-  File "renpy/loader.py", line 712, in load
-    raise FileNotFoundError("Couldn't find file '%s'." % name)
-FileNotFoundError: Couldn't find file 'gui/window_icon.png'.
+Exception: ui.interact called with non-empty widget/layer stack. Did you forget a ui.close() somewhere?
+Stack was <Layer: 'transient'>
+<Many: <renpy.display.layout.Fixed object at 0x0000000009794380>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000033d1d370>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d70a840>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d765430>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d70b4a0>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d769490>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d76d5b0>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d769820>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7dfc80>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7685c0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa80bd70>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7df440>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8083e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83d3a0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa80baa0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa85a300>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa882600>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa826390>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d768b60>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d76b7d0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83fe90>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7dd940>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa893920>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83f560>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa880140>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8820f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83f620>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa83f1d0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa893470>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa88c7a0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8595e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa891bb0>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000d7a55e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8276e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2d2a50>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2d2780>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8d2120>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2be960>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2bf020>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb2be840>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa88f890>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa8902f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa891910>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000aa890a10>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb31a600>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb30f3e0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb31b800>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb31a810>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb30d1c0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018642c0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000fb38e720>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001864c50>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001866d80>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001865fd0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018654f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018c8170>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001864ce0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018a8c80>>
+<Many: <renpy.display.layout.Fixed object at 0x0000000001866330>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018c9ee0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018ab8f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d1dc0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018f9b50>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d1010>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d02f0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018fa240>>
+<Many: <renpy.display.layout.Fixed object at 0x000000000194d2b0>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d0620>>
+<Many: <renpy.display.layout.Fixed object at 0x00000000018d16a0>>
 
 Windows-11-10.0.26200-SP0 AMD64
 Ren'Py 8.5.3.26051504
 Mirror Mirror 1.0
-Mon Nov 30 05:56:41 2026
+Mon Nov 30 06:04:16 2026
