@@ -1,4 +1,4 @@
-# Initialization 
+# Initialization
 init python:
     princess_name = "Posh Voice"
     doll_name = "Childish Voice"
@@ -27,12 +27,12 @@ init python:
     princess_mode = False
 
 # Player Character Setup
-define mc = Character("[player_name]", who_font="fonts/Leander.ttf")
+define mc = Character("[player_name]", color="#F3DB61")
 
 # Story Characters Setup
-define pr = Character("[princess_name]", who_font="fonts/Cintarini.ttf")
-define td = Character ("[doll_name]", who_font="fonts/Buttons.ttf")
-define ch = Character ("[cat_name]", who_font="fonts/Marching Brush.otf")
+define pr = Character("[princess_name]", color="#EF839E")
+define td = Character ("[doll_name]", color="#2EBDFB")
+define ch = Character ("[cat_name]", color="#D34444")
 
 # Assets Setup
 image shot cat_food = Transform("/beginning_scenes/shot cat_food.png", xsize=1920, ysize=1080)
@@ -84,9 +84,11 @@ image bg ending_bedroom_dark = Transform("/charlie_route/bg ending_bedroom_dark.
 image mc haircut = Transform("/charlie_route/mc haircut.png", xsize=1920, ysize=1080)
 image shot cat_food_empty = Transform("/charlie_route/shot cat_food_empty.png", xsize=1920, ysize=1080)
 image shot picture = Transform("/charlie_route/shot picture.png", xsize=1920, ysize=1080)
+image shot no_picture = Transform("/charlie_route/shot no_picture.png", xsize=1920, ysize=1080)
 
 image bg end_frame_crack = Transform("bg end_frame_crack.png", xsize=1920, ysize=1080)
 image bg end_frame_nocrack = Transform("bg end_frame_nocrack.png", xsize=1920, ysize=1080)
+image ending_text = Transform("gui/misc/ending.png", xsize=550, ysize=475)
 
 
 # Filters / Effects
@@ -119,6 +121,8 @@ transform split_right:
     yalign 1.0
     zoom 0.9
 
+# Sprite Zooms
+
 transform zoom:
     yalign 2
     zoom 1.5
@@ -127,6 +131,22 @@ transform zoom_out:
     xpos 0.25
     ypos 0
     zoom 0.5
+
+# Ending Frame Positioning
+transform ending_text_pos:
+    xanchor 0.5
+    xpos 0.50
+    yalign 1.0
+    ypos 0.6
+    zoom 0.9
+
+transform ending_name_pos:
+    xanchor 0.5
+    xpos 0.50
+    yalign 1.0
+    ypos 0.7
+    zoom 0.9
+
 
 # Startup Sequence
 label start:
@@ -2840,19 +2860,18 @@ label charlie_good_9:
     "You crouch down by the bowl, taking a deep breath at the sight of Charlie's name before picking it up for the first time this year."
 
     show shot cat_food_empty with dissolve
+    pause 1.5
 
-    # ask jenny if i can have the picture-less asset 
+    show shot no_picture with dissolve
     "After putting the bowl away, your eyes land on the empty spot by the windowsill."
-
-    hide shot
-    show black 
-    with dissolve
     "Time seems to slow as your your brain registers the empty space currently occupied by nothing other than sunlight sneaking in through the blinds."
     "You've wiped away the tears by now, but it still feels wrong to see that spot unoccupied."
 
-    show bg ending_bedroom with dissolve 
-
     #SFX: FOOSTEPS
+
+    show bg ending_bedroom with fade 
+
+
     #SFX: HASTILY PICKING SOMETHING UP
     pause 1.0
 
@@ -2862,7 +2881,9 @@ label charlie_good_9:
     #SFX: PUTTING SOMETHING DOWN
 
     pause 0.85
-    show shot picture with fade
+    hide bg
+    show shot picture 
+    with fade
     pause 0.85
 
     mc "There ya go, buddy."
@@ -2874,10 +2895,12 @@ label charlie_good_9:
     pause 2.5
     
     scene bg end_frame_nocrack with fade
+    pause 0.25
+    show ending_text at ending_text_pos with dissolve 
     pause 0.85
-    show text "\"DON'T FORGET ME COME DAYBREAK\"" with dissolve 
+    show text "\"DON'T FORGET ME COME DAYBREAK\"" at ending_name_pos with dissolve 
 
-    "The End{w=1.5}...?"
+    "{w}Thank you for playing."
 
     return
 

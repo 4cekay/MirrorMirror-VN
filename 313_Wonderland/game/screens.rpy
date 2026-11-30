@@ -39,7 +39,6 @@ style label_text is gui_text:
 style prompt_text is gui_text:
     properties gui.text_properties("prompt")
 
-
 style bar:
     ysize gui.bar_size
     left_bar Frame("gui/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
@@ -50,26 +49,10 @@ style vbar:
     top_bar Frame("gui/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
     bottom_bar Frame("gui/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
 
-style scrollbar:
-    ysize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-
 style vscrollbar:
     xsize gui.scrollbar_size
-    base_bar Frame("gui/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-
-style slider:
-    ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/horizontal_[prefix_]thumb.png"
-
-style vslider:
-    xsize gui.slider_size
-    base_bar Frame("gui/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/vertical_[prefix_]thumb.png"
-
+    base_bar Frame("gui/history_screen/scrollbar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
+    thumb Frame("gui/history_screen/scrollposition.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
 
 style frame:
     padding gui.frame_borders.padding
@@ -97,25 +80,24 @@ style frame:
 
 screen say(who, what):
 
-    window:
-        id "window"
+    if who is None:
+        frame:
+            style "narration"
+            text what id "what" style "narration_text"
+    else:
+        window:
+            id "window"
 
-        if who is not None:
+            if len(who.strip()) > 0:
+                window:
+                    id "namebox"
+                    style "char_name"
+                    text who id "who"
 
-            window:
-                id "namebox"
-                style "namebox"
-                text who id "who"
+            text what id "what"
 
-        text what id "what"
-
-
-    ## If there's a side image, display it above the text. Do not display on the
-    ## phone variant - there's no room.
-    if not renpy.variant("small"):
-        add SideImage() xalign 0.0 yalign 1.0
-
-
+    if who is not None:
+        use quick_menu
 ## Make the namebox available for styling through the Character object.
 init python:
     config.character_id_prefixes.append('namebox')
@@ -125,9 +107,6 @@ style say_label is default
 style say_dialogue is default
 style say_thought is say_dialogue
 
-style namebox is default
-style namebox_label is say_label
-
 
 style window:
     xalign 0.5
@@ -135,17 +114,20 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Image(gui.textbox_background, xalign=0.5, yalign=gui.textbox_yalign)
 
-style namebox:
+style char_name:
     xpos gui.name_xpos
     xanchor gui.name_xalign
-    xsize gui.namebox_width
     ypos gui.name_ypos
-    ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
-    padding gui.namebox_borders.padding
+style narration:
+    xalign 0.5
+    xfill True
+    yalign gui.narration_yalign
+    ysize gui.narration_height
+
+    background gui.narration_background
 
 style say_label:
     properties gui.text_properties("name", accent=True)
@@ -161,6 +143,16 @@ style say_dialogue:
 
     adjust_spacing False
 
+style narration_text:
+    properties gui.text_properties("narration")
+
+    xalign 0.5
+    text_align 0.5
+    xsize gui.narration_width
+
+    yalign 0.5
+
+
 ## Input screen ################################################################
 ##
 ## This screen is used to display renpy.input. The prompt parameter is used to
@@ -175,7 +167,6 @@ screen input(prompt):
     style_prefix "input"
 
     window:
-
         vbox:
             xanchor gui.dialogue_text_xalign
             xpos gui.dialogue_xpos
@@ -223,8 +214,14 @@ style choice_vbox:
 
     spacing gui.choice_spacing
 
-style choice_button is default:
-    properties gui.button_properties("choice_button")
+style choice_button:
+    is default
+    xalign 0.5
+    xsize 1711  
+    ysize 114   
+    
+    idle_background Frame("gui/dialogue_box/dialogue_choice_idle.png", 10, 10)
+    hover_background Frame("gui/dialogue_box/dialogue_choice_hover.png", 10, 10)
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
@@ -240,42 +237,84 @@ screen quick_menu():
     ## Ensure this appears on top of other screens.
     zorder 100
 
-    if quick_menu:
+    if quick_menu and not is_narrator:
 
-        hbox:
+        vbox:
             style_prefix "quick"
             style "quick_menu"
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+            imagebutton:
+                style "history_button"
+                auto "/gui/dialogue_box/history_%s.png"
+                action ShowMenu('history')
 
 
-## This code ensures that the quick_menu screen is displayed in-game, whenever
-## the player has not explicitly hidden the interface.
-init python:
-    config.overlay_screens.append("quick_menu")
+            imagebutton:
+                style "skip_button"
+                auto "/gui/dialogue_box/skip_%s.png" 
+                action Skip() alternate Skip(fast=True, confirm=True)
+            
+            if preferences.afm_enable:
+                # AUTO ON: display pause button
+                imagebutton:
+                    style "pause_button"
+                    auto "/gui/dialogue_box/pause_%s.png"
+                    action Preference("auto-forward", "toggle")
+            else:
+                # AUTO OFF: display play button
+                imagebutton:
+                    style "play_button"
+                    auto "gui/dialogue_box/play_%s.png"
+                    action Preference("auto-forward", "toggle")
+            
+            imagebutton:
+                style "save_button"
+                auto "/gui/dialogue_box/save_%s.png"
+                action ShowMenu('save')
 
-default quick_menu = True
+            imagebutton:
+                style "settings_button"
+                auto "/gui/dialogue_box/settings_%s.png" 
+                action ShowMenu('settings')
 
-style quick_menu is hbox
+style quick_menu is vbox
 style quick_button is default
 style quick_button_text is button_text
 
 style quick_menu:
-    xalign 0.5
-    yalign 1.0
+    xalign 0.987
+    yalign 0.94
+
+style history_button:
+    xpos -0.13
+    ypos 0.85
+
+style skip_button:
+    xpos -0.276
+    ypos 0.6499999999999998
+
+style pause_button:
+    xpos -0.41
+    ypos 0.434
+
+style play_button:
+    xpos -0.41
+    ypos 0.434
+
+style save_button:
+    xpos -0.55
+    ypos 0.217
+
+style settings_button:
+    xpos -0.69
 
 style quick_button:
     properties gui.button_properties("quick_button")
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+
+default quick_menu = True
 
 
 ################################################################################
@@ -289,48 +328,48 @@ style quick_button_text:
 
 screen navigation():
 
-    vbox:
-        style_prefix "navigation"
+    variant "pc"
 
-        xpos gui.navigation_xpos
-        yalign 0.5
+    if main_menu and renpy.get_screen("main_menu"):
 
-        spacing gui.navigation_spacing
+        hbox:
+            style_prefix "navigation"
 
-        if main_menu:
+            xpos gui.navigation_xpos
+            yalign 0.73
+            spacing 0
 
-            textbutton _("Start") action Start()
+            use navigation_buttons
 
-        else:
+    else:
+        
+        vbox:
+            style_prefix "navigation"
 
-            textbutton _("History") action ShowMenu("history")
+            xpos 0.07
+            yalign 0.5
+            spacing 35
 
-            textbutton _("Save") action ShowMenu("save")
+            use navigation_buttons
 
-        textbutton _("Load") action ShowMenu("load")
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+screen navigation_buttons():
+    if main_menu:
+        textbutton _("New") action Start()
+    else:
+        textbutton _("History") action ShowMenu("history")
+        textbutton _("Save") action ShowMenu("save")
 
-        if _in_replay:
+    textbutton _("Load") action ShowMenu("load")
 
-            textbutton _("End Replay") action EndReplay(confirm=True)
-
-        elif not main_menu:
-
-            textbutton _("Main Menu") action MainMenu()
-
-        textbutton _("About") action ShowMenu("about")
-
-        if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
-
-            ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
-
-        if renpy.variant("pc"):
-
-            ## The quit button is banned on iOS and unnecessary on Android and
-            ## Web.
+    if main_menu and renpy.variant("pc"):
+        if not renpy.get_screen("load") and not renpy.get_screen("save") and not renpy.get_screen("settings"):
             textbutton _("Quit") action Quit(confirm=not main_menu)
+
+    textbutton _("Settings") action ShowMenu("settings")
+
+    if not main_menu:
+        textbutton _("Title Screen") action MainMenu()
 
 
 style navigation_button is gui_button
@@ -342,6 +381,8 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+
+    
 
 
 ## Main Menu screen ############################################################
@@ -357,24 +398,17 @@ screen main_menu():
 
     add gui.main_menu_background
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    add "gui/menu_logos/title.png":
+        xalign 0.09
+        yalign 0.55
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
+    add "gui/menu_logos/team_logo.png":
+        zoom 0.5
+        xalign 0.26
+        yalign 0.45
+
+    # Use navigation screen contents on top
     use navigation
-
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
 
 
 style main_menu_frame is empty
@@ -387,7 +421,7 @@ style main_menu_frame:
     xsize 420
     yfill True
 
-    background "gui/overlay/main_menu.png"
+    background None
 
 style main_menu_vbox:
     xalign 1.0
@@ -398,9 +432,6 @@ style main_menu_vbox:
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    properties gui.text_properties("title")
 
 style main_menu_version:
     properties gui.text_properties("version")
@@ -475,8 +506,10 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     use navigation
 
-    textbutton _("Return"):
+    textbutton _("Back"):
         style "return_button"
+
+        xalign 0.08
 
         action Return()
 
@@ -538,44 +571,6 @@ style return_button:
     yoffset -45
 
 
-## About screen ################################################################
-##
-## This screen gives credit and copyright information about the game and Ren'Py.
-##
-## There's nothing special about this screen, and hence it also serves as an
-## example of how to make a custom screen.
-
-screen about():
-
-    tag menu
-
-    ## This use statement includes the game_menu screen inside this one. The
-    ## vbox child is then included inside the viewport inside the game_menu
-    ## screen.
-    use game_menu(_("About"), scroll="viewport"):
-
-        style_prefix "about"
-
-        vbox:
-
-            label "[config.name!t]"
-            text _("Version [config.version!t]\n")
-
-            ## gui.about is usually set in options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
-
-            text _("Made with {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
-
-
-style about_label is gui_label
-style about_label_text is gui_label_text
-style about_text is gui_text
-
-style about_label_text:
-    size gui.label_text_size
-
-
 ## Load and Save screens #######################################################
 ##
 ## These screens are responsible for letting the player save the game and load
@@ -589,138 +584,101 @@ screen save():
 
     tag menu
 
-    use file_slots(_("Save"))
+    use file_slots(_("Save Game"))
 
 
 screen load():
 
     tag menu
 
-    use file_slots(_("Load"))
+    use file_slots(_("Load Game"))
 
 
 screen file_slots(title):
-
-    default page_name_value = FilePageNameInputValue(pattern=_("Page {}"), auto=_("Automatic saves"), quick=_("Quick saves"))
 
     use game_menu(title):
 
         fixed:
 
+            label _("PLAYTHROUGHS"):
+                style "slot_page_title"
+
+            viewport id "slot_viewport":
+                area (85, 80, 1000, 600) 
+                mousewheel True
+                draggable True
+                scrollbars None
+
+                $ line_count = gui.file_slot_cols * gui.file_slot_rows
+                
+                grid gui.file_slot_cols 12: # max slots = 12
+                    style_prefix "slot"
+                    xalign 0.0
+                    yalign 0.0
+                    spacing gui.slot_spacing
+
+                    for i in range(gui.file_slot_cols * 12):
+                        $ slot_num = str(i + 1)
+
+                        button:
+                            action FileAction(slot_num)
+
+                            has vbox
+
+                            $ file_time = FileTime(slot_num, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("An adventure yet to begin."))
+
+                            text "[file_time!t]":
+                                style "slot_time_text"
+
+
+                            key "save_delete" action FileDelete(slot_num)
+
+            vbar value YScrollValue("slot_viewport"):
+                xalign 0.9
+                ypos 80
+                ysize 600
+                style "slot_vscrollbar"
+
             ## This ensures the input will get the enter event before any of the
             ## buttons do.
             order_reverse True
 
-            ## The page name, which can be edited by clicking on a button.
-            button:
-                style "page_label"
-
-                key_events True
-                xalign 0.5
-                action page_name_value.Toggle()
-
-                input:
-                    style "page_label_text"
-                    value page_name_value
-
-            ## The grid of file slots.
-            grid gui.file_slot_cols gui.file_slot_rows:
-                style_prefix "slot"
-
-                xalign 0.5
-                yalign 0.5
-
-                spacing gui.slot_spacing
-
-                for i in range(gui.file_slot_cols * gui.file_slot_rows):
-
-                    $ slot = i + 1
-
-                    button:
-                        action FileAction(slot)
-
-                        has vbox
-
-                        add FileScreenshot(slot) xalign 0.5
-
-                        text FileTime(slot, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("empty slot")):
-                            style "slot_time_text"
-
-                        text FileSaveName(slot):
-                            style "slot_name_text"
-
-                        key "save_delete" action FileDelete(slot)
-
-            ## Buttons to access other pages.
-            vbox:
-                style_prefix "page"
-
-                xalign 0.5
-                yalign 1.0
-
-                hbox:
-                    xalign 0.5
-
-                    spacing gui.page_spacing
-
-                    textbutton _("<") action FilePagePrevious()
-                    key "save_page_prev" action FilePagePrevious()
-
-                    if config.has_autosave:
-                        textbutton _("{#auto_page}A") action FilePage("auto")
-
-                    if config.has_quicksave:
-                        textbutton _("{#quick_page}Q") action FilePage("quick")
-
-                    ## range(1, 10) gives the numbers from 1 to 9.
-                    for page in range(1, 10):
-                        textbutton "[page]" action FilePage(page)
-
-                    textbutton _(">") action FilePageNext()
-                    key "save_page_next" action FilePageNext()
-
-                if config.has_sync:
-                    if CurrentScreenName() == "save":
-                        textbutton _("Upload Sync"):
-                            action UploadSync()
-                            xalign 0.5
-                    else:
-                        textbutton _("Download Sync"):
-                            action DownloadSync()
-                            xalign 0.5
-
-
-style page_label is gui_label
-style page_label_text is gui_label_text
-style page_button is gui_button
-style page_button_text is gui_button_text
 
 style slot_button is gui_button
 style slot_button_text is gui_button_text
 style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
 
-style page_label:
-    xpadding 75
-    ypadding 5
-    xalign 0.5
-
-style page_label_text:
-    textalign 0.5
-    layout "subtitle"
-    hover_color gui.hover_color
-
-style page_button:
-    properties gui.button_properties("page_button")
-
-style page_button_text:
-    properties gui.text_properties("page_button")
-
 style slot_button:
     properties gui.button_properties("slot_button")
 
+    idle_background Frame("gui/load_save/save_idle.png", 10, 10)
+    hover_background Frame("gui/load_save/save_hover.png", 10, 10)
+
 style slot_button_text:
     properties gui.text_properties("slot_button")
+
+
+style slot_page_title:
+    xalign 0.35
+    ypos -0.10
+    
+    
+style slot_page_title_text:
+    size 56
+    color gui.text_color
+    font gui.interface_text_font
+    underline True
+
+style slot_time_text:
+    size 32
+    xpos 1.0
+    ypos 2.0
+    xalign 0.5
+
+style slot_vscrollbar:
+    unscrollable "hide"
+
 
 
 ## Preferences screen ##########################################################
@@ -730,14 +688,14 @@ style slot_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#preferences
 
-screen preferences():
+screen settings():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("Settings"), scroll="viewport"):
 
         vbox:
-
+            
             hbox:
                 box_wrap True
 
@@ -745,16 +703,48 @@ screen preferences():
 
                     vbox:
                         style_prefix "radio"
-                        label _("Display")
-                        textbutton _("Window") action Preference("display", "window")
-                        textbutton _("Fullscreen") action Preference("display", "fullscreen")
+                        label _("Display"):
+                            xalign 0.5
+
+                        add "/gui/settings/setting_divider.png":
+                            xalign 0.5
+                            xsize 220
+                            ysize 7
+
+                        textbutton _("Window"):
+                            action [ Preference("display", "window"), Function(renpy.restart_interaction) ]
+                            xalign 0.5
+                            ypos 20
+
+                        textbutton _("Fullscreen"):
+                            action [ Preference("display", "fullscreen"), Function(renpy.restart_interaction) ]
+                            xalign 0.5
+                            ypos 20
 
                 vbox:
                     style_prefix "check"
-                    label _("Skip")
-                    textbutton _("Unseen Text") action Preference("skip", "toggle")
-                    textbutton _("After Choices") action Preference("after choices", "toggle")
-                    textbutton _("Transitions") action InvertSelected(Preference("transitions", "toggle"))
+                    label _("Skip"):
+                        xalign 0.5
+
+                    add "/gui/settings/setting_divider.png":
+                            xalign 0.5
+                            xsize 220
+                            ysize 7
+                    
+                    textbutton _("Unseen Text"):
+                        action Preference("skip", "toggle")
+                        xalign 0.5
+                        ypos 20
+
+                    textbutton _("After Choices"):
+                        action Preference("after choices", "toggle")
+                        xalign 0.5
+                        ypos 20
+
+                    textbutton _("Transitions"):
+                        action InvertSelected(Preference("transitions", "toggle"))
+                        xalign 0.5
+                        ypos 20
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be
                 ## added here, to add additional creator-defined preferences.
@@ -771,37 +761,31 @@ screen preferences():
 
                     bar value Preference("text speed")
 
-                    label _("Auto-Forward Time")
+                    label _("Auto-Forward Time"):
+                        ypos 50
 
-                    bar value Preference("auto-forward time")
+                    bar value Preference("auto-forward time"):
+                        ypos 50
 
                 vbox:
 
                     if config.has_music:
                         label _("Music Volume")
 
-                        hbox:
-                            bar value Preference("music volume")
+                        bar value Preference("music volume")
 
                     if config.has_sound:
 
-                        label _("Sound Volume")
+                        label _("Sound Volume"):
+                            ypos 50
 
                         hbox:
+                            ypos 50
                             bar value Preference("sound volume")
 
                             if config.sample_sound:
                                 textbutton _("Test") action Play("sound", config.sample_sound)
 
-
-                    if config.has_voice:
-                        label _("Voice Volume")
-
-                        hbox:
-                            bar value Preference("voice volume")
-
-                            if config.sample_voice:
-                                textbutton _("Test") action Play("voice", config.sample_voice)
 
                     if config.has_music or config.has_sound or config.has_voice:
                         null height gui.pref_spacing
@@ -834,7 +818,11 @@ style slider_button is gui_button
 style slider_button_text is gui_button_text
 style slider_pref_vbox is pref_vbox
 
-style mute_all_button is check_button
+style mute_all_button:
+    is check_button
+    xpos 40
+    ypos 50
+
 style mute_all_button_text is check_button_text
 
 style pref_label:
@@ -852,23 +840,33 @@ style radio_vbox:
 
 style radio_button:
     properties gui.button_properties("radio_button")
-    foreground "gui/button/radio_[prefix_]foreground.png"
+    foreground Frame("gui/button/radio_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4, xpos=-20)
 
 style radio_button_text:
     properties gui.text_properties("radio_button")
+    hover_bold True
 
 style check_vbox:
     spacing gui.pref_button_spacing
 
 style check_button:
     properties gui.button_properties("check_button")
-    foreground "gui/button/check_[prefix_]foreground.png"
+    foreground Frame("gui/button/check_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4, xpos=-20)
 
 style check_button_text:
     properties gui.text_properties("check_button")
+    hover_bold True
 
 style slider_slider:
     xsize 525
+    xpos 25
+    ysize gui.slider_size
+    base_bar Frame("gui/settings/slider_bar.png", gui.slider_borders, tile=gui.slider_tile)
+    thumb_offset 16
+    thumb Frame("gui/settings/slider_selection.png", xsize=32, ysize=32)
+
+style slider_slider_thumb:
+    yalign 0.5
 
 style slider_button:
     properties gui.button_properties("slider_button")
@@ -1415,207 +1413,3 @@ style nvl_button_text:
     properties gui.text_properties("nvl_button")
 
 
-## Bubble screen ###############################################################
-##
-## The bubble screen is used to display dialogue to the player when using speech
-## bubbles. The bubble screen takes the same parameters as the say screen, must
-## create a displayable with the id of "what", and can create displayables with
-## the "namebox", "who", and "window" ids.
-##
-## https://www.renpy.org/doc/html/bubble.html#bubble-screen
-
-screen bubble(who, what):
-    style_prefix "bubble"
-
-    window:
-        id "window"
-
-        if who is not None:
-
-            window:
-                id "namebox"
-                style "bubble_namebox"
-
-                text who:
-                    id "who"
-
-        text what:
-            id "what"
-
-        default ctc = None
-        showif ctc:
-            add ctc
-
-style bubble_window is empty
-style bubble_namebox is empty
-style bubble_who is default
-style bubble_what is default
-
-style bubble_window:
-    xpadding 30
-    top_padding 5
-    bottom_padding 5
-
-style bubble_namebox:
-    xalign 0.5
-
-style bubble_who:
-    xalign 0.5
-    textalign 0.5
-    color "#000"
-
-style bubble_what:
-    align (0.5, 0.5)
-    text_align 0.5
-    layout "subtitle"
-    color "#000"
-
-define bubble.frame = Frame("gui/bubble.png", 55, 55, 55, 95)
-define bubble.thoughtframe = Frame("gui/thoughtbubble.png", 55, 55, 55, 55)
-
-define bubble.properties = {
-    "bottom_left" : {
-        "window_background" : Transform(bubble.frame, xzoom=1, yzoom=1),
-        "window_bottom_padding" : 27,
-    },
-
-    "bottom_right" : {
-        "window_background" : Transform(bubble.frame, xzoom=-1, yzoom=1),
-        "window_bottom_padding" : 27,
-    },
-
-    "top_left" : {
-        "window_background" : Transform(bubble.frame, xzoom=1, yzoom=-1),
-        "window_top_padding" : 27,
-    },
-
-    "top_right" : {
-        "window_background" : Transform(bubble.frame, xzoom=-1, yzoom=-1),
-        "window_top_padding" : 27,
-    },
-
-    "thought" : {
-        "window_background" : bubble.thoughtframe,
-    }
-}
-
-define bubble.expand_area = {
-    "bottom_left" : (0, 0, 0, 22),
-    "bottom_right" : (0, 0, 0, 22),
-    "top_left" : (0, 22, 0, 0),
-    "top_right" : (0, 22, 0, 0),
-    "thought" : (0, 0, 0, 0),
-}
-
-
-
-################################################################################
-## Mobile Variants
-################################################################################
-
-style pref_vbox:
-    variant "medium"
-    xsize 675
-
-## Since a mouse may not be present, we replace the quick menu with a version
-## that uses fewer and bigger buttons that are easier to touch.
-screen quick_menu():
-    variant "touch"
-
-    zorder 100
-
-    if quick_menu:
-
-        hbox:
-            style "quick_menu"
-            style_prefix "quick"
-
-            textbutton _("Back") action Rollback()
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Menu") action ShowMenu()
-
-
-style window:
-    variant "small"
-    background "gui/phone/textbox.png"
-
-style radio_button:
-    variant "small"
-    foreground "gui/phone/button/radio_[prefix_]foreground.png"
-
-style check_button:
-    variant "small"
-    foreground "gui/phone/button/check_[prefix_]foreground.png"
-
-style nvl_window:
-    variant "small"
-    background "gui/phone/nvl.png"
-
-style main_menu_frame:
-    variant "small"
-    background "gui/phone/overlay/main_menu.png"
-
-style game_menu_outer_frame:
-    variant "small"
-    background "gui/phone/overlay/game_menu.png"
-
-style game_menu_navigation_frame:
-    variant "small"
-    xsize 510
-
-style game_menu_content_frame:
-    variant "small"
-    top_margin 0
-
-style game_menu_viewport:
-    variant "small"
-    xsize 1305
-
-style pref_vbox:
-    variant "small"
-    xsize 600
-
-style bar:
-    variant "small"
-    ysize gui.bar_size
-    left_bar Frame("gui/phone/bar/left.png", gui.bar_borders, tile=gui.bar_tile)
-    right_bar Frame("gui/phone/bar/right.png", gui.bar_borders, tile=gui.bar_tile)
-
-style vbar:
-    variant "small"
-    xsize gui.bar_size
-    top_bar Frame("gui/phone/bar/top.png", gui.vbar_borders, tile=gui.bar_tile)
-    bottom_bar Frame("gui/phone/bar/bottom.png", gui.vbar_borders, tile=gui.bar_tile)
-
-style scrollbar:
-    variant "small"
-    ysize gui.scrollbar_size
-    base_bar Frame("gui/phone/scrollbar/horizontal_[prefix_]bar.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/phone/scrollbar/horizontal_[prefix_]thumb.png", gui.scrollbar_borders, tile=gui.scrollbar_tile)
-
-style vscrollbar:
-    variant "small"
-    xsize gui.scrollbar_size
-    base_bar Frame("gui/phone/scrollbar/vertical_[prefix_]bar.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-    thumb Frame("gui/phone/scrollbar/vertical_[prefix_]thumb.png", gui.vscrollbar_borders, tile=gui.scrollbar_tile)
-
-style slider:
-    variant "small"
-    ysize gui.slider_size
-    base_bar Frame("gui/phone/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/phone/slider/horizontal_[prefix_]thumb.png"
-
-style vslider:
-    variant "small"
-    xsize gui.slider_size
-    base_bar Frame("gui/phone/slider/vertical_[prefix_]bar.png", gui.vslider_borders, tile=gui.slider_tile)
-    thumb "gui/phone/slider/vertical_[prefix_]thumb.png"
-
-style slider_vbox:
-    variant "small"
-    xsize None
-
-style slider_slider:
-    variant "small"
-    xsize 900
