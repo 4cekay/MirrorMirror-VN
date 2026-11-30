@@ -26,6 +26,9 @@ init python:
     sepia_mode = False
     princess_mode = False
 
+# Narrator Setup
+define narrator = Character(None, window_style="narration", what_style="narration_text")
+
 # Player Character Setup
 define mc = Character("[player_name]", color="#F3DB61")
 
@@ -161,6 +164,8 @@ label start:
     "Now…"
     "Rise and shine!"
 
+    window hide Dissolve(.2)
+
     jump morning_rush_1
 
 
@@ -168,8 +173,8 @@ label start:
 label morning_rush_1:
     # 1: Morning Rush
 
-    scene bg bedroom
-    with fade
+    scene bg bedroom with dissolve 
+    
 
     mc "Ughhh…"
 
@@ -223,15 +228,14 @@ label morning_rush_1:
     mc "(Why does my face look like it lost a fight?)"
     mc "(Not to mention the bush on my head, ew.)"
 
-    scene black
-    with fade
+    show black with dissolve
 
     # [ROUGH HAIR BRUSHING]
-    show text "SFX: ROUGH HAIR BRUSHING" with fade
+    show text "SFX: ROUGH HAIR BRUSHING"
     mc "{w=0.35}Cooperate for ONCE…!"
 
     # [RUMMAGING]
-    show text "SFX: RUMMAGING" with fade
+    show text "SFX: RUMMAGING" 
 
     menu:
         mc "(Where did I put my ID?)"
@@ -239,7 +243,7 @@ label morning_rush_1:
             pass
 
     # [RUMMAGING]
-    show text "SFX: MORE RUMMAGING" with fade
+    show text "SFX: MORE RUMMAGING"
 
     menu:
         mc "(I swear I left that report on the desk.)"
@@ -247,7 +251,7 @@ label morning_rush_1:
             pass
 
     # [THUD + CLASP + ZIP]
-    show text "SFX: THUD, CLASP, ZIIIIP" with fade
+    show text "SFX: THUD, CLASP, ZIIIIP"
 
     menu:
         "That should be everything.": 
@@ -256,9 +260,8 @@ label morning_rush_1:
     mc "–Oh!"
     mc "I almost forgot your breakfast, sorry Char–"
 
-    # filler
     show shot cat_food
-    with fade
+    with dissolve
 
     mc "{w=1.0}–lie."
     mc "..."
@@ -269,17 +272,18 @@ label morning_rush_1:
         "One less chore, I guess.": 
             pass
 
-    scene black
-    with fade
-
     # [DEEP BREATH]
-    show text "SFX: DEEP BREATH" with fade
+    show text "SFX: DEEP BREATH" 
     mc "(Well.)"
 
+    hide shot
+    scene black 
+    with flash
+
     # [DOOR SHUT]
-    show text "SFX: DOOR SHUTS" with fade
+    show text "SFX: DOOR SHUTS"
     # [SPRINTING DOWN THE HALL]
-    show text "SFX: SPRINTING DOWN THE HALL" with fade
+    show text "SFX: SPRINTING DOWN THE HALL" 
     mc "(At least I’ll be on time!)"
 
     jump dead_sprint_2
@@ -287,22 +291,18 @@ label morning_rush_1:
 label dead_sprint_2:
     # 2: Dead Sprint
 
-    scene black
-
     # [RUNNING DOWN THE STAIRS]
-    show text "SFX: RUNNING DOWN THE STAIRS" with fade
-
+    show text "SFX: RUNNING DOWN THE STAIRS" 
     "You fling yourself out the front door, right past the elevator to sprint down the back stairwell and out of the building."
     
     # [BUILDING DOOR OPENING]
-    show text "SFX: BUILDING DOOR OPENING" with fade
+    show text "SFX: BUILDING DOOR OPENING" 
     # [MORNING RUSH HOUR TRAFFIC, fade in]
-    show text "SFX: MORNING RUSH HOUR TRAFFIC, fade in" with fade
+    show text "SFX: MORNING RUSH HOUR TRAFFIC, fade in"
 
     "Just like yesterday, and the day before that."
 
-    scene bg street_blurry
-    with fade
+    scene bg street_blurry with dissolve
 
     mc "(You know what they say—)"
     mc "(\"Better to be ugly {i}and{/i} employed, than pretty and {i}jobless.{/i}\")"

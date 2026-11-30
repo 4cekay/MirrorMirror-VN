@@ -91,7 +91,9 @@ define gui.title_text_size = 75
 ## Reference: https://www.reddit.com/r/RenPy/comments/1xzpxsp/how_to_add_webm_looped_video_in_game_menu_in/
 image menu_screen = Movie(channel="movie_dp", play = "images/maincover.webm", size=(1920, 1080))
 define gui.main_menu_background = "menu_screen"
-define gui.game_menu_background = "menu_screen"
+
+image game_menu_screen = Transform("/images/bg end_frame_nocrack.png", xsize=1920, ysize=1080)
+define gui.game_menu_background = "game_menu_screen"
 
 
 ## Dialogue ####################################################################

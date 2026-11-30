@@ -64,6 +64,12 @@ define config.has_voice = False
 
 # define config.main_menu_music = "main-menu-theme.ogg"
 
+## CUSTOM POPUP PROMPT TEXT
+# Set your custom prompt text directly using configuration variables
+define gui.QUIT_PROMPT = "Return to the real world?"
+define gui.OVERWRITE_PROMPT = "Looking to rewrite history, are we?"
+define gui.LOADING_PROMPT = "Rewind the clock?\nThere is no turning back."
+define gui.MENU_PROMPT = "Are you ready to go back home?"
 
 ## Transitions #################################################################
 ##
@@ -107,7 +113,6 @@ define config.end_game_transition = fade
 ## "window hide", and "window auto" statements.
 
 define config.window = "auto"
-
 
 ## Transitions used to show and hide the dialogue window
 

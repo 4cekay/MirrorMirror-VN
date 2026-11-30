@@ -146,11 +146,10 @@ style say_dialogue:
 style narration_text:
     properties gui.text_properties("narration")
 
-    xalign 0.5
-    text_align 0.5
-    xsize gui.narration_width
-
-    yalign 0.5
+    xalign gui.narration_text_xalign
+    text_align gui.narration_text_xalign
+    xsize gui.narration_text_width
+    yalign 0.65
 
 
 ## Input screen ################################################################
@@ -364,12 +363,12 @@ screen navigation_buttons():
 
     if main_menu and renpy.variant("pc"):
         if not renpy.get_screen("load") and not renpy.get_screen("save") and not renpy.get_screen("settings"):
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+            textbutton _("Quit") action Quit(confirm=True)
 
     textbutton _("Settings") action ShowMenu("settings")
 
     if not main_menu:
-        textbutton _("Title Screen") action MainMenu()
+        textbutton _("Title Screen") action MainMenu(confirm=True)
 
 
 style navigation_button is gui_button
@@ -1148,10 +1147,18 @@ screen confirm(message, yes_action, no_action):
 
     ## Ensure other screens do not get input while this screen is displayed.
     modal True
-
     zorder 200
-
     style_prefix "confirm"
+
+    python:
+        if message == "Are you sure you want to quit?":
+            message = gui.QUIT_PROMPT
+        elif message == "Are you sure you want to overwrite your save?":
+            message = gui.OVERWRITE_PROMPT
+        elif message == "Loading will lose unsaved progress.\nAre you sure you want to do this?":
+            message = gui.LOADING_PROMPT
+        elif message == "Are you sure you want to return to the main menu?\nThis will lose unsaved progress.":
+            message = gui.MENU_PROMPT
 
     add "gui/overlay/confirm.png"
 
@@ -1176,28 +1183,26 @@ screen confirm(message, yes_action, no_action):
     ## Right-click and escape answer "no".
     key "game_menu" action no_action
 
-
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
-
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Frame("gui/popups/quit_window.png", gui.confirm_frame_borders, tile=gui.frame_tile)
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
 
 style confirm_prompt_text:
+    size gui.confirm_prompt_text_size
     textalign 0.5
     layout "subtitle"
+    color "#140908"
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
+    hover_size 32
+    hover_color "#320f0f"
+    hover_bold True
 
 
 ## Skip indicator screen #######################################################

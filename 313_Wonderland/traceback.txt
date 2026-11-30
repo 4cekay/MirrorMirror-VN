@@ -1,0 +1,45 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/script.rpy", line 1566, in script
+    with dissolve
+FileNotFoundError: Couldn't find file 'gui/window_icon.png'.
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "game/script.rpy", line 1566, in script
+    with dissolve
+  File "renpy/ast.py", line 1588, in execute
+    renpy.exports.with_statement(trans, paired=paired)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/statementexports.py", line 253, in with_statement
+    return renpy.game.interface.do_with(trans, paired, clear=clear)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 1478, in do_with
+    return self.interact(
+           ~~~~~~~~~~~~~^
+        trans_pause=True, suppress_overlay=not renpy.config.overlay_during_with, mouse="with", clear=clear
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "renpy/display/core.py", line 2117, in interact
+    self.start()
+    ~~~~~~~~~~^^
+  File "renpy/display/core.py", line 918, in start
+    self.post_init()
+    ~~~~~~~~~~~~~~^^
+  File "renpy/display/core.py", line 1001, in post_init
+    self.set_icon()
+    ~~~~~~~~~~~~~^^
+  File "renpy/display/core.py", line 1054, in set_icon
+    with renpy.loader.load(icon, directory="images") as f:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^      
+  File "renpy/loader.py", line 712, in load
+    raise FileNotFoundError("Couldn't find file '%s'." % name)
+FileNotFoundError: Couldn't find file 'gui/window_icon.png'.
+
+Windows-11-10.0.26200-SP0 AMD64
+Ren'Py 8.5.3.26051504
+Mirror Mirror 1.0
+Mon Nov 30 06:05:48 2026
