@@ -622,7 +622,7 @@ screen file_slots(title):
                 area (85, 80, 1000, 600) 
                 mousewheel True
                 draggable True
-                scrollbars None
+                scrollbars None # below 
 
                 $ line_count = gui.file_slot_cols * gui.file_slot_rows
                 

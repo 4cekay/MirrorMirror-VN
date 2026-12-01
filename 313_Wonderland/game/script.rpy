@@ -634,7 +634,7 @@ label alley_chase_3:
             with flash
 
             pause 0.5
-            play sound "/alley_chase_3/whoosh2.wav"
+            play sound "/alley_chase_3/whoosh_magic.mp3"
             mc "{w=0.5}AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH!"
             pause 0.5
             play sound4 "/alley_chase_3/whoosh3.wav"
@@ -1179,7 +1179,7 @@ label meeting_princess_6:
     show bg castle_exterior 
     with dissolve
 
-    stop sound2 fadeout 1.2
+    stop sound2 fadeout 2.0
     pause 1.0
     
     mc "I don’t really know myself, I was just with a friend and—"
@@ -1244,13 +1244,13 @@ label meeting_princess_6:
 
     hide princess with dissolve
     show bg castle_exterior_dark with dissolve
-    pause 1.5
+    pause 0.5
 
     $ renpy.music.set_volume(0.1, delay=1.0, channel="music")
     play sound "/morning_rush_1/suspense_reaction.wav" volume 0.5
     show bg castle_exterior 
     with flash_princess
-    # SFX : SUDDEN FOOTSTEP
+    
     pr "Oh, there's no need to concern yourself with all that!"
 
     show princess smile_both_hands with dissolve
@@ -1281,8 +1281,10 @@ label meeting_princess_6:
     pr "Honestly, turning down royalty?"
     pr "How unbecoming."
 
-    # SFX: A COUPLE FOOTSTEPS, AWAY FROM YOU
+
+    play sound "/meeting_princess_6/heels_walking.wav"
     pause 1.0
+    stop sound fadeout 0.5
     show princess neutral_one_hand with dissolve
     pr "But because I'm true to my word, as your {i}gracious{/i} host,{w=0.75}\nand only friend in sight, really,{w=1}\nI'll get everything ready for when you get tired of walking around in {i}all that{/i} and come knocking."
     
@@ -1290,15 +1292,21 @@ label meeting_princess_6:
     pr "You best make up your mind quickly, though!"
 
     hide princess with dissolve
-    show bg castle_exterior with flash_princess
+    play sound2 "/meeting_princess_6/fabric_whoosh.wav" volume 0.75 fadein 0.25
+    show bg castle_exterior 
+    with flash_princess
     "She swivels toward the castle entrance, not even sparing another glance over her shoulder."
-    
+
+    play sound "/meeting_princess_6/heels_walking.wav" loop
     pr "Use the door knocker once you've come to your senses and someone will come fetch you."
+    
+    stop sound fadeout 3.0
     pr "Ta ta~!"
 
-    # SFX: CASTLE DOORS SLAM SHUT
+    play sound2 "/meeting_princess_6/castle_door.wav" 
     "The princess saunters back into the castle, humming as the doors slam shut behind her."
 
+    $ renpy.music.set_volume(0.75, delay=2.0, channel="music")
     mc "{w=1.0}(...Rich people.)"
 
     jump meeting_teddy_7
@@ -2878,7 +2886,6 @@ label charlie_route_8:
             "Say one last goodbye":
                 jump charlie_good_9
 
-
 label charlie_good_9:
     ch "Huh?"
 
@@ -3041,7 +3048,6 @@ label charlie_good_9:
     "{w}Thank you for playing."
 
     return
-
 
 label charlie_bad_9:
     show bg blue_wonderland_twisted_dark with dissolve
