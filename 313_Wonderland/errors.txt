@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 501: expected end of line
-    play sound "/alley_chase_3/ground_thud.wav" 0.9
-                                                ^
+File "game/options.rpy", line 72: invalid syntax. Perhaps you forgot a comma?
+    renpy.sound.play("click_key.mp3" volume=0.5)
+                         ^^^^^^^^^^^^^^^^^^^^^^
 
 Ren'Py Version: Ren'Py 8.5.3.26051504
-Tue Dec  1 01:22:57 2026
+Tue Dec  1 03:49:50 2026

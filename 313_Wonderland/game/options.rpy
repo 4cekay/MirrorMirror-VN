@@ -65,6 +65,18 @@ define config.has_voice = False
 define config.main_menu_music = "main_theme.mp3"
 define config.main_menu_music_fadein = 2.0
 
+
+## DIALOGUE CLICK SOUND
+init python:
+    def say_dismiss_sound():
+        renpy.sound.set_volume(0.2, channel="interface")
+        renpy.sound.play("click_key.mp3", channel="interface")
+        return True
+
+define config.say_allow_dismiss = say_dismiss_sound
+
+
+
 ## CUSTOM POPUP PROMPT TEXT
 # Set your custom prompt text directly using configuration variables
 define gui.QUIT_PROMPT = "Return to the real world?"

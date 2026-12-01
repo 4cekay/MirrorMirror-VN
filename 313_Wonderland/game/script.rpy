@@ -31,6 +31,7 @@ init python:
     renpy.music.register_channel("sound3", mixer="sfx", loop=False)
     renpy.music.register_channel("sound4", mixer="sfx", loop=False)
     renpy.music.register_channel("ambient", mixer="sfx", loop=False)
+    renpy.music.register_channel("interface", mixer="sfx", loop=False)
 
 # Narrator Setup
 define narrator = Character(None, window_style="narration", what_style="narration_text")
@@ -48,6 +49,9 @@ image shot cat_food = Transform("/beginning_scenes/shot cat_food.png", xsize=192
 image shot cat_flashback = Transform("/beginning_scenes/shot cat_flashback.png", xsize=1920, ysize=1080)
 image shot cat_chase_flashback = Transform("/beginning_scenes/shot cat_chase_flashback.png", xsize=1920, ysize=1080)
 image shot gwen_squeeze_flashback = Transform("/beginning_scenes/shot gwen_squeeze_flashback.png", xsize=1920, ysize=1080)
+image shot beginning_transition = Transform("/beginning_scenes/shot beginning_transition.png", xsize=1920, ysize=1080)
+image shot beginning_transition_darker = Transform("/beginning_scenes/shot beginning_transition_darker.png", xsize=1920, ysize=1080)
+image shot beginning_transition_darkest = Transform("/beginning_scenes/shot beginning_transition_darkest.png", xsize=1920, ysize=1080)
 image shot wonderland_transition_flashback = Transform("/beginning_scenes/shot wonderland_transition_flashback.png", xsize=1920, ysize=1080)
 
 image bg street_blurry = Transform("/backgrounds/bg street_blurry.png", xsize=1920, ysize=1080)
@@ -498,6 +502,7 @@ label alley_chase_3:
     pause 0.65
     stop sound
     play sound "/alley_chase_3/ground_thud.wav" volume 0.9
+    show shot gwen_fall
     with flash
     mc "WHOA!"
 
@@ -512,6 +517,7 @@ label alley_chase_3:
             mc "Ugh, that really hurt."
             mc "I knew I shouldn't have worn these boots today..."
 
+            play sound "/alley_chase_3/clothes_wipe.wav" 
             "You get up slowly, hand firm on your now-pounding head."
 
             pass 
@@ -519,12 +525,13 @@ label alley_chase_3:
     scene black
     with dissolve
 
-    play sound "/alley_chase_3/dusting_clothing.wav"
-
     mc "...Charlie?"
+    
+    play sound "/alley_chase_3/dusting_clothing.wav"
 
     "You squint back down at the little paw prints, their trail stopping at a wall."
 
+    $ renpy.music.set_volume(0.15, delay=0.3, channel='ambient')
     mc "Damn. A dead en-"
 
     scene shot tight_alley
@@ -553,12 +560,9 @@ label alley_chase_3:
     
     "You begin to squeeze your frame through the gap."
     
-    $ renpy.music.set_volume(0.15, delay=0.3, channel='ambient')
     scene shot gwen_squeeze
+    play sound "/alley_chase_3/alley_squeeze.wav" loop 
     with dissolve
-
-    # [SQUEEZING THROUGH TIGHT WALL]
-    show text "SFX: SQUEEZING THROUGH TIGHT WALL" with fade
 
     menu:
         "Charlie!":
@@ -570,17 +574,17 @@ label alley_chase_3:
             mc "Gah!"
             mc "Where does this even go?"
 
+            show shot gwen_squeeze_darker with dissolve 
+
             "What little illumination the alley had to offer fades as you shuffle deeper into the gap."
+
             pass
     
-    # [SQUEEZING THROUGH TIGHT WALL]
-    show text "SFX: SQUEEZING THROUGH TIGHT WALL" 
 
     mc "You're really giving me a tough time here, huh, Charlie?"
     mc "(At least I'm no stranger to things going sideways...)"
 
     "You continue struggling towards what you hope is an end to this passageway."
-    # glints of neon flash effect ?    
 
     menu: 
         "Almost!":
@@ -590,34 +594,52 @@ label alley_chase_3:
     
     mc "Hold on, Charlie!"
 
-    scene black with flash
+    stop sound fadeout 0.5
+    play sound2 "/alley_chase_3/alley_shove.wav"
 
-    # [SHOVE + FALLS TO THE GROUND THUD]
-    show text "SFX: SHOVE + FALLS TO THE GROUND THUD" 
+    pause 0.5
+
     play sound2 "/alley_chase_3/falling_carpet.wav" volume 0.75 fadein 0.75
+    scene black
+    with flash
 
     "Your knees buckle as you reach the end and force yourself out with all your strength, barely catching yourself against the rough brick wall."
-    
 
+    play sound "portal.mp3" volume 0.5 fadein 1.0
     "{w=0.5}Every inhale feels shallow, and you feel your eyelids growing heavy as you struggle to focus your vision once more."
+
+    $ renpy.music.set_volume(0.75, delay=0.5, channel='sound')
     "As you stumble up, you feel the world begin to spin."
 
     mc "Great. A concussion on top of everyth-"
     
+    play sound2 "/alley_chase_3/whoosh4.mp3"
+    show shot beginning_transition_darkest 
+    with dissolve
+
     "As your eyes finish adjusting, you finally notice the sparks and colours beginning to whirl around you."
+
+    show shot beginning_transition_darker with dissolve
 
     mc "Huh?"
 
-    # [WHOOSH]
-    show text "SFX: WHOOSH" with flash
+    play sound3 "/alley_chase_3/whoosh1.wav"
+    show shot beginning_transition with dissolve
     "Before you can take another step, the colourful vortex ramps up violently, seemingly sucking you in with no effort."
 
     menu:
         "HOLD ON-!":
+            stop sound fadeout 1.0
             scene shot wonderland_transition
             with flash
+
+            pause 0.5
+            play sound "/alley_chase_3/whoosh2.wav"
+            mc "{w=0.5}AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH!"
+            pause 0.5
+            play sound4 "/alley_chase_3/whoosh3.wav"
+            pause 0.25 
             
-            mc "AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH!"
             pass
     
     jump welcome_to_wonderland_4
@@ -626,11 +648,15 @@ label alley_chase_3:
 label welcome_to_wonderland_4:
     # 4: Welcome to Wonderland
     
-    scene black with dissolve
+    scene black 
+    with dissolve
 
-    
-    # [LOUD PLOP ONTO GROUND]
-    show text "SFX: LOUD PLOP ONTO GROUND" with flash
+    pause 0.5
+    stop ambient fadeout 1.0
+    play sound "/welcome_to_wonderland_4/fallplop1.wav"
+    with flash
+
+    pause 0.75
 
     menu:
         "OW!":
@@ -650,23 +676,37 @@ label welcome_to_wonderland_4:
 
     menu:
         "Get UP, loser!":
+            play ambient "/welcome_to_wonderland_4/delirium.mp3" fadein 1.0
             scene bg wonderland_dark with eyesopen
+            
+            play sound "/welcome_to_wonderland_4/standing_up.wav" 
             "You scramble up to your feet, dusting yourself off."
             pass
+    
+    pause 0.75
 
-    scene black with eyesclose
+    stop ambient 
+    play sound2 "/morning_rush_1/suspense_reaction.wav" volume 0.5 fadein 0.25
+    show black 
+    with eyesclose
+
     mc "{i}Ohmygosh{/i}, this is so embarrassing."
     mc "I really hope nobody saw that. {w}NOT my finest moment."
 
-    scene bg wonderland_dark with eyesopen
+    hide black
+    scene bg wonderland_dark 
+    with eyesopen
+    
     mc "Where even {i}are{/i} you, Charl-"
     
-    scene bg wonderland with dissolve
+    play music "/welcome_to_wonderland_4/wonderland_bgm.mp3" fadein 4.0
+    show bg wonderland with dissolve
 
     mc "{w=1.0}... {w=0.5}\n...{w=0.5}\n..."
+    
+    mc "WHERE THE HELL AM I?"
 
     menu: 
-        mc "WHERE THE HELL AM I?"
         "The alley..?":
             mc "(No...)"
             mc "(Not unless that alleyway was being used as a front by Willy Wonka.){w}\n(Or maybe the Lorax?)"
@@ -694,6 +734,9 @@ label welcome_to_wonderland_4:
             mc "(As PUNISHMENT for a life of mediocrity!)"
             pass
         
+
+    $ renpy.music.set_volume(0.5, delay=0.5, channel='music')
+
     "You continue down the road, left with little options outside of marvelling at the mirage of colours making up the world around you."
     mc "Seriously, what {i}is{/i} this place?"
 
@@ -703,10 +746,18 @@ label meeting_charlie_5:
 
     $ cat_name = "???"
 
+    stop music fadeout 1.5
+    play sound "/alley_chase_3/chime_glimmer.wav" fadein 0.2
+    with flash_charlie
+
     ch "{i}[player_name!u]{/i}?!"
 
+    play ambient "/welcome_to_wonderland_4/comedy_sneaking.wav" fadein 0.5 loop
     "You whip around in the voice's direction immediately."
 
+    #$ renpy.music.set_volume(0.75, delay=0.5, channel='sound')
+
+    
     mc "Who's there?!"
     mc "I-I've gotta warn you, you don't wanna mess with me!"
     mc "{w=0.75}(Real convincing, [player_name]. {w=0.35}Now we're really gonna die.)"
