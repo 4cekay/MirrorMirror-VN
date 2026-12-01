@@ -91,7 +91,9 @@ define gui.title_text_size = 75
 ## Reference: https://www.reddit.com/r/RenPy/comments/1xzpxsp/how_to_add_webm_looped_video_in_game_menu_in/
 image menu_screen = Movie(channel="movie_dp", play = "images/maincover.webm", size=(1920, 1080))
 define gui.main_menu_background = "menu_screen"
-define gui.game_menu_background = "menu_screen"
+
+image game_menu_screen = Transform("/images/bg end_frame_nocrack.png", xsize=1920, ysize=1080)
+define gui.game_menu_background = "game_menu_screen"
 
 
 ## Dialogue ####################################################################
@@ -127,13 +129,14 @@ define gui.name_xalign = 0.0
 define gui.dialogue_xpos = 0.15
 define gui.dialogue_ypos = 0.275
 
-define gui.dialogue_width = 1150
+define gui.dialogue_width = 1325
 define gui.dialogue_text_xalign = 0.0
+define gui.dialogue_text_size = 30
 
 ## NARRATION
 define gui.narration_ypos = 0.25
 
-define gui.narration_width = 1150
+define gui.narration_text_width = 1150
 define gui.narration_text_xpos = 0.5
 define gui.narration_text_xalign = 0.5
 
@@ -181,7 +184,9 @@ define gui.radio_button_borders = Borders(27, 6, 6, 6)
 
 define gui.check_button_borders = Borders(27, 6, 6, 6)
 
+define gui.confirm_button_text_color ="#140908"
 define gui.confirm_button_text_xalign = 0.5
+define gui.confirm_prompt_text_size = 28
 
 define gui.page_button_borders = Borders(15, 6, 15, 6)
 
@@ -280,7 +285,7 @@ define gui.main_menu_text_xalign = 1.0
 define gui.frame_borders = Borders(6, 6, 6, 6)
 
 ## The frame that is used as part of the confirm screen.
-define gui.confirm_frame_borders = Borders(60, 60, 60, 60)
+define gui.confirm_frame_borders = Borders(60, 60, 60, 60, 50,35,50,35)
 
 ## The frame that is used as part of the skip screen.
 define gui.skip_frame_borders = Borders(24, 8, 75, 8)
@@ -341,16 +346,18 @@ define gui.history_spacing = 0
 
 ## The position, width, and alignment of the label giving the name of the
 ## speaking character.
-define gui.history_name_xpos = 233
+define gui.history_name_xpos = 100
 define gui.history_name_ypos = 0
 define gui.history_name_width = 233
 define gui.history_name_xalign = 1.0
+define gui.history_name_size = 32
 
 ## The position, width, and alignment of the dialogue text.
-define gui.history_text_xpos = 255
+define gui.history_text_xpos = 200
 define gui.history_text_ypos = 3
 define gui.history_text_width = 1110
 define gui.history_text_xalign = 0.0
+define gui.history_text_size = 24
 
 
 ## NVL-Mode ####################################################################

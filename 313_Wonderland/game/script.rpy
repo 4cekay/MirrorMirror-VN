@@ -26,6 +26,15 @@ init python:
     sepia_mode = False
     princess_mode = False
 
+    # Duplicate Channels for Simultaneous Effects
+    renpy.music.register_channel("sound2", mixer="sfx", loop=False)
+    renpy.music.register_channel("sound3", mixer="sfx", loop=False)
+    renpy.music.register_channel("sound4", mixer="sfx", loop=False)
+    renpy.music.register_channel("ambient", mixer="sfx", loop=False)
+
+# Narrator Setup
+define narrator = Character(None, window_style="narration", what_style="narration_text")
+
 # Player Character Setup
 define mc = Character("[player_name]", color="#F3DB61")
 
@@ -158,8 +167,12 @@ label start:
         $ player_name = "Gwen"
 
     "Always a pleasure, [player_name]."
+    stop music fadeout 2.0
+
     "Now…"
     "Rise and shine!"
+
+    window hide Dissolve(.2)
 
     jump morning_rush_1
 
@@ -168,9 +181,8 @@ label start:
 label morning_rush_1:
     # 1: Morning Rush
 
-    scene bg bedroom
-    with fade
-
+    scene bg bedroom with dissolve 
+    
     mc "Ughhh…"
 
     "Your eyes feel even heavier after a night’s sleep."
@@ -181,23 +193,34 @@ label morning_rush_1:
 
     "You bat an arm in the direction of the window, but the comfort of your bed refuses to release you."
 
-    # [BZZZZZZT] + [OBNOXIOUS RINGTONE]
+    pause 0.5
+    play sound "/morning_rush_1/phone_vibrate.wav" loop volume 0.5
+    play sound2 "/morning_rush_1/phone_alarm.wav" loop volume 1.0
+    with flash
 
     mc "(Lord!)"
 
-    "Your phone vibrates violently from the edge of the dresser, buzzing itself down onto the floor where it now lays blaring what may possibly be the worst sound on Earth."
+    play sound3 "/morning_rush_1/blanket_shuffling2.wav"
+    
+    "Your phone vibrates violently from the edge of the dresser, buzzing without a care as it blares what may possibly be the worst sound on Earth."
 
-    # [RUSTLING/SHUFFLING]
+    stop sound3 fadeout 3.0
 
     mc "One of these days, I’ll change that to something that doesn’t put out my will to live before I get out of bed."
 
-    # [RUSTLING/SHUFFLING]
+    play sound3 "/morning_rush_1/blanket_shuffling3.wav"
+
+    pause 0.5
+    stop sound 
+    stop sound2
 
     mc "What time even is it...?"
 
-
     show black
-    with flash
+    stop sound3
+    play sound "/morning_rush_1/suspense_reaction.wav" volume 0.5
+    with flash_charlie
+
 
     menu: 
         "{w=0.1}6:49"
@@ -210,44 +233,58 @@ label morning_rush_1:
         "You take that back.":
             pass
     
+    play sound "/morning_rush_1/blanket_shuffling1.wav"
 
     mc "Dammit, I’m gonna be late! I’ll have to go for a simpler look—"
-    # [DRAMATIC SUSPENSE SOUND EFFECT]
-    # [GASP]
+    pause 0.75
+
+    stop sound
     mc "...!"
 
+    pause 0.75
+
     show shot bedroom_mirror
-    with dissolve
+    play sound "/morning_rush_1/goofy_suspense_lol.wav" volume 0.25
+    with flash
 
     mc "(I look like a banshee!)"
+    
+    stop sound fadeout 0.5
+
     mc "(Why does my face look like it lost a fight?)"
     mc "(Not to mention the bush on my head, ew.)"
 
-    scene black
-    with fade
+    hide shot
+    show black 
+    with dissolve
 
-    # [ROUGH HAIR BRUSHING]
-    show text "SFX: ROUGH HAIR BRUSHING" with fade
+    play sound "/morning_rush_1/rushed_hair_brushing.wav" volume 2.0
+
     mc "{w=0.35}Cooperate for ONCE…!"
 
-    # [RUMMAGING]
-    show text "SFX: RUMMAGING" with fade
+    stop sound fadeout 0.5
+    
+    play sound "/morning_rush_1/rummaging1.wav" fadein 1.0
 
     menu:
         mc "(Where did I put my ID?)"
         "{w=0.3}Right, over there!":
+            stop sound
             pass
 
-    # [RUMMAGING]
-    show text "SFX: MORE RUMMAGING" with fade
+    play sound "/morning_rush_1/rummaging2.wav" volume 0.75 fadein 1.0
 
     menu:
         mc "(I swear I left that report on the desk.)"
         "That was not there yesterday.":
+            stop sound
             pass
 
-    # [THUD + CLASP + ZIP]
-    show text "SFX: THUD, CLASP, ZIIIIP" with fade
+    
+    play sound "/morning_rush_1/bag_thud.wav"
+    pause 0.5
+    play sound2 "/morning_rush_1/bag_zipper.wav"
+
 
     menu:
         "That should be everything.": 
@@ -256,9 +293,9 @@ label morning_rush_1:
     mc "–Oh!"
     mc "I almost forgot your breakfast, sorry Char–"
 
-    # filler
+    play music "/morning_rush_1/emotional_music.wav" volume 0.5 fadein 1.0
     show shot cat_food
-    with fade
+    with dissolve
 
     mc "{w=1.0}–lie."
     mc "..."
@@ -267,56 +304,52 @@ label morning_rush_1:
     menu:
         mc "..."
         "One less chore, I guess.": 
+            stop music fadeout 1.5
             pass
 
-    scene black
-    with fade
-
-    # [DEEP BREATH]
-    show text "SFX: DEEP BREATH" with fade
+    play sound "/morning_rush_1/deep_breath.wav" volume 2.0
     mc "(Well.)"
 
-    # [DOOR SHUT]
-    show text "SFX: DOOR SHUTS" with fade
-    # [SPRINTING DOWN THE HALL]
-    show text "SFX: SPRINTING DOWN THE HALL" with fade
+    hide shot
+    play sound "/morning_rush_1/door_close2.wav"
+    scene black
+    with flash
+    
     mc "(At least I’ll be on time!)"
+    play sound2 "/morning_rush_1/running_inside.wav" 
 
     jump dead_sprint_2
 
 label dead_sprint_2:
     # 2: Dead Sprint
-
-    scene black
-
-    # [RUNNING DOWN THE STAIRS]
-    show text "SFX: RUNNING DOWN THE STAIRS" with fade
-
     "You fling yourself out the front door, right past the elevator to sprint down the back stairwell and out of the building."
     
-    # [BUILDING DOOR OPENING]
-    show text "SFX: BUILDING DOOR OPENING" with fade
-    # [MORNING RUSH HOUR TRAFFIC, fade in]
-    show text "SFX: MORNING RUSH HOUR TRAFFIC, fade in" with fade
+    stop sound2 fadeout 0.5
+    play sound "/dead_sprint_2/running_stairs.wav" volume 0.4
 
-    "Just like yesterday, and the day before that."
+    "Just like yesterday,"
+    stop sound fadeout 1.5
+    play sound2 "/dead_sprint_2/door_open_close.wav"
+    
+    "and the day before that."
 
-    scene bg street_blurry
-    with fade
+    play ambient "/dead_sprint_2/morning_traffic.wav" loop volume 0.85 fadein 2.0
+    scene bg street_blurry with fade
 
     mc "(You know what they say—)"
     mc "(\"Better to be ugly {i}and{/i} employed, than pretty and {i}jobless.{/i}\")"
 
-    # [CAR HONKS]
-    show text "SFX: CAR HONKS" with flash
+    pause 0.5
+    play sound "/dead_sprint_2/car_honk1.wav" 
+    with flash
 
     menu: 
         mc "(..!)"
         "Flip him off.":
             mc "YEAH, stick it to the pedestrian who's already running, asshole!"
 
-            # [CAR HONKS AGAIN]
-            show text "SFX: CAR HONKS AGAIN" with flash
+            play sound "/dead_sprint_2/car_honk2.wav" 
+            with flash
 
             mc "I'M GOING, JEEZ."
             pass
@@ -327,35 +360,45 @@ label dead_sprint_2:
             pass
             
         "Take your time crossing the street.":
-            # [CAR HONKS AGAIN]
-            show text "SFX: CAR HONKS AGAIN" with flash
+            play sound "/dead_sprint_2/car_honk2.wav" 
+            with flash_charlie
 
             "You whistle as you reach the other side of the street with a petty spring in your step."
             pass
 
 
-    # [SPRINTING DOWN THE SIDEWALK]
+    play sound "/dead_sprint_2/boots_running.wav"
     "You continue in a dead sprint down to the bus stop."
 
-    scene black
+    pause 1.0
+    $ renpy.music.set_volume(0.5, delay=0.5, channel='ambient')
+
+    show black
+    stop sound 
+    play sound "/dead_sprint_2/animal_dash.wav" volume 2.0
+    play sound2 "/dead_sprint_2/running_stop.wav"
     with flash
+
     mc "GAH–!!"
-    # [SPRINTING COMES TO A SUDDEN STOP.]
 
     "...until a dark little creature zooms past your feet, nearly tripping you over."
 
+    play sound "/dead_sprint_2/meow2.wav" volume 1.5
     mc "Hey! Watch it, little guy…"
 
     scene shot cat
     with fade
 
     "You regain your balance, glancing up in the direction of the creature, and your eyes meet a sight that freezes every bone in your body still."
+    pause 0.5
 
+    $ renpy.music.set_volume(0.35, delay=0.5, channel='ambient')
     menu:
         "Charlie?": 
             pass
     
-    ch "Meow."
+    play sound "/dead_sprint_2/meow1.wav" fadein 0.25
+    ch "Mrow."
 
     mc "You've really lost it now, [player_name]..."
     mc "No."
@@ -405,18 +448,23 @@ label dead_sprint_2:
             mc "(Let's just get going before this craziness leaks into my work day, god forbid.)"
 
             pass
-
+        
     scene shot cat_chase
+    play sound "/dead_sprint_2/meow3.wav" volume 0.4
     with flash
+    pause 0.25 
 
     "Before you can make another move, the cat suddenly perks up and begins to sprint away from you."
-            
+    play sound2 "/dead_sprint_2/animal_scurry.wav" volume 1.5
+
     menu:
         "CHARLIE!":
             scene black
             with dissolve
 
             mc "WAIT! Come back!"
+
+            play sound2 "/dead_sprint_2/animal_scurry.wav" volume 0.8
             "The cat takes off into the dark alleyway, leaving behind a trail of small pawprints."
 
             pass
@@ -431,29 +479,30 @@ label alley_chase_3:
 
     menu:
         "RUN AFTER HIM!":
-            # [RUNNING INTO ALLEY]
-            show text "SFX: RUNNING INTO ALLEY"
             
+            play sound "/alley_chase_3/running_outside.wav" loop 
+            $ renpy.music.set_volume(0.3, delay=0.5, channel='ambient')
             "You take off after the cat, abandoning the path to your bus stop and launching into a clumsy pursuit through the dark corridor."
             pass
     
     "The alleyway narrows the further you go in, but like the responsibilities hanging above your head to wish you a lovely morning,"
-    "your musty, dilapidated surroundings are out of sight, out of mind."
+    "your musty, dilapidated surroundings, {w}\nare out of sight, out of mind."
     "Your focus is trained on nothing but the pawprints ahead of you."
     
     mc "Charlie! Stop-"
 
-    # [STUMBLING STEPS]
-    show text "SFX: STUMBLING STEPS"
-    # [PANTING]
-    show text "SFX: PANTING"
+    stop sound fadeout 0.5
+    play sound "/alley_chase_3/stumbling_outside.wav" volume 0.75 loop 
 
     mc "You know my cardio sucks, Char–!"
-
-    # [TRIP]
-    show text "SFX: TRIP" with flash
-
+    pause 0.65
+    stop sound
+    play sound "/alley_chase_3/ground_thud.wav" volume 0.9
+    with flash
     mc "WHOA!"
+
+    $ renpy.music.set_volume(0.2, delay=0.5, channel='ambient')
+    pause 2.0
 
     scene shot gwen_dizzy
     with dissolve
@@ -470,8 +519,7 @@ label alley_chase_3:
     scene black
     with dissolve
 
-    # [DUSTING OFF CLOTHES]
-    show text "SFX: DUSTING"
+    play sound "/alley_chase_3/dusting_clothing.wav"
 
     mc "...Charlie?"
 
@@ -482,6 +530,7 @@ label alley_chase_3:
     scene shot tight_alley
     with dissolve
 
+    play sound "/alley_chase_3/chime_glimmer.wav" fadein 0.2
     mc "Oh!"
 
     "As you reach the wall, the dim light of the alley reveals a dangerously tight opening that offers little more than darkness at first glance."
@@ -491,17 +540,20 @@ label alley_chase_3:
         "If there's a will, there's a way?":
 
             scene black with fade
-            # [DEEP BREATH]
-            show text "SFX: DEEP BREATH" with fade
+        
+            play sound "/morning_rush_1/deep_breath.wav" volume 0.75 fadein 0.2
 
             "You steel yourself with a shivering inhale, shedding your coat and letting the extra bulk fall onto the ground."
-            
+            play sound2 "/alley_chase_3/take_off_jacket.wav" volume 1.5
+
             mc "I swear, if my eyes have been playing tricks on me all morning..."
             
             pass
     
+    
     "You begin to squeeze your frame through the gap."
     
+    $ renpy.music.set_volume(0.15, delay=0.3, channel='ambient')
     scene shot gwen_squeeze
     with dissolve
 
@@ -542,6 +594,7 @@ label alley_chase_3:
 
     # [SHOVE + FALLS TO THE GROUND THUD]
     show text "SFX: SHOVE + FALLS TO THE GROUND THUD" 
+    play sound2 "/alley_chase_3/falling_carpet.wav" volume 0.75 fadein 0.75
 
     "Your knees buckle as you reach the end and force yourself out with all your strength, barely catching yourself against the rough brick wall."
     

@@ -1,0 +1,10 @@
+﻿I'm sorry, but errors were detected in your script. Please correct the
+errors listed below, and try again.
+
+
+File "game/script.rpy", line 501: expected end of line
+    play sound "/alley_chase_3/ground_thud.wav" 0.9
+                                                ^
+
+Ren'Py Version: Ren'Py 8.5.3.26051504
+Tue Dec  1 01:22:57 2026

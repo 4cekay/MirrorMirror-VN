@@ -27,6 +27,7 @@ style gui_text:
 
 style button:
     properties gui.button_properties("button")
+    activate_sound "/audio/click2.wav"
 
 style button_text is gui_text:
     properties gui.text_properties("button")
@@ -146,11 +147,10 @@ style say_dialogue:
 style narration_text:
     properties gui.text_properties("narration")
 
-    xalign 0.5
-    text_align 0.5
-    xsize gui.narration_width
-
-    yalign 0.5
+    xalign gui.narration_text_xalign
+    text_align gui.narration_text_xalign
+    xsize gui.narration_text_width
+    yalign 0.65
 
 
 ## Input screen ################################################################
@@ -223,6 +223,8 @@ style choice_button:
     idle_background Frame("gui/dialogue_box/dialogue_choice_idle.png", 10, 10)
     hover_background Frame("gui/dialogue_box/dialogue_choice_hover.png", 10, 10)
 
+    activate_sound "/audio/click1.wav"
+
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
 
@@ -237,7 +239,7 @@ screen quick_menu():
     ## Ensure this appears on top of other screens.
     zorder 100
 
-    if quick_menu and not is_narrator:
+    if quick_menu:
 
         vbox:
             style_prefix "quick"
@@ -285,34 +287,47 @@ style quick_menu:
     xalign 0.987
     yalign 0.94
 
-style history_button:
-    xpos -0.13
-    ypos 0.85
-
-style skip_button:
-    xpos -0.276
-    ypos 0.6499999999999998
-
-style pause_button:
-    xpos -0.41
-    ypos 0.434
-
-style play_button:
-    xpos -0.41
-    ypos 0.434
-
-style save_button:
-    xpos -0.55
-    ypos 0.217
-
-style settings_button:
-    xpos -0.69
-
 style quick_button:
     properties gui.button_properties("quick_button")
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+
+
+style history_button:
+    xpos -0.13
+    ypos 0.85
+
+    activate_sound "/audio/click3.wav"
+
+style skip_button:
+    xpos -0.276
+    ypos 0.6499999999999998
+
+    activate_sound "/audio/click3.wav"
+
+style pause_button:
+    xpos -0.41
+    ypos 0.434
+
+    activate_sound "/audio/click3.wav"
+
+style play_button:
+    xpos -0.41
+    ypos 0.434
+
+    activate_sound "/audio/click3.wav"
+
+style save_button:
+    xpos -0.55
+    ypos 0.217
+
+    activate_sound "/audio/click3.wav"
+
+style settings_button:
+    xpos -0.69
+
+    activate_sound "/audio/click3.wav"
 
 default quick_menu = True
 
@@ -364,12 +379,12 @@ screen navigation_buttons():
 
     if main_menu and renpy.variant("pc"):
         if not renpy.get_screen("load") and not renpy.get_screen("save") and not renpy.get_screen("settings"):
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+            textbutton _("Quit") action Quit(confirm=True)
 
     textbutton _("Settings") action ShowMenu("settings")
 
     if not main_menu:
-        textbutton _("Title Screen") action MainMenu()
+        textbutton _("Title Screen") action MainMenu(confirm=True)
 
 
 style navigation_button is gui_button
@@ -891,36 +906,39 @@ style slider_vbox:
 screen history():
 
     tag menu
-
-    ## Avoid predicting this screen, as it can be very large.
     predict False
-
     use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
 
         style_prefix "history"
 
-        for h in _history_list:
+        vbox: 
+            for idx, h in enumerate(_history_list):
 
-            window:
+                if idx > 0 and _history_list[idx - 1].who != h.who:
+                    add "gui/history_screen/history_divider.png":
+                        xsize 1200
+                        xalign 0.0
+                        ypos -75
+                window:
 
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
+                    ## This lays things out properly if history_height is None.
+                    has fixed:
+                        yfit True
 
-                if h.who:
+                    if h.who:
 
-                    label h.who:
-                        style "history_name"
+                        label h.who:
+                            style "history_name"
+                            substitute False
+
+                            ## Take the color of the who text from the Character, if
+                            ## set.
+                            if "color" in h.who_args:
+                                text_color h.who_args["color"]
+
+                    $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+                    text what:
                         substitute False
-
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
-
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
-                    substitute False
 
         if not _history_list:
             label _("The dialogue history is empty.")
@@ -953,12 +971,15 @@ style history_name:
 style history_name_text:
     min_width gui.history_name_width
     textalign gui.history_name_xalign
+    size gui.history_name_size
 
 style history_text:
     xpos gui.history_text_xpos
     ypos gui.history_text_ypos
     xanchor gui.history_text_xalign
-    xsize gui.history_text_width
+    #xsize gui.history_text_width
+    size gui.history_text_size
+
     min_width gui.history_text_width
     textalign gui.history_text_xalign
     layout ("subtitle" if gui.history_text_xalign else "tex")
@@ -1148,10 +1169,18 @@ screen confirm(message, yes_action, no_action):
 
     ## Ensure other screens do not get input while this screen is displayed.
     modal True
-
     zorder 200
-
     style_prefix "confirm"
+
+    python:
+        if message == "Are you sure you want to quit?":
+            message = gui.QUIT_PROMPT
+        elif message == "Are you sure you want to overwrite your save?":
+            message = gui.OVERWRITE_PROMPT
+        elif message == "Loading will lose unsaved progress.\nAre you sure you want to do this?":
+            message = gui.LOADING_PROMPT
+        elif message == "Are you sure you want to return to the main menu?\nThis will lose unsaved progress.":
+            message = gui.MENU_PROMPT
 
     add "gui/overlay/confirm.png"
 
@@ -1176,28 +1205,26 @@ screen confirm(message, yes_action, no_action):
     ## Right-click and escape answer "no".
     key "game_menu" action no_action
 
-
-style confirm_frame is gui_frame
-style confirm_prompt is gui_prompt
-style confirm_prompt_text is gui_prompt_text
-style confirm_button is gui_medium_button
-style confirm_button_text is gui_medium_button_text
-
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Frame("gui/popups/quit_window.png", gui.confirm_frame_borders, tile=gui.frame_tile)
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
 
 style confirm_prompt_text:
+    size gui.confirm_prompt_text_size
     textalign 0.5
     layout "subtitle"
+    color "#140908"
 
 style confirm_button:
     properties gui.button_properties("confirm_button")
 
 style confirm_button_text:
     properties gui.text_properties("confirm_button")
+    hover_size 32
+    hover_color "#320f0f"
+    hover_bold True
 
 
 ## Skip indicator screen #######################################################
