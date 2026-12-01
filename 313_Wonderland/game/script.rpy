@@ -752,11 +752,8 @@ label meeting_charlie_5:
 
     ch "{i}[player_name!u]{/i}?!"
 
-    play ambient "/welcome_to_wonderland_4/comedy_sneaking.wav" fadein 0.5 loop
+    play ambient "/meeting_charlie_5/comedy_sneaking.wav" fadein 0.5 loop
     "You whip around in the voice's direction immediately."
-
-    #$ renpy.music.set_volume(0.75, delay=0.5, channel='sound')
-
     
     mc "Who's there?!"
     mc "I-I've gotta warn you, you don't wanna mess with me!"
@@ -771,7 +768,8 @@ label meeting_charlie_5:
     mc "What the—"
 
     "You drop the stance, taking a cautious step closer to the cloaked figure."
-
+    
+    play sound "/meeting_charlie_5/clothing_rustle.wav" volume 0.6 fadein 1.0
     show charlie shy with dissolve
 
     $ cat_name = "Cat?"
@@ -807,7 +805,7 @@ label meeting_charlie_5:
     "The cat-person groans and leaves its station to join you on the path."
 
     show charlie angry
-    $ cat_name = "Annoyed Cat Person"
+    $ cat_name = "Cat Person"
     ch "You've gotta remember {i}something{/i}.\nPeople don't just end up in a place like this!"
 
     mc "Well, I do, apparently!"
@@ -820,20 +818,24 @@ label meeting_charlie_5:
 
     "With no regard for the cat-like person behind you, you begin staggering down the path as your frustrations boil over."
 
-    $ cat_name = "Cat Person"
     ch "W-Wait up!"
 
+    play sound "/meeting_charlie_5/grassy_steps.wav" volume 0.75 fadein 0.5
     "You don't even turn around when you hear another pair of footsteps start following after yours."
 
     mc "I don't even know if I {i}can{/i} get to work at this rate!"
+    
     mc "All I did was follow my cat into an alley—"
 
+    stop ambient fadeout 1.5
+    
     ch "{i}[player_name]{/i}..."
     "The creature's voice softens in a way you've heard far too often from the people in your life this year."
     "It feels sorry for you."
 
     mc "(Right.)"
-    
+
+    play sound "/meeting_charlie_5/slump_pavement.wav" volume 0.75 fadein 0.5 
     "You slump down onto ground, right in the middle of the path."
 
     $ eyesclose = ImageDissolve("irismask", 0.5, reverse=True)
@@ -844,6 +846,8 @@ label meeting_charlie_5:
     mc "I don't know what I'm doing or why I'm even here!"
 
     "You bury your face in your hands, trying very hard not to have a total meltdown in the most colourful place on earth."
+
+    play sound "/meeting_charlie_5/soft_steps.wav" volume 0.45 fadein 0.2
     "You hear some soft steps around you, and when you open your eyes..."
 
     $ eyesopen = ImageDissolve("irismask", 0.75)
@@ -852,6 +856,7 @@ label meeting_charlie_5:
 
     "The cloaked creature is crouched down with you, one clawed hand outstretched."
 
+    play music "/meeting_charlie_5/charlie_theme.mp3" fadein 1.5
     ch "Come on, [player_name]."
 
     "You could almost laugh at how incredulous it all feels as you take the creature's hand."
@@ -940,8 +945,12 @@ label meeting_charlie_5:
 
     ch "That's just the thing."
 
+    stop music fadeout 0.5
+    play sound "/meeting_charlie_5/record_scratch.wav" fadein 0.2
+    ch "You can't be here with me, [player_name]."
+
+    pause 0.75
     menu:
-        ch "You can't be here with me, [player_name]."
 
         "How could you say that to me?": # pained, grief-absorbed response
             $ charlie_bad_1 = True
@@ -1064,6 +1073,7 @@ label meeting_charlie_5:
 
     ch "Huh? No, I—"
 
+    play music "/welcome_to_wonderland_4/wonderland_bgm.mp3" volume 0.85 fadein 4.0
     "You take his hand before he can say another word, a watery laugh escaping you as you pull him along the path, past rows upon rows of luminscent flora."
     
     mc "Loosen up, buddy!"
@@ -1085,7 +1095,10 @@ label meeting_charlie_5:
 
     show charlie neutral
 
-    "You cut him off before he can say the words you don't want to hear right now. You steel yourself as you march on forward, taking Charlie in the direction of a rainbow mushroom cluster."
+    "You cut him off before he can say the words you don't want to hear right now."
+
+    play sound "/meeting_princess_6/dragged_steps.wav" volume 0.75 fadein 0.25 loop
+    "You march on forward, taking Charlie in the direction of a rainbow mushroom cluster."
     "You look back to him over your shoulder as you walk, forcing a grin in an effort to lift his mood."
 
     jump meeting_princess_6
@@ -1095,11 +1108,20 @@ label meeting_princess_6:
     scene bg blue_wonderland with dissolve
     mc "Look at those things! Are they native to this place?"
 
+    stop sound fadeout 1.5
+    
+    $ renpy.music.set_volume(0.06, delay=0.85, channel="music")
+
     "The only reply you hear is a startled gasp before you feel yourself collide with something {i}poofy{/i}," 
+    
+    play sound "/meeting_princess_6/cloth_impact.wav" volume 1.5
+    play sound2 "/meeting_princess_6/princess_gasp.wav" volume 1.5
     show black with flash
-    
+    pause 0.5
+
+    play sound "/meeting_princess_6/collide_fall.wav" volume 0.3 fadein 0.25
     "...Sending yourself back to the ground in an inelegant tumble."
-    
+
     pr "Oh my—!"
 
     mc "{w=1}...{w=1}Urgh."
@@ -1111,16 +1133,18 @@ label meeting_princess_6:
 
     scene bg blue_wonderland_dark with eyesopen
     pause 1.0
-    show princess surprise_both_hands with dissolve
+    play sound "/meeting_princess_6/twinkle1.wav" volume 0.75 fadein 0.5
+    show princess surprise_both_hands 
+    with dissolve
     pause 1.0
 
     $ princess_name = "???"
 
     $ princess_name = "Princess"
-    "She laughs at your astonishment, helping you up."
+    "She laughs at your astonishment, eyes dazzling with an amused curiosity."
     show princess neutral with dissolve
 
-    "Looking up, your eyes get lost in a golden-crowned whirlwind of flouncy pink standing above you."
+    "You can't help but get lost in the golden-crowned whirlwind of flouncy pink standing above you."
 
     mc "(Is that really a princess?)"
     mc "(Even her laugh was melodic.)"
@@ -1147,10 +1171,15 @@ label meeting_princess_6:
     show princess neutral
     scene bg castle_exterior_dark with dissolve
     
+    play sound "/meeting_charlie_5/clothing_rustle.wav" volume 0.4 fadein 0.25
     "Suddenly feeling even more out of place, you scramble up, dusting yourself off. You eye the massive pink doors looming above you."
 
-    scene bg castle_exterior with dissolve
+    $ renpy.music.set_volume(0.35, delay=1.5, channel="music")
+    play sound2 "/meeting_princess_6/twinkle2.wav" volume 0.5 fadein 0.25
+    show bg castle_exterior 
+    with dissolve
 
+    stop sound2 fadeout 1.2
     pause 1.0
     
     mc "I don’t really know myself, I was just with a friend and—"
@@ -1217,7 +1246,10 @@ label meeting_princess_6:
     show bg castle_exterior_dark with dissolve
     pause 1.5
 
-    show bg castle_exterior with flash_princess
+    $ renpy.music.set_volume(0.1, delay=1.0, channel="music")
+    play sound "/morning_rush_1/suspense_reaction.wav" volume 0.5
+    show bg castle_exterior 
+    with flash_princess
     # SFX : SUDDEN FOOTSTEP
     pr "Oh, there's no need to concern yourself with all that!"
 
@@ -1225,7 +1257,8 @@ label meeting_princess_6:
     pr "I can handle it all. After all, I do know everyone who knows everyone around here!"
 
     show princess surprise_one_hand with dissolve
-    pr "Aaaaand I'm an exceptionally generous host! You'll be fed, watered, and dressed in something far more suitable, with a touch of sparkle to finish."
+    pr "Aaaaand I'm an exceptionally generous host!"
+    pr "You'll be fed, watered, and dressed in something far more suitable, with a touch of sparkle to finish."
     show princess smile_both_hands 
     pr "I’ve a lovely ensemble and jewelry that would suit you perfectly!"
 
@@ -1243,6 +1276,7 @@ label meeting_princess_6:
     "The Princess' face darkens slightly before she huffs and begins to turn away."
     pause 0.75 
 
+    $ renpy.music.set_volume(0.0, delay=0.35, channel="music")
     show bg castle_exterior_dark with dissolve
     pr "Honestly, turning down royalty?"
     pr "How unbecoming."
