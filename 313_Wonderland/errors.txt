@@ -2,13 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 727: end of line expected.
-    style slot_button_text:-0.5
-                           ^
-
-File "game/screens.rpy", line 733: expected 'simple_expression' not found.
-    yalign
-           ^
+File "game/screens.rpy", line 936: '(' was never closed
+    foreground Frame("gui/button/radio_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4
+                    ^
 
 Ren'Py Version: Ren'Py 8.5.3.26051504
-Tue Dec  1 22:48:58 2026
+Tue Dec  1 23:23:33 2026

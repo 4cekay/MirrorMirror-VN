@@ -591,7 +591,7 @@ style game_menu_content_frame:
     top_margin 15
 
 style game_menu_viewport:
-    xsize 1380
+    xsize 1600
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
@@ -783,7 +783,7 @@ screen settings():
     use game_menu(_("Settings"), scroll="viewport"):
 
         vbox:
-            
+            xsize 1.0
             grid 2 1:
                 xfill True
                 allow_underfull True
@@ -913,8 +913,8 @@ style slider_pref_vbox is pref_vbox
 
 style mute_all_button:
     is check_button
-    xpos 40
-    ypos 50
+    xpos 0.9
+    ypos -160
 
 style mute_all_button_text is check_button_text
 
@@ -933,9 +933,10 @@ style radio_vbox:
 
 style radio_button:
     properties gui.button_properties("radio_button")
-    foreground Frame("gui/button/radio_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4, xpos=-20)
+    foreground Frame("gui/button/radio_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4)
 
 style radio_button_text:
+    xpos 20
     properties gui.text_properties("radio_button")
     hover_bold True
 
@@ -943,10 +944,12 @@ style check_vbox:
     spacing gui.pref_button_spacing
 
 style check_button:
+    xpos 20
     properties gui.button_properties("check_button")
-    foreground Frame("gui/button/check_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4, xpos=-20)
+    foreground Frame("gui/button/check_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4)
 
 style check_button_text:
+    xpos 20
     properties gui.text_properties("check_button")
     hover_bold True
 
