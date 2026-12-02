@@ -465,15 +465,11 @@ init python:
         // returns rgb = glass color, a = how much of this panel covers the pixel
         // a panel with zero size (z <= x) is switched off
         vec4 glass_panel(vec2 uv, vec4 panel, float skew, float freq) {
-            if (panel.z <= panel.x) {
-                return vec4(0.0);
-            }
-            vec2 p = (uv - panel.xy) / (panel.zw - panel.xy);
+            float panel_on = step(0.0001, panel.z - panel.x);
+            vec2 size = max(panel.zw - panel.xy, vec2(0.0001));
+            vec2 p = (uv - panel.xy) / size;
             float sx = p.x + (p.y - 0.5) * skew;
-            float inside = step(0.0, sx) * step(sx, 1.0) * step(0.0, p.y) * step(p.y, 1.0);
-            if (inside < 0.5) {
-                return vec4(0.0);
-            }
+            float inside = step(0.0, sx) * step(sx, 1.0) * step(0.0, p.y) * step(p.y, 1.0) * panel_on;
             vec2 center = (panel.xy + panel.zw) * 0.5;
             vec2 zuv = center + (uv - center) / u_zoom;
             float w = sin(p.x * freq) + 0.5 * sin(p.x * freq * 2.3 + 1.7);
@@ -490,7 +486,7 @@ init python:
         vec4 base = texture2D(tex0, uv);
 
         // u_only = 1: draw only the glass panels, transparent everywhere else
-        vec4 result = (u_only > 0.5) ? vec4(0.0) : base;
+        vec4 result = base * (1.0 - u_only);
         vec4 g;
 
         // panel 0 = dialogue (skew.x / freq.x)
@@ -531,10 +527,12 @@ init python:
     GLASS_BUTTON_H = 114                     # choice_button ysize
     GLASS_CHOICE_CENTER_Y = 405              # choice_vbox ypos (it's centered on this)
 
-    ## save slots
+    ## save slots: where the top-left corner of the "fixed" in file_slots sits
+    ## on the screen, in pixels. Slot size and spacing are read from your gui
+    ## values (gui.slot_button_width / height / slot_spacing / file_slot_cols)
     GLASS_SAVE_ORIGIN = (0, 0)
 
-    ## side slant in degrees from vertical (0 = straight sides) degrees from figma
+    ## side slant in degrees from vertical (0 = straight sides)
     GLASS_SKEW_DIALOGUE_DEG = 15.0           # dialogue box
     GLASS_SKEW_CHOICE_DEG = 22.0             # choice bars
     GLASS_SKEW_SAVE_DEG = 15.0               # save slots
@@ -545,10 +543,11 @@ init python:
         return (x / sw, y / sh, (x + w) / sw, (y + h) / sh)
 
     def glass_skew(deg, w, h):
+        ## Converts a slant angle into the shader's skew value for a panel of size w x h
         return math.tan(math.radians(deg)) * h / float(w)
 
     def glass_choice_rects(n):
-        ## each choice bar sits for n buttons in the centered vbox
+        ## Where each choice bar sits for n buttons in the centered vbox
         if n <= 0:
             return [GLASS_OFF, GLASS_OFF, GLASS_OFF]
         spacing = gui.choice_spacing
@@ -569,7 +568,7 @@ init python:
         return math.tan(math.radians(GLASS_SKEW_SAVE_DEG)) * gui.slot_button_height
 
     def glass_save_rect(i):
-        ## grid for the save slots, with a slant on the top and bottom edges
+        ## Rect for save slot i (0-5), left to right, top to bottom
         w = gui.slot_button_width
         h = gui.slot_button_height
         col = i % gui.file_slot_cols
@@ -584,7 +583,7 @@ init python:
         return (0.0, 0.0, glass_skew(GLASS_SKEW_SAVE_DEG, w, gui.slot_button_height), 0.0)
 
     def glass_set(dialogue=None, choices=None):
-        ## status updates what should be showing, and touch the layer only if something changed
+        ## Update what should be showing, and touch the layer only if something changed
         if dialogue is not None:
             store.glass_dialogue = dialogue
         if choices is not None:
@@ -612,7 +611,7 @@ init python:
             layer="master")
 
     def glass_watch():
-        ## turn glass off once their screen is really gone
+        ## Turn things off once their screen is really gone
         if store.glass_dialogue and renpy.get_screen("say") is None:
             glass_set(dialogue=False)
         if store.glass_choices and renpy.get_screen("choice") is None:
@@ -624,7 +623,7 @@ default glass_dialogue = False
 default glass_choices = 0
 default glass_applied = (False, 0)
 
-## dialogue + choices
+## dialogue + choices, applied to the master layer
 transform glass_multi(p0, p1, p2, p3, skew):
     mesh True
     shader "glass.multi"
@@ -646,7 +645,7 @@ transform glass_multi(p0, p1, p2, p3, skew):
     u_dim     0.9
     u_zoom    1.2
 
-## 6 save / load slots
+## 6 save / load slots, drawn from inside file_slots
 transform glass_save:
     mesh True
     shader "glass.multi"
@@ -671,7 +670,7 @@ transform glass_save:
 screen glass_watch():
     timer 0.1 repeat True action Function(glass_watch)
 
-## re-applies the glass after loading a save
+## Re-applies the glass after loading a save
 label after_load:
     $ glass_applied = None
     $ glass_set()
