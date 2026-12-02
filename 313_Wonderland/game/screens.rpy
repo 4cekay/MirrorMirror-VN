@@ -82,6 +82,7 @@ style frame:
 screen say(who, what):
 
     if who is None:
+        
         frame:
             style "narration"
             text what id "what" style "narration_text"

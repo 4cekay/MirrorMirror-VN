@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 936: '(' was never closed
-    foreground Frame("gui/button/radio_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4
-                    ^
+File "game/screens.rpy", line 718: keyword argument 'xpos' appears more than once in a fixed statement.
+    xpos -GLASS_SAVE_ORIGIN[0]
+        ^
 
 Ren'Py Version: Ren'Py 8.5.3.26051504
-Tue Dec  1 23:23:33 2026
+Wed Dec  2 01:11:54 2026

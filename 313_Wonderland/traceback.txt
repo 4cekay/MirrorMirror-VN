@@ -1,69 +1,44 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/screens.rpy", line 657, in execute
-    screen save():
-  File "game/screens.rpy", line 657, in execute
-    screen save():
-  File "game/screens.rpy", line 661, in execute
-    use file_slots(_("Save Game"))
-  File "game/screens.rpy", line 671, in execute
-    screen file_slots(title):
-  File "game/screens.rpy", line 671, in execute
-    screen file_slots(title):
-  File "game/screens.rpy", line 673, in execute
-    use game_menu(title):
-  File "game/screens.rpy", line 463, in execute
-    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
-  File "game/screens.rpy", line 463, in execute
-    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
-  File "game/screens.rpy", line 469, in execute
-    frame:
-  File "game/screens.rpy", line 472, in execute
-    hbox:
-  File "game/screens.rpy", line 477, in execute
-    frame:
-  File "game/screens.rpy", line 480, in execute
-    if scroll == "viewport":
-  File "game/screens.rpy", line 515, in execute
-    transclude
-  File "game/screens.rpy", line 673, in execute
-    use game_menu(title):
-  File "game/screens.rpy", line 675, in execute
-    fixed:
-  File "game/screens.rpy", line 681, in execute
-    grid gui.file_slot_cols 6: # max slots = 6
-  File "game/screens.rpy", line 687, in execute
-    for i in range(gui.file_slot_cols * gui.file_slot_rows):
-  File "game/screens.rpy", line 690, in execute
-    button:
-  File "game/screens.rpy", line 693, in execute
-    has vbox
-  File "game/screens.rpy", line 703, in execute
-    if FileSaveName(slot_num):
-  File "game/screens.rpy", line 704, in execute
-    textbutton _("Delete") :
-  File "game/screens.rpy", line 704, in keywords
-    textbutton _("Delete") :
-  File "game/screens.rpy", line 705, in <module>
-    action FileDelete(slot)
-                      ^^^^ 
-NameError: name 'slot' is not defined
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1136, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1186, in renpy.gl2.gl2draw.GL2Draw.render_to_texture
+  File "renpy/gl2/gl2texture.pyx", line 215, in renpy.gl2.gl2texture.TextureLoader.render_to_texture
+  File "renpy/gl2/gl2texture.pyx", line 421, in renpy.gl2.gl2texture.GLTexture.from_render
+  File "renpy/gl2/gl2draw.pyx", line 1809, in renpy.gl2.gl2draw.draw_render
+  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+[Previous line repeated 7 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1648, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+  File "renpy/gl2/gl2draw.pyx", line 1578, in renpy.gl2.gl2draw.GL2DrawingContext.draw_model
+  File "renpy/gl2/gl2shader.pyx", line 287, in renpy.gl2.gl2shader.Program.load
+  File "renpy/gl2/gl2shader.pyx", line 270, in renpy.gl2.gl2shader.Program.load_shader
+renpy.gl2.gl2shader.ShaderError: 0(32) : error C1503: undefined variable "u_zoom"
+0(34) : error C1503: undefined variable "u_distort"
+0(36) : error C1503: undefined variable "u_disp"
+0(38) : error C1503: undefined variable "u_disp"
+0(39) : error C1503: undefined variable "u_dim"
+
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "renpy/common/00gamemenu.rpy", line 179, in script
-    $ ui.interact()
+  File "renpy/common/_layout/screen_main_menu.rpym", line 28, in script
+    python hide:
   File "renpy/ast.py", line 1193, in execute
     renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/python.py", line 1276, in py_exec_bytecode
     exec(bytecode, globals, locals)
     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/common/00gamemenu.rpy", line 179, in <module>
-    $ ui.interact()
-      ~~~~~~~~~~~^^
+  File "renpy/common/_layout/screen_main_menu.rpym", line 28, in <module>
+    python hide:
+  File "renpy/common/_layout/screen_main_menu.rpym", line 35, in _execute_python_hide
+    ui.interact()
+    ~~~~~~~~~~~^^
   File "renpy/ui.py", line 306, in interact
     rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -77,86 +52,38 @@ Traceback (most recent call last):
         ^^^^^^^^^
     )
     ^
-  File "renpy/display/core.py", line 2709, in interact_core
-    root_widget.visit_all(lambda d: d.per_interact())
-    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/displayable.py", line 460, in visit_all
-    d.visit_all(callback, seen)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "renpy/display/displayable.py", line 460, in visit_all
-    d.visit_all(callback, seen)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "renpy/display/displayable.py", line 460, in visit_all
-    d.visit_all(callback, seen)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "renpy/display/screen.py", line 503, in visit_all
-    callback(self)
-    ~~~~~~~~^^^^^^
-  File "renpy/display/core.py", line 2709, in <lambda>
-    root_widget.visit_all(lambda d: d.per_interact())
-                                    ~~~~~~~~~~~~~~^^ 
-  File "renpy/display/screen.py", line 514, in per_interact
-    self.update()
-    ~~~~~~~~~~~^^
-  File "renpy/display/screen.py", line 715, in update
-    self.screen.function(**self.scope)
-    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "game/screens.rpy", line 657, in execute
-    screen save():
-  File "game/screens.rpy", line 657, in execute
-    screen save():
-  File "game/screens.rpy", line 661, in execute
-    use file_slots(_("Save Game"))
-  File "game/screens.rpy", line 671, in execute
-    screen file_slots(title):
-  File "game/screens.rpy", line 671, in execute
-    screen file_slots(title):
-  File "game/screens.rpy", line 673, in execute
-    use game_menu(title):
-  File "game/screens.rpy", line 463, in execute
-    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
-  File "game/screens.rpy", line 463, in execute
-    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
-  File "game/screens.rpy", line 469, in execute
-    frame:
-  File "game/screens.rpy", line 472, in execute
-    hbox:
-  File "game/screens.rpy", line 477, in execute
-    frame:
-  File "game/screens.rpy", line 480, in execute
-    if scroll == "viewport":
-  File "game/screens.rpy", line 515, in execute
-    transclude
-  File "game/screens.rpy", line 673, in execute
-    use game_menu(title):
-  File "game/screens.rpy", line 675, in execute
-    fixed:
-  File "game/screens.rpy", line 681, in execute
-    grid gui.file_slot_cols 6: # max slots = 6
-  File "game/screens.rpy", line 687, in execute
-    for i in range(gui.file_slot_cols * gui.file_slot_rows):
-  File "game/screens.rpy", line 690, in execute
-    button:
-  File "game/screens.rpy", line 693, in execute
-    has vbox
-  File "game/screens.rpy", line 703, in execute
-    if FileSaveName(slot_num):
-  File "game/screens.rpy", line 704, in execute
-    textbutton _("Delete") :
-  File "game/screens.rpy", line 704, in keywords
-    textbutton _("Delete") :
-  File "renpy/python.py", line 1308, in py_eval
-    return py_eval_bytecode(code, globals, locals)
-           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/python.py", line 1301, in py_eval_bytecode
-    return eval(bytecode, globals, locals)
-           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "game/screens.rpy", line 705, in <module>
-    action FileDelete(slot)
-                      ^^^^ 
-NameError: name 'slot' is not defined
+  File "renpy/display/core.py", line 2842, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 1286, in draw_screen
+    renpy.display.draw.draw_screen(surftree)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
+  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1136, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
+  File "renpy/gl2/gl2draw.pyx", line 1186, in renpy.gl2.gl2draw.GL2Draw.render_to_texture
+  File "renpy/gl2/gl2texture.pyx", line 215, in renpy.gl2.gl2texture.TextureLoader.render_to_texture
+  File "renpy/gl2/gl2texture.pyx", line 421, in renpy.gl2.gl2texture.GLTexture.from_render
+  File "renpy/gl2/gl2draw.pyx", line 1809, in renpy.gl2.gl2draw.draw_render
+  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+[Previous line repeated 7 more times]
+  File "renpy/gl2/gl2draw.pyx", line 1648, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
+  File "renpy/gl2/gl2draw.pyx", line 1578, in renpy.gl2.gl2draw.GL2DrawingContext.draw_model
+  File "renpy/gl2/gl2shadercache.py", line 372, in get
+    rv.load()
+    ~~~~~~~^^
+  File "renpy/gl2/gl2shader.pyx", line 287, in renpy.gl2.gl2shader.Program.load
+  File "renpy/gl2/gl2shader.pyx", line 270, in renpy.gl2.gl2shader.Program.load_shader
+renpy.gl2.gl2shader.ShaderError: 0(32) : error C1503: undefined variable "u_zoom"
+0(34) : error C1503: undefined variable "u_distort"
+0(36) : error C1503: undefined variable "u_disp"
+0(38) : error C1503: undefined variable "u_disp"
+0(39) : error C1503: undefined variable "u_dim"
+
 
 Windows-11-10.0.26200-SP0 AMD64
 Ren'Py 8.5.3.26051504
 Mirror Mirror 1.0
-Tue Dec  1 22:59:39 2026
+Wed Dec  2 01:21:55 2026
