@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 936: '(' was never closed
-    foreground Frame("gui/button/radio_[prefix_]foreground.png", xsize=28, ysize=24, yalign=0.4
-                    ^
+File "game/gui.rpy", line 589: invalid syntax
+    default glass_dialogue = False
+            ^^^^^^^^^^^^^^
 
-Ren'Py Version: Ren'Py 8.5.3.26051504
-Tue Dec  1 23:23:33 2026
+Ren'Py Version: Ren'Py 8.6.2.26112614
+Wed Dec  2 00:09:57 2026
