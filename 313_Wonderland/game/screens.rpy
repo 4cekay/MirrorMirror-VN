@@ -91,14 +91,15 @@ screen say(who, what):
 
             if len(who.strip()) > 0:
                 window:
-                    id "namebox"
-                    style "char_name"
+                    id "nameplate"
+                    style "nameplate"
                     text who id "who"
 
             text what id "what"
 
     if who is not None:
         use quick_menu
+
 ## Make the namebox available for styling through the Character object.
 init python:
     config.character_id_prefixes.append('namebox')
@@ -110,17 +111,11 @@ style say_thought is say_dialogue
 
 
 style window:
-    xalign 0.5
-    xfill True
+    xpos gui.textbox_xpos
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image(gui.textbox_background, xalign=0.5, yalign=gui.textbox_yalign)
-
-style char_name:
-    xpos gui.name_xpos
-    xanchor gui.name_xalign
-    ypos gui.name_ypos
+    background Image(gui.textbox_background)
 
 style narration:
     xalign 0.5
@@ -130,10 +125,22 @@ style narration:
 
     background gui.narration_background
 
-style say_label:
+style nameplate:
+    xsize gui.nameplate_width
+    ysize gui.nameplate_height
+    xpos gui.nameplate_xpos
+    ypos gui.nameplate_ypos
+    xalign gui.nameplate_xalign
+    yalign gui.nameplate_yalign
+
+    background Image(gui.nameplate_background)
+
+
+style say_label: # Character Name
     properties gui.text_properties("name", accent=True)
     xalign gui.name_xalign
-    yalign 0.5
+    yalign gui.name_yalign
+    ypos gui.name_ypos
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
@@ -217,8 +224,8 @@ style choice_vbox:
 style choice_button:
     is default
     xalign 0.5
-    xsize 1711  
-    ysize 114   
+    xsize gui.choice_button_width
+    ysize gui.choice_button_height
     
     idle_background Frame("gui/dialogue_box/dialogue_choice_idle.png", 10, 10)
     hover_background Frame("gui/dialogue_box/dialogue_choice_hover.png", 10, 10)
@@ -357,15 +364,7 @@ screen navigation():
             use navigation_buttons
 
     else:
-        
-        vbox:
-            style_prefix "navigation"
-
-            xpos 0.07
-            yalign 0.5
-            spacing 35
-
-            use navigation_buttons
+        use game_menu_dropdown
 
 
 screen navigation_buttons():
@@ -465,17 +464,13 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     style_prefix "game_menu"
 
-    if main_menu:
-        add gui.main_menu_background
-    else:
-        add gui.game_menu_background
+    add gui.game_menu_background
 
     frame:
         style "game_menu_outer_frame"
 
         hbox:
 
-            ## Reserve space for the navigation section.
             frame:
                 style "game_menu_navigation_frame"
 
@@ -524,7 +519,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     textbutton _("Back"):
         style "return_button"
 
-        xalign 0.08
+        xalign 0.09
 
         action Return()
 
@@ -533,6 +528,39 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     if main_menu:
         key "game_menu" action ShowMenu("main_menu")
 
+default dropdown_open = False
+
+screen game_menu_dropdown():
+
+    on "show" action SetVariable("dropdown_open", False)
+
+    if dropdown_open:
+
+        add "/gui/overlay/confirm.png" at dropdown_fade
+
+        button:
+            xfill True
+            yfill True
+            action SetVariable("dropdown_open", False)
+
+    button:
+        style "dropdown_toggle"
+        action ToggleVariable("dropdown_open")
+
+        vbox:
+            xalign 0.5
+            yalign 0.5
+            add "/gui/menu_logos/menu_button.png"
+
+
+    if dropdown_open:
+        vbox:
+            style_prefix "dropdown"
+            xalign gui.dropdown_menu_xalign
+            ypos gui.dropdown_menu_ypos
+            at dropdown_fade
+
+            use navigation_buttons
 
 style game_menu_outer_frame is empty
 style game_menu_navigation_frame is empty
@@ -549,16 +577,16 @@ style return_button_text is navigation_button_text
 
 style game_menu_outer_frame:
     bottom_padding 45
-    top_padding 180
+    top_padding 250
 
-    background "gui/overlay/game_menu.png"
+    #background "gui/overlay/game_menu.png"
 
 style game_menu_navigation_frame:
-    xsize 420
+    xsize 200
     yfill True
 
 style game_menu_content_frame:
-    left_margin 60
+    left_margin 20
     right_margin 30
     top_margin 15
 
@@ -572,18 +600,48 @@ style game_menu_side:
     spacing 15
 
 style game_menu_label:
-    xpos 75
+    xpos 0.09
+    ypos 0.1
     ysize 180
 
 style game_menu_label_text:
-    size 75
+    size 56
     color gui.accent_color
     yalign 0.5
 
 style return_button:
     xpos gui.navigation_xpos
-    yalign 1.0
-    yoffset -45
+    yalign 0.9
+    yoffset -10
+
+## DROPDOWN STYLING
+
+# menu button
+style dropdown_toggle:
+    xpos 0.88
+    ypos 0.15
+
+    activate_sound "/audio/click2.wav"
+
+# menu nav options
+transform dropdown_marker:
+    xalign 1.0          
+    xanchor 0.0         
+    xoffset 8          
+    yalign 0.5  
+
+style dropdown_button:
+    xsize 260
+    padding (15, 8)
+    background None
+    hover_foreground At("gui/menu_logos/menu_scrollbar.png", dropdown_marker)
+
+style dropdown_button_text:
+    size 28
+    color "#ffffff"
+    hover_color "#ffd966"
+    xalign 1.0
+    text_align 1.0
 
 
 ## Load and Save screens #######################################################
@@ -614,46 +672,38 @@ screen file_slots(title):
     use game_menu(title):
 
         fixed:
+            ypos 0.0
+            xpos -0.025
 
-            label _("PLAYTHROUGHS"):
-                style "slot_page_title"
-
-            viewport id "slot_viewport":
-                area (85, 80, 1000, 600) 
-                mousewheel True
-                draggable True
-                scrollbars None # below 
-
-                $ line_count = gui.file_slot_cols * gui.file_slot_rows
+            $ line_count = gui.file_slot_cols * gui.file_slot_rows
                 
-                grid gui.file_slot_cols 12: # max slots = 12
-                    style_prefix "slot"
-                    xalign 0.0
-                    yalign 0.0
-                    spacing gui.slot_spacing
+            grid gui.file_slot_cols 6: # max slots = 6
+                style_prefix "slot"
+                xalign 0.0
+                yalign 0.0
+                spacing gui.slot_spacing
 
-                    for i in range(gui.file_slot_cols * 12):
-                        $ slot_num = str(i + 1)
+                for i in range(gui.file_slot_cols * gui.file_slot_rows):
+                    $ slot_num = str(i + 1)
 
-                        button:
-                            action FileAction(slot_num)
+                    button:
+                        action FileAction(slot_num)
 
-                            has vbox
+                        has vbox
 
-                            $ file_time = FileTime(slot_num, format=_("{#file_time}%A, %B %d %Y, %H:%M"), empty=_("An adventure yet to begin."))
+                        text FileSaveName(slot_num, empty=_("An adventure yet to begin.")):
+                            style "slot_name_text"
 
-                            text "[file_time!t]":
-                                style "slot_time_text"
+                        $ file_time = FileTime(slot_num, format=_("{#file_time}%A, %B %d %Y, %H:%M"))
 
-
-                            key "save_delete" action FileDelete(slot_num)
-
-            vbar value YScrollValue("slot_viewport"):
-                xalign 0.9
-                ypos 80
-                ysize 600
-                style "slot_vscrollbar"
-
+                        text "[file_time!t]":
+                            style "slot_time_text"
+                            
+                        if FileSaveName(slot_num):
+                            textbutton _("Delete") :
+                                action FileDelete(slot_num)
+                                style "slot_delete_button"
+                        
             ## This ensures the input will get the enter event before any of the
             ## buttons do.
             order_reverse True
@@ -663,6 +713,7 @@ style slot_button is gui_button
 style slot_button_text is gui_button_text
 style slot_time_text is slot_button_text
 style slot_name_text is slot_button_text
+style slot_delete_button is slot_button_text
 
 style slot_button:
     properties gui.button_properties("slot_button")
@@ -675,25 +726,47 @@ style slot_button_text:
 
 
 style slot_page_title:
-    xalign 0.35
+    xalign 0.5
     ypos -0.10
     
     
 style slot_page_title_text:
-    size 56
+    size 40
     color gui.text_color
     font gui.interface_text_font
     underline True
 
-style slot_time_text:
-    size 32
-    xpos 1.0
-    ypos 2.0
+style slot_name_text:
+    size 26
+    color gui.accent_color
     xalign 0.5
+    yalign 0.5
 
-style slot_vscrollbar:
-    unscrollable "hide"
+    xpos 215
+    ypos 75 
+    underline True
 
+style slot_time_text:
+    size 20
+    color gui.insensitive_color
+    xalign 0.5
+    yalign 0.5
+
+    xpos 215
+    ypos 85
+
+style slot_delete_button:
+    xpos 215
+    ypos 135
+    
+style slot_delete_button_text:
+    size 24
+
+    idle_color gui.insensitive_color
+    hover_color "#a71212"
+    hover_underline True
+
+    
 
 
 ## Preferences screen ##########################################################
@@ -711,54 +784,59 @@ screen settings():
 
         vbox:
             
-            hbox:
-                box_wrap True
-
+            grid 2 1:
+                xfill True
+                allow_underfull True
+                
                 if renpy.variant("pc") or renpy.variant("web"):
 
                     vbox:
                         style_prefix "radio"
+                        xsize 1.0
+                        xoffset 30
+
                         label _("Display"):
-                            xalign 0.5
+                            xalign 0.0
 
                         add "/gui/settings/setting_divider.png":
-                            xalign 0.5
-                            xsize 220
+                            xalign 0.0
+                            xsize 0.8
                             ysize 7
 
                         textbutton _("Window"):
                             action [ Preference("display", "window"), Function(renpy.restart_interaction) ]
-                            xalign 0.5
+                            xalign 0.0
                             ypos 20
 
                         textbutton _("Fullscreen"):
                             action [ Preference("display", "fullscreen"), Function(renpy.restart_interaction) ]
-                            xalign 0.5
+                            xalign 0.0
                             ypos 20
 
                 vbox:
                     style_prefix "check"
                     label _("Skip"):
-                        xalign 0.5
+                        xalign 0.0
+                        xsize 1.0
 
                     add "/gui/settings/setting_divider.png":
-                            xalign 0.5
-                            xsize 220
+                            xalign 0.0
+                            xsize 0.8
                             ysize 7
                     
                     textbutton _("Unseen Text"):
                         action Preference("skip", "toggle")
-                        xalign 0.5
+                        xalign 0.0
                         ypos 20
 
                     textbutton _("After Choices"):
                         action Preference("after choices", "toggle")
-                        xalign 0.5
+                        xalign 0.0
                         ypos 20
 
                     textbutton _("Transitions"):
                         action InvertSelected(Preference("transitions", "toggle"))
-                        xalign 0.5
+                        xalign 0.0
                         ypos 20
 
                 ## Additional vboxes of type "radio_pref" or "check_pref" can be

@@ -163,6 +163,7 @@ transform ending_name_pos:
 
 # Startup Sequence
 label start:
+    $ save_name = "???"
 
     $ player_name = renpy.input("Who are you?", default="Gwen", length=12)
     $ player_name = player_name.strip()
@@ -184,6 +185,8 @@ label start:
     
 label morning_rush_1:
     # 1: Morning Rush
+
+    $ save_name = "Ch. 1: Morning Rush"
 
     scene bg bedroom with dissolve 
     
@@ -270,16 +273,17 @@ label morning_rush_1:
     
     play sound "/morning_rush_1/rummaging1.wav" fadein 1.0
 
+    mc "(Where did I put my ID?)"
+
     menu:
-        mc "(Where did I put my ID?)"
         "{w=0.3}Right, over there!":
             stop sound
             pass
 
     play sound "/morning_rush_1/rummaging2.wav" volume 0.75 fadein 1.0
 
+    mc "(I swear I left that report on the desk.)"
     menu:
-        mc "(I swear I left that report on the desk.)"
         "That was not there yesterday.":
             stop sound
             pass
@@ -297,7 +301,7 @@ label morning_rush_1:
     mc "–Oh!"
     mc "I almost forgot your breakfast, sorry Char–"
 
-    play music "/morning_rush_1/emotional_music.wav" volume 0.5 fadein 1.0
+    play music "/bgm/sentimental.wav" volume 0.5 fadein 1.0
     show shot cat_food
     with dissolve
 
@@ -326,6 +330,9 @@ label morning_rush_1:
 
 label dead_sprint_2:
     # 2: Dead Sprint
+
+    $ save_name = "Ch. 2: Dead Sprint"
+
     "You fling yourself out the front door, right past the elevator to sprint down the back stairwell and out of the building."
     
     stop sound2 fadeout 0.5
@@ -478,6 +485,8 @@ label dead_sprint_2:
 label alley_chase_3: 
     # 3: Alley Chase
 
+    $ save_name = "Ch. 3: Alley Chase"
+
     "Despite the clock ticking closer to the start of your shift, you feel an inexplicable draw towards the creature that was before you moments ago."
     "Without a second thought, {w}\ncrazy as it may be, {w}\nyou find yourself unable to do anything but–"
 
@@ -501,7 +510,7 @@ label alley_chase_3:
     mc "You know my cardio sucks, Char–!"
     pause 0.65
     stop sound
-    play sound "/alley_chase_3/ground_thud.wav" volume 0.9
+    play sound "/alley_chase_3/ground_impact.mp3" fadein 0.5
     show shot gwen_fall
     with flash
     mc "WHOA!"
@@ -605,7 +614,7 @@ label alley_chase_3:
 
     "Your knees buckle as you reach the end and force yourself out with all your strength, barely catching yourself against the rough brick wall."
 
-    play sound "portal.mp3" volume 0.5 fadein 1.0
+    play sound "/alley_chase_3/portal.mp3" volume 0.5 fadein 1.0
     "{w=0.5}Every inhale feels shallow, and you feel your eyelids growing heavy as you struggle to focus your vision once more."
 
     $ renpy.music.set_volume(0.75, delay=0.5, channel='sound')
@@ -642,11 +651,12 @@ label alley_chase_3:
             
             pass
     
-    jump welcome_to_wonderland_4
-    
+    jump welcome_to_wonderland_4    
     
 label welcome_to_wonderland_4:
     # 4: Welcome to Wonderland
+
+    $ save_name = "Ch. 4: Welcome to Wonderland"
     
     scene black 
     with dissolve
@@ -699,7 +709,7 @@ label welcome_to_wonderland_4:
     
     mc "Where even {i}are{/i} you, Charl-"
     
-    play music "/welcome_to_wonderland_4/wonderland_bgm.mp3" fadein 4.0
+    play music "/bgm/wonderland_theme.mp3" fadein 4.0
     show bg wonderland with dissolve
 
     mc "{w=1.0}... {w=0.5}\n...{w=0.5}\n..."
@@ -743,6 +753,8 @@ label welcome_to_wonderland_4:
     jump meeting_charlie_5
 
 label meeting_charlie_5:
+
+    $ save_name = "Ch. 5: Meeting Charlie"
 
     $ cat_name = "???"
 
@@ -856,7 +868,7 @@ label meeting_charlie_5:
 
     "The cloaked creature is crouched down with you, one clawed hand outstretched."
 
-    play music "/meeting_charlie_5/charlie_theme.mp3" fadein 1.5
+    play music "/bgm/charlie_theme.mp3" fadein 1.5
     ch "Come on, [player_name]."
 
     "You could almost laugh at how incredulous it all feels as you take the creature's hand."
@@ -1073,7 +1085,7 @@ label meeting_charlie_5:
 
     ch "Huh? No, I—"
 
-    play music "/welcome_to_wonderland_4/wonderland_bgm.mp3" volume 0.85 fadein 4.0
+    play music "/bgm/wonderland_theme.mp3" volume 0.85 fadein 4.0
     "You take his hand before he can say another word, a watery laugh escaping you as you pull him along the path, past rows upon rows of luminscent flora."
     
     mc "Loosen up, buddy!"
@@ -1104,6 +1116,8 @@ label meeting_charlie_5:
     jump meeting_princess_6
 
 label meeting_princess_6:
+
+    $ save_name = "Ch. 6: Meeting the Princess"
 
     scene bg blue_wonderland with dissolve
     mc "Look at those things! Are they native to this place?"
@@ -1312,6 +1326,8 @@ label meeting_princess_6:
     jump meeting_teddy_7
 
 label meeting_teddy_7:
+
+    $ save_name = "Ch. 7: Meeting Teddy"
 
     scene bg blue_wonderland_dark with fade
     "After that unsolicited encounter with the land's reigning primadonna, you find yourself back on one of the paths, picking some lint off of your clothes."
@@ -1572,6 +1588,8 @@ label meeting_teddy_7:
     jump point_of_no_return
     
 label point_of_no_return:
+
+    $ save_name = "Interlude"
     
     scene bg blue_wonderland_dark with fade
 
@@ -1708,6 +1726,9 @@ label point_of_no_return:
     jump final_choice
 
 label final_choice: 
+
+    $ save_name = "Final Choice"
+
     show charlie neutral at split_left
     show princess neutral at split_center
     show teddy neutral at split_right
@@ -1774,6 +1795,9 @@ label final_choice:
                     jump final_choice        
 
 label princess_route_8:
+
+    $ save_name = "Epilogue: Fairest of Them All"
+
     scene bg castle_exterior with fade
 
     "You arrive at the castle entrance. Even looking up at the tall doors fills you with a strong sense of inadequacy."
@@ -2092,6 +2116,9 @@ label princess_route_8:
     return
 
 label teddy_route_8:
+
+    $ save_name = "Epilogue: Forever in Everland"
+
     scene bg green_wonderland with fade
 
     mc "(Shoot, where did he go?)"
@@ -2414,6 +2441,8 @@ label teddy_route_8:
     return
 
 label charlie_route_8:
+
+    $ save_name = "Ch. 8: Final Farewell"
     
     scene bg blue_wonderland with fade
 
@@ -2887,6 +2916,9 @@ label charlie_route_8:
                 jump charlie_good_9
 
 label charlie_good_9:
+
+    $ save_name = "Epilogue: Don't Forget Me Come Daybreak"
+
     ch "Huh?"
 
     show charlie neutral with dissolve
@@ -3050,6 +3082,9 @@ label charlie_good_9:
     return
 
 label charlie_bad_9:
+
+    $ save_name = "Epilogue: Trapped in Tomorrow"
+
     show bg blue_wonderland_twisted_dark with dissolve
 
     ch "Huh?"

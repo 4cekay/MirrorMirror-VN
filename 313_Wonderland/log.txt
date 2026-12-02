@@ -1,34 +1,33 @@
-2026-12-01 21:35:59 UTC
+2026-12-02 05:59:19 UTC
 Windows-11-10.0.26200-SP0
 Ren'Py 8.5.3.26051504
 
-Early init took 56 ms
-Loading error handling took 57 ms
-Loading script took 932 ms
-Loading save slot metadata took 49 ms
+Early init took 72 ms
+Loading error handling took 45 ms
+Loading script took 187 ms
+Loading save slot metadata took 29 ms
 Loading persistent took 0 ms
-Running init code took 121 ms
+Running init code took 96 ms
 Loading analysis data took 6 ms
-Analyze and compile ATL took 2 ms
-Reloading save slot metadata took 27 ms
-Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
-Dump and make backups took 47 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 4 ms
+Dump and make backups took 39 ms
 Cleaning cache took 0 ms
 Making clean stores took 0 ms
-Initial gc took 66 ms
+Initial gc took 33 ms
 DPI scale factor: 1.500000
 nvdrs: Loaded, about to disable thread optimizations.
 nvdrs: Disabled thread optimizations.
-Creating interface object took 213 ms
+Creating interface object took 217 ms
 Init translation took 1 ms
 Cleaning stores took 0 ms
-Load screen analysis took 0 ms
-Analyze screens took 10 ms
-Save screen analysis took 9 ms
+Load screen analysis took 27 ms
+Analyze screens took 3 ms
+Save screen analysis took 0 ms
 Save pyanalysis took 0 ms
-Save bytecode took 26 ms
-Running _start took 0 ms
-Interface start took 321 ms
+Save bytecode took 0 ms
+Running _start took 2 ms
+Interface start took 565 ms
 
 Initializing gl2 renderer:
 primary display bounds: (0, 0, 2560, 1600)
@@ -38,11 +37,1602 @@ Vendor: 'NVIDIA Corporation'
 Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
 Version: '4.6.0 NVIDIA 621.24'
 Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
-Screen sizes: virtual=(1920, 1080) physical=(2560, 1494) drawable=(2560, 1494)
+Screen sizes: virtual=(1920, 1080) physical=(2458, 1383) drawable=(2458, 1383)
 Maximum texture size: 4096x4096
-Screen sizes: virtual=(1920, 1080) physical=(2560, 1494) drawable=(2560, 1494)
-Maximum texture size: 4096x4096
+
+Full traceback:
+  File "renpy/common/00gamemenu.rpy", line 179, in script
+    $ ui.interact()
+  File "renpy/ast.py", line 1193, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1276, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/common/00gamemenu.rpy", line 179, in <module>
+    $ ui.interact()
+      ~~~~~~~~~~~^^
+  File "renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+                 ~~~~~~~~~~~~~~~~~~^
+        preloads=preloads,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "renpy/display/core.py", line 2709, in interact_core
+    root_widget.visit_all(lambda d: d.per_interact())
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/screen.py", line 503, in visit_all
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "renpy/display/core.py", line 2709, in <lambda>
+    root_widget.visit_all(lambda d: d.per_interact())
+                                    ~~~~~~~~~~~~~~^^ 
+  File "renpy/display/screen.py", line 514, in per_interact
+    self.update()
+    ~~~~~~~~~~~^^
+  File "renpy/display/screen.py", line 715, in update
+    self.screen.function(**self.scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 661, in execute
+    use file_slots(_("Save Game"))
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 469, in execute
+    frame:
+  File "game/screens.rpy", line 472, in execute
+    hbox:
+  File "game/screens.rpy", line 477, in execute
+    frame:
+  File "game/screens.rpy", line 480, in execute
+    if scroll == "viewport":
+  File "game/screens.rpy", line 515, in execute
+    transclude
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 675, in execute
+    fixed:
+  File "game/screens.rpy", line 681, in execute
+    grid gui.file_slot_cols 6: # max slots = 6
+  File "game/screens.rpy", line 687, in execute
+    for i in range(gui.file_slot_cols * gui.file_slot_rows):
+  File "game/screens.rpy", line 690, in execute
+    button:
+  File "game/screens.rpy", line 693, in execute
+    has vbox
+  File "game/screens.rpy", line 703, in execute
+    if FileSaveName(slot_num):
+  File "game/screens.rpy", line 704, in execute
+    textbutton _("Delete") :
+  File "game/screens.rpy", line 704, in keywords
+    textbutton _("Delete") :
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 705, in <module>
+    action FileDelete(slot)
+                      ^^^^ 
+NameError: name 'slot' is not defined
+
+While running game code:
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 661, in execute
+    use file_slots(_("Save Game"))
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 469, in execute
+    frame:
+  File "game/screens.rpy", line 472, in execute
+    hbox:
+  File "game/screens.rpy", line 477, in execute
+    frame:
+  File "game/screens.rpy", line 480, in execute
+    if scroll == "viewport":
+  File "game/screens.rpy", line 515, in execute
+    transclude
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 675, in execute
+    fixed:
+  File "game/screens.rpy", line 681, in execute
+    grid gui.file_slot_cols 6: # max slots = 6
+  File "game/screens.rpy", line 687, in execute
+    for i in range(gui.file_slot_cols * gui.file_slot_rows):
+  File "game/screens.rpy", line 690, in execute
+    button:
+  File "game/screens.rpy", line 693, in execute
+    has vbox
+  File "game/screens.rpy", line 703, in execute
+    if FileSaveName(slot_num):
+  File "game/screens.rpy", line 704, in execute
+    textbutton _("Delete") :
+  File "game/screens.rpy", line 704, in keywords
+    textbutton _("Delete") :
+  File "game/screens.rpy", line 705, in <module>
+    action FileDelete(slot)
+                      ^^^^ 
+NameError: name 'slot' is not defined
+Resetting cache.
+Early init took 22 ms
+Loading error handling took 17 ms
+Loading script took 132 ms
+Loading save slot metadata took 14 ms
+Loading persistent took 0 ms
+Running init code took 37 ms
+Loading analysis data took 2 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 48 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 51 ms
+DPI scale factor: 1.500000
+nvdrs: Loaded, about to disable thread optimizations.
+nvdrs: Disabled thread optimizations.
+Creating interface object took 140 ms
+Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 24 ms
-Analyze screens took 1 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 0 ms
+Save bytecode took 2 ms
 Running _start took 2 ms
+Interface start took 245 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2457, 1382) drawable=(2457, 1382)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 31 ms
+Loading error handling took 8 ms
+Loading script took 175 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 34 ms
+Loading analysis data took 2 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 6 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 25 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 52 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 2 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 12 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 3 ms
+Save bytecode took 1 ms
+Running _start took 2 ms
+Interface start took 241 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2456, 1382) drawable=(2456, 1382)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 49 ms
+Loading error handling took 24 ms
+Loading script took 307 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 0 ms
+Running init code took 65 ms
+Loading analysis data took 5 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 53 ms
+Cleaning cache took 0 ms
+Making clean stores took 2 ms
+Initial gc took 85 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 1 ms
+Load screen analysis took 1 ms
+Analyze screens took 11 ms
+Save screen analysis took 9 ms
+Save pyanalysis took 4 ms
+Save bytecode took 1 ms
+Running _start took 1 ms
+Interface start took 345 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2456, 1381) drawable=(2456, 1381)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 58 ms
+Loading error handling took 19 ms
+Loading script took 260 ms
+Loading save slot metadata took 22 ms
+Loading persistent took 0 ms
+Running init code took 75 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 63 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 81 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 6 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 374 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2453, 1380) drawable=(2453, 1380)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 37 ms
+Loading error handling took 10 ms
+Loading script took 173 ms
+Loading save slot metadata took 12 ms
+Loading persistent took 2 ms
+Running init code took 59 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 62 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 101 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 6 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 364 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2452, 1380) drawable=(2452, 1380)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 48 ms
+Loading error handling took 20 ms
+Loading script took 245 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 1 ms
+Running init code took 64 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 62 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 86 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 6 ms
+Save bytecode took 1 ms
+Running _start took 2 ms
+Interface start took 406 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2451, 1379) drawable=(2451, 1379)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 50 ms
+Loading error handling took 19 ms
+Loading script took 251 ms
+Loading save slot metadata took 24 ms
+Loading persistent took 0 ms
+Running init code took 62 ms
+Loading analysis data took 17 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 17 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 30 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 79 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 5 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 2 ms
+Running _start took 0 ms
+Interface start took 368 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2451, 1378) drawable=(2451, 1378)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 45 ms
+Loading error handling took 13 ms
+Loading script took 200 ms
+Loading save slot metadata took 14 ms
+Loading persistent took 0 ms
+Running init code took 43 ms
+Loading analysis data took 3 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 9 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 42 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 87 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 6 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 326 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 46 ms
+Loading error handling took 23 ms
+Loading script took 259 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 46 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 7 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 52 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 86 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 5 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 443 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 50 ms
+Loading error handling took 26 ms
+Loading script took 263 ms
+Loading save slot metadata took 18 ms
+Loading persistent took 0 ms
+Running init code took 52 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 6 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 51 ms
+Cleaning cache took 1 ms
+Making clean stores took 0 ms
+Initial gc took 92 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 2 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 5 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 1 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 372 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 38 ms
+Loading error handling took 10 ms
+Loading script took 198 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 0 ms
+Running init code took 38 ms
+Loading analysis data took 2 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 9 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 34 ms
+Cleaning cache took 1 ms
+Making clean stores took 0 ms
+Initial gc took 98 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 8 ms
+Save screen analysis took 15 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 394 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 33 ms
+Loading error handling took 18 ms
+Loading script took 226 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 0 ms
+Running init code took 67 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 61 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 95 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 0 ms
+Cleaning stores took 1 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 11 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 422 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 63 ms
+Loading error handling took 17 ms
+Loading script took 244 ms
+Loading save slot metadata took 20 ms
+Loading persistent took 2 ms
+Running init code took 66 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 69 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 97 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 5 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 440 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 60 ms
+Loading error handling took 21 ms
+Loading script took 297 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 56 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 9 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 57 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 93 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 447 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 55 ms
+Loading error handling took 22 ms
+Loading script took 221 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 1 ms
+Running init code took 58 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 65 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 111 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 1 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 7 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 2 ms
+Interface start took 443 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 47 ms
+Loading error handling took 23 ms
+Loading script took 235 ms
+Loading save slot metadata took 22 ms
+Loading persistent took 1 ms
+Running init code took 68 ms
+Loading analysis data took 8 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 66 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 113 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 6 ms
+Save screen analysis took 11 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 417 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 40 ms
+Loading error handling took 12 ms
+Loading script took 174 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 53 ms
+Loading analysis data took 5 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 7 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 33 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 105 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 9 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 473 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 27 ms
+Loading error handling took 10 ms
+Loading script took 169 ms
+Loading save slot metadata took 16 ms
+Loading persistent took 0 ms
+Running init code took 36 ms
+Loading analysis data took 11 ms
+Analyze and compile ATL took 7 ms
+Reloading save slot metadata took 13 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 27 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 73 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 0 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 9 ms
+Save screen analysis took 13 ms
+Save pyanalysis took 6 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 505 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 63 ms
+Loading error handling took 26 ms
+Loading script took 352 ms
+Loading save slot metadata took 26 ms
+Loading persistent took 0 ms
+Running init code took 80 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 70 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 101 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 2 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 5 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 484 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 52 ms
+Loading error handling took 23 ms
+Loading script took 283 ms
+Loading save slot metadata took 24 ms
+Loading persistent took 0 ms
+Running init code took 70 ms
+Loading analysis data took 5 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 70 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 111 ms
+DPI scale factor: 1.500000
+Creating interface object took 2 ms
+Init translation took 2 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 6 ms
+Save screen analysis took 13 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 479 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 61 ms
+Loading error handling took 23 ms
+Loading script took 232 ms
+Loading save slot metadata took 25 ms
+Loading persistent took 0 ms
+Running init code took 75 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 1 ms
+Reloading save slot metadata took 8 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 42 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 97 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 0 ms
+Cleaning stores took 1 ms
+Load screen analysis took 0 ms
+Analyze screens took 7 ms
+Save screen analysis took 13 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 483 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 55 ms
+Loading error handling took 27 ms
+Loading script took 169 ms
+Loading save slot metadata took 20 ms
+Loading persistent took 1 ms
+Running init code took 50 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 42 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 129 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 9 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 1 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 476 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 59 ms
+Loading error handling took 26 ms
+Loading script took 200 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 0 ms
+Running init code took 60 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 9 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 62 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 118 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 9 ms
+Save screen analysis took 10 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 471 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 28 ms
+Loading error handling took 10 ms
+Loading script took 169 ms
+Loading save slot metadata took 17 ms
+Loading persistent took 0 ms
+Running init code took 46 ms
+Loading analysis data took 3 ms
+Analyze and compile ATL took 1 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 58 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 120 ms
+DPI scale factor: 1.500000
+Creating interface object took 2 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 12 ms
+Save screen analysis took 13 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 492 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 56 ms
+Loading error handling took 24 ms
+Loading script took 308 ms
+Loading save slot metadata took 24 ms
+Loading persistent took 0 ms
+Running init code took 67 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 13 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 66 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 132 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 11 ms
+Save screen analysis took 13 ms
+Save pyanalysis took 0 ms
+Save bytecode took 2 ms
+Running _start took 1 ms
+Interface start took 512 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 56 ms
+Loading error handling took 23 ms
+Loading script took 218 ms
+Loading save slot metadata took 25 ms
+Loading persistent took 0 ms
+Running init code took 86 ms
+Loading analysis data took 3 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 4 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 25 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 92 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 6 ms
+Save screen analysis took 14 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 484 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 64 ms
+Loading error handling took 26 ms
+Loading script took 259 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 35 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 53 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 136 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 15 ms
+Save screen analysis took 16 ms
+Save pyanalysis took 4 ms
+Save bytecode took 1 ms
+Running _start took 1 ms
+Interface start took 501 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 56 ms
+Loading error handling took 21 ms
+Loading script took 281 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 1 ms
+Running init code took 68 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 68 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 147 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 10 ms
+Save screen analysis took 22 ms
+Save pyanalysis took 5 ms
+Save bytecode took 1 ms
+Running _start took 0 ms
+Interface start took 500 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 48 ms
+Loading error handling took 24 ms
+Loading script took 276 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 1 ms
+Running init code took 67 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 54 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 133 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 11 ms
+Save screen analysis took 12 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 529 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 60 ms
+Loading error handling took 22 ms
+Loading script took 167 ms
+Loading save slot metadata took 24 ms
+Loading persistent took 0 ms
+Running init code took 71 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 65 ms
+Cleaning cache took 1 ms
+Making clean stores took 0 ms
+Initial gc took 150 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 1 ms
+Load screen analysis took 0 ms
+Analyze screens took 24 ms
+Save screen analysis took 14 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 512 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 41 ms
+Loading error handling took 24 ms
+Loading script took 242 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 0 ms
+Running init code took 46 ms
+Loading analysis data took 8 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 15 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 57 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 143 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 3 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 11 ms
+Save screen analysis took 12 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 533 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 56 ms
+Loading error handling took 24 ms
+Loading script took 240 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 1 ms
+Running init code took 88 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 64 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 135 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 10 ms
+Save screen analysis took 12 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 2 ms
+Interface start took 515 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 56 ms
+Loading error handling took 22 ms
+Loading script took 205 ms
+Loading save slot metadata took 27 ms
+Loading persistent took 1 ms
+Running init code took 93 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 5 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 51 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 128 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 12 ms
+Save screen analysis took 14 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 519 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 52 ms
+Loading error handling took 20 ms
+Loading script took 188 ms
+Loading save slot metadata took 25 ms
+Loading persistent took 0 ms
+Running init code took 92 ms
+Loading analysis data took 6 ms
+Analyze and compile ATL took 4 ms
+Reloading save slot metadata took 11 ms
+Dump and make backups took 53 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 126 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 20 ms
+Analyze screens took 1 ms
+Save screen analysis took 1 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 542 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 30 ms
+Loading error handling took 9 ms
+Loading script took 102 ms
+Loading save slot metadata took 14 ms
+Loading persistent took 0 ms
+Running init code took 74 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 46 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 131 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 13 ms
+Save screen analysis took 17 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 531 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 60 ms
+Loading error handling took 22 ms
+Loading script took 186 ms
+Loading save slot metadata took 23 ms
+Loading persistent took 0 ms
+Running init code took 61 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 10 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 64 ms
+Cleaning cache took 0 ms
+Making clean stores took 1 ms
+Initial gc took 136 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 2 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 12 ms
+Save screen analysis took 12 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 535 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 53 ms
+Loading error handling took 20 ms
+Loading script took 169 ms
+Loading save slot metadata took 15 ms
+Loading persistent took 1 ms
+Running init code took 67 ms
+Loading analysis data took 3 ms
+Analyze and compile ATL took 1 ms
+Reloading save slot metadata took 5 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 28 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 107 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 1 ms
+Analyze screens took 8 ms
+Save screen analysis took 12 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 413 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 39 ms
+Loading error handling took 15 ms
+Loading script took 209 ms
+Loading save slot metadata took 21 ms
+Loading persistent took 0 ms
+Running init code took 37 ms
+Loading analysis data took 4 ms
+Analyze and compile ATL took 3 ms
+Reloading save slot metadata took 11 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 24 ms
+Cleaning cache took 0 ms
+Making clean stores took 2 ms
+Initial gc took 126 ms
+DPI scale factor: 1.500000
+Creating interface object took 1 ms
+Init translation took 1 ms
+Cleaning stores took 1 ms
+Load screen analysis took 1 ms
+Analyze screens took 21 ms
+Save screen analysis took 14 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 0 ms
+Interface start took 483 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096
+Resetting cache.
+Early init took 59 ms
+Loading error handling took 24 ms
+Loading script took 181 ms
+Loading save slot metadata took 24 ms
+Loading persistent took 0 ms
+Running init code took 92 ms
+Loading analysis data took 7 ms
+Analyze and compile ATL took 2 ms
+Reloading save slot metadata took 11 ms
+Dump and make backups took 38 ms
+Cleaning cache took 0 ms
+Making clean stores took 0 ms
+Initial gc took 107 ms
+DPI scale factor: 1.500000
+Creating interface object took 0 ms
+Init translation took 1 ms
+Cleaning stores took 0 ms
+Load screen analysis took 19 ms
+Analyze screens took 2 ms
+Save screen analysis took 0 ms
+Save pyanalysis took 0 ms
+Save bytecode took 0 ms
+Running _start took 1 ms
+Interface start took 495 ms
+
+Initializing gl2 renderer:
+primary display bounds: (0, 0, 2560, 1600)
+swap interval: 1 frames
+Windowed mode.
+Vendor: 'NVIDIA Corporation'
+Renderer: 'NVIDIA GeForce RTX 5060 Laptop GPU/PCIe/SSE2'
+Version: '4.6.0 NVIDIA 621.24'
+Display Info: <Info({'bitsize': 32, 'bytesize': 4, 'masks': (16711680, 65280, 255, 0), 'shifts': (16, 8, 0, 0), 'losses': (0, 0, 0, 8), 'current_w': 2560, 'current_h': 1600, 'refresh_rate': 240, 'hw': False, 'wm': True, 'video_mem': 268435456, 'blit_hw': False, 'blit_hw_CC': False, 'blit_hw_A': False, 'blit_sw': False, 'blit_sw_CC': False, 'blit_sw_A': False})>
+Screen sizes: virtual=(1920, 1080) physical=(2448, 1377) drawable=(2448, 1377)
+Maximum texture size: 4096x4096

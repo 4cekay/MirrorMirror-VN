@@ -95,6 +95,16 @@ define gui.main_menu_background = "menu_screen"
 image game_menu_screen = Transform("/images/bg end_frame_nocrack.png", xsize=1920, ysize=1080)
 define gui.game_menu_background = "game_menu_screen"
 
+# DROPDOWN MENU TRANSITION FADE
+transform dropdown_fade:
+    alpha 0.0
+    easein 0.15 alpha 1.0
+
+define gui.dropdown_menu_xalign = 0.882
+#define gui.dropdown_menu_xpos = 0.85
+#define gui.dropdown_menu_yalign = 1.0
+define gui.dropdown_menu_ypos = 0.2
+
 
 ## Dialogue ####################################################################
 ##
@@ -103,7 +113,7 @@ define gui.game_menu_background = "game_menu_screen"
 
 # Rescaling textbox image
 
-define gui.textbox_background = "gui/dialogue_box/dialogue_nameplate.png"
+define gui.textbox_background = "gui/dialogue_box/dialogue_box.png"
 define gui.narration_background = "gui/dialogue_box/narratorbox.png"
 
 ## The height of the textbox containing dialogue.
@@ -112,22 +122,33 @@ define gui.narration_height = 278
 
 ## The placement of the textbox vertically on the screen. 0.0 is the top, 0.5 is
 ## center, and 1.0 is the bottom.
-define gui.textbox_yalign = 0.94
+define gui.textbox_yalign = 0.978
 define gui.narration_yalign = 1.0
 
-## The placement of the speaking character's name, relative to the textbox.
-## These can be a whole number of pixels from the left or top, or 0.5 to center.
-define gui.name_xpos = 0.14
-define gui.name_ypos = -19
+define gui.textbox_xpos = 0.057
 
-## The horizontal alignment of the character's name. This can be 0.0 for left-
-## aligned, 0.5 for centered, and 1.0 for right-aligned.
-define gui.name_xalign = 0.0
+## NAMEPLATE
+define gui.nameplate_background = "gui/dialogue_box/nameplate.png"
+define gui.nameplate_width = 250
+define gui.nameplate_height = 55
+
+## These can be a whole number of pixels from the left or top, or 0.5 to center.
+define gui.nameplate_xpos = 0.14
+define gui.nameplate_ypos = -19
+define gui.nameplate_xalign = 0.5
+define gui.nameplate_yalign = 0.5
+
+## This can be 0.0 for left-aligned, 0.5 for centered, and 1.0 for right-aligned.
+define gui.name_xalign = 0.5
+define gui.name_yalign = 0.7
+define gui.name_ypos = 0.73
+define gui.name_size = 30
+
 
 
 ## DIALOGUE
-define gui.dialogue_xpos = 0.15
-define gui.dialogue_ypos = 0.275
+define gui.dialogue_xpos = 0.085
+define gui.dialogue_ypos = 0.225
 
 define gui.dialogue_width = 1325
 define gui.dialogue_text_xalign = 0.0
@@ -206,6 +227,8 @@ define gui.navigation_button_text_hover_bold = True
 ## Choice Buttons ##############################################################
 ##
 ## Choice buttons are used in the in-game menus.
+define gui.choice_button_width = 1158
+define gui.choice_button_height = 114
 
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
@@ -221,8 +244,8 @@ define gui.choice_button_text_insensitive_color = '#8888887f'
 ## image files in gui/button, like the other kinds of buttons.
 
 ## The save slot button.
-define gui.slot_button_width = 950
-define gui.slot_button_height = 191
+define gui.slot_button_width = 450
+define gui.slot_button_height = 250
 
 define gui.slot_button_text_size = 21
 define gui.slot_button_text_xalign = 0.5
@@ -230,13 +253,9 @@ define gui.slot_button_text_idle_color = gui.idle_small_color
 define gui.slot_button_text_selected_idle_color = gui.selected_color
 define gui.slot_button_text_selected_hover_color = gui.hover_color
 
-## The width and height of thumbnails used by the save slots.
-define config.thumbnail_width = 384
-define config.thumbnail_height = 216
-
 ## The number of columns and rows in the grid of save slots.
-define gui.file_slot_cols = 1
-define gui.file_slot_rows = 3
+define gui.file_slot_cols = 3
+define gui.file_slot_rows = 2
 
 
 ## Positioning and Spacing #####################################################
@@ -246,7 +265,7 @@ define gui.file_slot_rows = 3
 
 ## The position of the left side of the navigation buttons, relative to the left
 ## side of the screen.
-define gui.navigation_xpos = 0.09
+define gui.navigation_xpos = 0.2
 
 ## The vertical position of the skip indicator.
 define gui.skip_ypos = 15
@@ -270,7 +289,7 @@ define gui.pref_button_spacing = 0
 define gui.page_spacing = 0
 
 ## The spacing between file slots.
-define gui.slot_spacing = 50
+define gui.slot_spacing = 100
 
 ## The position of the main menu text.
 define gui.main_menu_text_xalign = 1.0

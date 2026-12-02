@@ -1,36 +1,69 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/script.rpy", line 578, in script
-    "What little illumination the alley had to offer fades as you shuffle deeper into the gap."
-  File "game/options.rpy", line 72, in say_dismiss_sound
-    renpy.sound.play("click_key.mp3", volume=0.5)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: play() got an unexpected keyword argument 'volume'
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 661, in execute
+    use file_slots(_("Save Game"))
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 469, in execute
+    frame:
+  File "game/screens.rpy", line 472, in execute
+    hbox:
+  File "game/screens.rpy", line 477, in execute
+    frame:
+  File "game/screens.rpy", line 480, in execute
+    if scroll == "viewport":
+  File "game/screens.rpy", line 515, in execute
+    transclude
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 675, in execute
+    fixed:
+  File "game/screens.rpy", line 681, in execute
+    grid gui.file_slot_cols 6: # max slots = 6
+  File "game/screens.rpy", line 687, in execute
+    for i in range(gui.file_slot_cols * gui.file_slot_rows):
+  File "game/screens.rpy", line 690, in execute
+    button:
+  File "game/screens.rpy", line 693, in execute
+    has vbox
+  File "game/screens.rpy", line 703, in execute
+    if FileSaveName(slot_num):
+  File "game/screens.rpy", line 704, in execute
+    textbutton _("Delete") :
+  File "game/screens.rpy", line 704, in keywords
+    textbutton _("Delete") :
+  File "game/screens.rpy", line 705, in <module>
+    action FileDelete(slot)
+                      ^^^^ 
+NameError: name 'slot' is not defined
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "game/script.rpy", line 578, in script
-    "What little illumination the alley had to offer fades as you shuffle deeper into the gap."
-  File "renpy/ast.py", line 2935, in execute
-    Say.execute(self)
-    ~~~~~~~~~~~^^^^^^
-  File "renpy/ast.py", line 994, in execute
-    renpy.exports.say(who, what, *args, **kwargs)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/exports/sayexports.py", line 129, in say
-    who(what, *args, **kwargs)
-    ~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/character.py", line 1565, in __call__
-    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/character.py", line 1220, in do_display
-    display_say(who, what, self.do_show, **display_args)
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/character.py", line 902, in display_say
-    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
-         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/common/00gamemenu.rpy", line 179, in script
+    $ ui.interact()
+  File "renpy/ast.py", line 1193, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1276, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/common/00gamemenu.rpy", line 179, in <module>
+    $ ui.interact()
+      ~~~~~~~~~~~^^
   File "renpy/ui.py", line 306, in interact
     rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -44,27 +77,86 @@ Traceback (most recent call last):
         ^^^^^^^^^
     )
     ^
-  File "renpy/display/core.py", line 3263, in interact_core
-    rv = root_widget.event(ev, x, y, 0)
-         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
-  File "renpy/display/layout.py", line 1281, in event
-    rv = i.event(ev, x - xo, y - yo, cst)
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/layout.py", line 1281, in event
-    rv = i.event(ev, x - xo, y - yo, cst)
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/layout.py", line 1281, in event
-    rv = i.event(ev, x - xo, y - yo, cst)
-         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/behavior.py", line 807, in event
-    if not self.allow_dismiss():
-           ~~~~~~~~~~~~~~~~~~^^ 
-  File "game/options.rpy", line 72, in say_dismiss_sound
-    renpy.sound.play("click_key.mp3", volume=0.5)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: play() got an unexpected keyword argument 'volume'
+  File "renpy/display/core.py", line 2709, in interact_core
+    root_widget.visit_all(lambda d: d.per_interact())
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/screen.py", line 503, in visit_all
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "renpy/display/core.py", line 2709, in <lambda>
+    root_widget.visit_all(lambda d: d.per_interact())
+                                    ~~~~~~~~~~~~~~^^ 
+  File "renpy/display/screen.py", line 514, in per_interact
+    self.update()
+    ~~~~~~~~~~~^^
+  File "renpy/display/screen.py", line 715, in update
+    self.screen.function(**self.scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 657, in execute
+    screen save():
+  File "game/screens.rpy", line 661, in execute
+    use file_slots(_("Save Game"))
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 671, in execute
+    screen file_slots(title):
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 463, in execute
+    screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
+  File "game/screens.rpy", line 469, in execute
+    frame:
+  File "game/screens.rpy", line 472, in execute
+    hbox:
+  File "game/screens.rpy", line 477, in execute
+    frame:
+  File "game/screens.rpy", line 480, in execute
+    if scroll == "viewport":
+  File "game/screens.rpy", line 515, in execute
+    transclude
+  File "game/screens.rpy", line 673, in execute
+    use game_menu(title):
+  File "game/screens.rpy", line 675, in execute
+    fixed:
+  File "game/screens.rpy", line 681, in execute
+    grid gui.file_slot_cols 6: # max slots = 6
+  File "game/screens.rpy", line 687, in execute
+    for i in range(gui.file_slot_cols * gui.file_slot_rows):
+  File "game/screens.rpy", line 690, in execute
+    button:
+  File "game/screens.rpy", line 693, in execute
+    has vbox
+  File "game/screens.rpy", line 703, in execute
+    if FileSaveName(slot_num):
+  File "game/screens.rpy", line 704, in execute
+    textbutton _("Delete") :
+  File "game/screens.rpy", line 704, in keywords
+    textbutton _("Delete") :
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/screens.rpy", line 705, in <module>
+    action FileDelete(slot)
+                      ^^^^ 
+NameError: name 'slot' is not defined
 
 Windows-11-10.0.26200-SP0 AMD64
 Ren'Py 8.5.3.26051504
 Mirror Mirror 1.0
-Tue Dec  1 03:52:23 2026
+Tue Dec  1 22:59:39 2026
