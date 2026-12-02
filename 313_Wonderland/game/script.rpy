@@ -209,7 +209,7 @@ label morning_rush_1:
 
     play sound3 "/morning_rush_1/blanket_shuffling2.wav"
     
-    "Your phone vibrates violently from the edge of the dresser, buzzing without a care as it blares what may possibly be the worst sound on Earth."
+    "Your phone vibrates violently from the edge of the dresser, buzzing without a care as it blares the worst sound on Earth."
 
     stop sound3 fadeout 3.0
 
@@ -344,7 +344,7 @@ label dead_sprint_2:
     
     "and the day before that."
 
-    play ambient "/dead_sprint_2/morning_traffic.wav" loop volume 0.85 fadein 2.0
+    play ambient "/ambient/morning_traffic.wav" loop volume 0.85 fadein 2.0
     scene bg street_blurry with fade
 
     mc "(You know what they say—)"
@@ -686,7 +686,7 @@ label welcome_to_wonderland_4:
 
     menu:
         "Get UP, loser!":
-            play ambient "/welcome_to_wonderland_4/delirium.mp3" fadein 1.0
+            play ambient "/ambient/delirium.mp3" fadein 1.0
             scene bg wonderland_dark with eyesopen
             
             play sound "/welcome_to_wonderland_4/standing_up.wav" 
@@ -764,7 +764,7 @@ label meeting_charlie_5:
 
     ch "{i}[player_name!u]{/i}?!"
 
-    play ambient "/meeting_charlie_5/comedy_sneaking.wav" fadein 0.5 loop
+    play ambient "/ambient/comedy_sneaking.wav" fadein 0.5 loop
     "You whip around in the voice's direction immediately."
     
     mc "Who's there?!"

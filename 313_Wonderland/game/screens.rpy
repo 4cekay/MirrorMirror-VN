@@ -992,15 +992,15 @@ screen history():
     use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
 
         style_prefix "history"
-
+        
         vbox: 
             for idx, h in enumerate(_history_list):
 
                 if idx > 0 and _history_list[idx - 1].who != h.who:
                     add "gui/history_screen/history_divider.png":
-                        xsize 1200
-                        xalign 0.0
-                        ypos -75
+                        xsize 0.8
+                        xalign 0.5
+                        ypos -45
                 window:
 
                     ## This lays things out properly if history_height is None.
