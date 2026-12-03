@@ -2,13 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 3765: invalid syntax. Perhaps you forgot a comma?
-    renpy.music.set_volume(0.5 delay=2.5, channel="music")
-                           ^^^^^^^^^
-
-File "game/script.rpy", line 3765: invalid syntax. Perhaps you forgot a comma?
-    renpy.music.set_volume(0.5 delay=2.5, channel="music")
-                                 ^^^^^^^^^
+File "game/credits.rpy", line 231: style property gui is not known.
+    gui.accent_color
+       ^
 
 Ren'Py Version: Ren'Py 8.6.2.26112614
-Thu Dec  3 08:30:15 2026
+Thu Dec  3 10:37:01 2026

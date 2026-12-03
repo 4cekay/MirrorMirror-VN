@@ -107,7 +107,6 @@ image bg end_frame_crack = Transform("/ending/bg end_frame_crack.png", xsize=192
 image bg end_frame_nocrack = Transform("/ending/bg end_frame_nocrack.png", xsize=1920, ysize=1080)
 image ending_screen = Transform("/ending/ending_screen.png", xsize=1920, ysize=1080)
 
-
 # Filters / Effects
 transform sepia_filter:
     matrixcolor (TintMatrix("#a98869") * SaturationMatrix(0.25) if sepia_mode else IdentityMatrix())
@@ -3727,7 +3726,7 @@ label charlie_bad_9:
 
     play sound "mirror_break.wav" fadein 0.4
     play ambient "/ambient/whoosh_ambient.wav" fadein 0.8 loop
-    show bg blue_wonderland_broken with flash
+    scene bg blue_wonderland_broken with flash
     mc "But I do!"
 
     "You feel your sanity slipping as you cackle at your deceased best friend, tears streaming down your face as cracks begin to form in the once-vibrant world around you."
@@ -3747,11 +3746,15 @@ label charlie_bad_9:
     play sound "/sfx/comedic_jumpscare.wav" fadein 0.3
     $ renpy.music.set_volume(0.0, delay=0, channel="music")
 
-    show overlay with flash_princess
+    show charlie shy 
+    show overlay with flash
     mc "No, you're not!"
 
     pause 0.5
-    show charlie neutral with dissolve 
+    scene bg blue_wonderland_broken
+    show overlay
+    show charlie neutral 
+    with dissolve 
     ch "{w=0.75}[player_name]..."
 
     show bg blue_wonderland_broken_dark
@@ -3965,12 +3968,20 @@ label charlie_bad_9:
 label credits:
     $ renpy.music.set_volume(1, delay=0.0, channel="music")
     $ quick_menu = False
+    window hide
 
     scene black
     show menu_screen at hflip with fade
-    play music "/bgm/ending_roll.mp3" 
+    play music "/bgm/ending_roll.mp3"
 
-    # CREDITS ROLL
-    "Thank you for playing"
-    return
+    show screen credits_window                    
+    $ renpy.pause(credits_speed, hard=True)
+    hide screen credits_window
+
+    show thanks at thanks_pos with dissolve
+    $ renpy.pause(11.0, hard=True)
+    hide thanks with dissolve
+
+    stop music fadeout 2.0                        
+    $ renpy.full_restart()
 
