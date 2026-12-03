@@ -1,6 +1,8 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
-While loading <renpy.display.im.Image object ('/images/bg end_frame_nocrack.png') at 0x0000000061004410>:
+While processing text tag {color='#2EBDFB'} in "{b}{color='#2EBDFB'}The gateway to better times living only in memory...{/color}{/b}".:
+  File "game/script.rpy", line 1828, in script
+    "{b}{color='#2EBDFB'}The gateway to better times living only in memory...{/color}{/b}"
   File "renpy/display/render.pyx", line 494, in renpy.display.render.render_screen
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
   File "renpy/display/render.pyx", line 170, in renpy.display.render.render
@@ -17,25 +19,33 @@ While loading <renpy.display.im.Image object ('/images/bg end_frame_nocrack.png'
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
   File "renpy/display/render.pyx", line 170, in renpy.display.render.render
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
-  File "renpy/display/accelerator.pyx", line 1024, in renpy.display.accelerator.RenderTransform.render
-  File "renpy/display/accelerator.pyx", line 441, in renpy.display.accelerator.RenderTransform.render_child
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
-FileNotFoundError: Couldn't find file 'images/bg end_frame_nocrack.png'.
+Exception: Color string "'#2EBDFB'" must be 3, 4, 6, or 8 hex digits long.
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "renpy/common/_layout/screen_load_save.rpym", line 35, in script
-    $ ui.interact()
-  File "renpy/ast.py", line 1230, in execute
-    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/python.py", line 1262, in py_exec_bytecode
-    exec(bytecode, globals, locals)
-    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/common/_layout/screen_load_save.rpym", line 35, in <module>
-    $ ui.interact()
-      ~~~~~~~~~~~^^
+  File "game/script.rpy", line 1828, in script
+    "{b}{color='#2EBDFB'}The gateway to better times living only in memory...{/color}{/b}"
+  File "renpy/ast.py", line 2996, in execute
+    Say.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "renpy/ast.py", line 1023, in execute
+    renpy.exports.say(who, what, *args, **kwargs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/exports/sayexports.py", line 138, in say
+    who(what, *args, **kwargs)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 1594, in __call__
+    self.do_display(who, what, cb_args=self.cb_args, dtt=dtt, **display_args)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 1241, in do_display
+    display_say(who, what, self.do_show, **display_args)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/character.py", line 914, in display_say
+    rv = renpy.ui.interact(mouse="say", type=type, roll_forward=roll_forward)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/ui.py", line 312, in interact
     rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -70,6 +80,11 @@ Traceback (most recent call last):
            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/display/render.pyx", line 170, in renpy.display.render.render
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/transition.py", line 199, in render
+    renpy.display.render.render(self.transitions[-1], width, height, 0, 0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
   File "renpy/display/transition.py", line 397, in render
     top = render(self.new_widget, width, height, st, at)
           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -95,36 +110,25 @@ Traceback (most recent call last):
            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/display/render.pyx", line 170, in renpy.display.render.render
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
-  File "renpy/display/image.py", line 532, in render
-    return wrap_render(self.target, width, height, st, at)
-           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/image.py", line 307, in wrap_render
-    rend = render(child, w, h, st, at)
-           ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/layout.py", line 1444, in render
+    surf = render(child, width - cxmargin - cxpadding, height - cymargin - cypadding, st, at)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "renpy/display/render.pyx", line 170, in renpy.display.render.render
   File "renpy/display/render.pyx", line 267, in renpy.display.render.render
-  File "renpy/display/transform.py", line 1180, in render
-    return RenderTransform(self).render(width, height, st, at)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/accelerator.pyx", line 1024, in renpy.display.accelerator.RenderTransform.render
-  File "renpy/display/accelerator.pyx", line 441, in renpy.display.accelerator.RenderTransform.render_child
-  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
-  File "renpy/display/im.py", line 756, in render
-    return cache.get(d, render=True)
-           ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "renpy/display/im.py", line 316, in get
-    surf = image.load()
-           ~~~~~~~~~~^^
-  File "renpy/display/im.py", line 967, in load
-    raise e
-  File "renpy/display/im.py", line 921, in load
-    filelike = renpy.loader.load(self.filename, directory="images")
-               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/loader.py", line 759, in load
-    raise FileNotFoundError("Couldn't find file '%s'." % name)
-FileNotFoundError: Couldn't find file 'images/bg end_frame_nocrack.png'.
+  File "renpy/text/text.py", line 2822, in render
+    virtual_layout = Layout(self, width, height, renders, drawable_res=False, size_only=True)
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/text/text.py", line 823, in __init__
+    self.paragraphs = self.segment(text.tokens, style, renders, text)
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/text/text.py", line 1514, in segment
+    push().color = renpy.color.Color(value)
+                   ~~~~~~~~~~~~~~~~~^^^^^^^
+  File "renpy/color.py", line 204, in __new__
+    raise Exception(f"Color string {color!r} must be 3, 4, 6, or 8 hex digits long.")
+Exception: Color string "'#2EBDFB'" must be 3, 4, 6, or 8 hex digits long.
 
 Windows-11-10.0.26300-SP0 AMD64
 Ren'Py 8.6.2.26112614
 Mirror Mirror 1.5
-Wed Dec  2 21:54:42 2026
+Wed Dec  2 23:55:33 2026

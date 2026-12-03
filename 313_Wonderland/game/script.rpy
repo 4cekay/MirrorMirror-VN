@@ -473,7 +473,9 @@ label dead_sprint_2:
     
     play sound "/sfx/cartoon_ding.mp3" volume 0.7
     scene shot cat_chase
-    play sound "/dead_sprint_2/meow3.wav" volume 0.4
+
+    $ renpy.music.set_volume(0.5, delay=0.0, channel='music')
+    play sound2 "/dead_sprint_2/meow3.wav" volume 0.4
     with flash
     pause 0.25 
 
@@ -481,14 +483,15 @@ label dead_sprint_2:
     stop music fadeout 0.5
     play sound2 "/dead_sprint_2/animal_scurry.wav" volume 1.5
 
+    play music "/bgm/comedic_sneaky.mp3" fadein 3.0
     menu:
         "CHARLIE!":
             scene black
             with dissolve
-
+            
             mc "WAIT! Come back!"
 
-            play sound2 "/dead_sprint_2/animal_scurry.wav" volume 0.8
+            play sound2 "/dead_sprint_2/animal_scurry.wav" volume 0.8 fadein 1.5
             "The cat takes off into the dark alleyway, leaving behind a trail of small pawprints."
 
             pass
@@ -505,8 +508,9 @@ label alley_chase_3:
 
     menu:
         "RUN AFTER HIM!":
-            
-            play sound "/alley_chase_3/running_outside.wav" loop 
+            $ renpy.music.set_volume(1.0, delay=1.0, channel='music')
+
+            play sound "/alley_chase_3/running_outside.wav" volume 1.75 loop 
             $ renpy.music.set_volume(0.5, delay=0.5, channel='ambient')
             "You take off after the cat, abandoning the path to your bus stop and launching into a clumsy pursuit through the dark corridor."
             pass
@@ -518,8 +522,9 @@ label alley_chase_3:
     mc "Charlie! Stop-"
 
     stop sound fadeout 0.5
-    play sound "/alley_chase_3/stumbling_outside.wav" volume 0.75 loop 
+    play sound "/alley_chase_3/stumbling_outside.wav" volume 1.25 loop 
 
+    $ renpy.music.set_volume(0.65, delay=0.5, channel='music')
     mc "You know I can't do {b}cardio{/b}, Char–!"
     pause 0.65
     stop sound
@@ -531,6 +536,7 @@ label alley_chase_3:
     $ renpy.music.set_volume(0.2, delay=0.5, channel='ambient')
     pause 1.5
 
+    play sound2 "/sfx/cartoon_dizzy_spin.mp3" fadein 0.5
     scene shot gwen_dizzy
     with dissolve
 
@@ -556,16 +562,20 @@ label alley_chase_3:
     $ renpy.music.set_volume(0.15, delay=0.3, channel='ambient')
     mc "Damn. A dead en-"
 
-    scene shot tight_alley
+    scene shot tight_alley 
     with dissolve
 
+    $ renpy.music.set_volume(0.05, delay=1.5, channel='music')
     play sound "/sfx/chime_glimmer.wav" fadein 0.2
     mc "Oh!"
+    
 
     "As you reach the wall, the dim light of the alley reveals a dangerously tight opening that offers little more than darkness at first glance."
 
+    mc "Uh..."
+
+    pause 1.0
     menu:
-        mc "Uh..."
         "If there's a will, there's a way?":
 
             scene black with fade
@@ -580,7 +590,11 @@ label alley_chase_3:
             
             pass
     
-    
+
+    stop music fadeout 2.0
+    $ renpy.music.set_volume(1.0, delay=1.0, channel='ambient')
+
+    play ambient "/ambient/dark_alley.mp3" fadein 4.0
     "You begin to squeeze your frame through the gap."
     
     scene shot gwen_squeeze
@@ -611,6 +625,7 @@ label alley_chase_3:
 
     menu: 
         "Almost—!":
+            pause 0.75
             menu:
                 "...there—!":
                     pass
@@ -628,7 +643,7 @@ label alley_chase_3:
 
     "Your knees buckle as you reach the end and force yourself out with all your strength, barely catching yourself against the rough brick wall."
 
-    play sound "/alley_chase_3/portal.mp3" volume 0.5 fadein 1.0
+    play sound "/ambient/portal.mp3" volume 0.5 fadein 1.0
     "{w=0.5}Every inhale feels shallow, and you feel your eyelids growing heavy as you struggle to focus your vision once more."
 
     $ renpy.music.set_volume(0.75, delay=0.5, channel='sound')
@@ -715,7 +730,7 @@ label welcome_to_wonderland_4:
     with eyesclose
 
     mc "{i}Ohmygosh{/i}, this is so embarrassing."
-    mc "I really hope nobody saw that. {w}NOT my finest moment."
+    mc "I really hope nobody saw that. {w}\nNOT my finest moment."
 
     hide black
     scene bg wonderland_dark 
@@ -723,10 +738,13 @@ label welcome_to_wonderland_4:
     
     mc "Where even {i}are{/i} you, Charl-"
     
+    $ renpy.music.set_volume(1.0, delay=0.5, channel='music')
     play music "/bgm/wonderland_theme.mp3" fadein 3.0
     show bg wonderland with dissolve
     
-    mc "{w=3.0}WHERE THE HELL AM {b}I{/b}?"
+    pause 3.0
+    show bg wonderland with flash
+    mc "WHERE THE HELL AM {b}I{/b}?"
 
     menu: 
         "The alley..?":
@@ -1152,6 +1170,7 @@ label meeting_princess_6:
     play sound "/meeting_princess_6/collide_fall.wav" volume 0.3 fadein 0.25
     "...Sending yourself back to the ground in an inelegant tumble."
 
+    stop music fadeout 1.0
     pr "Oh my—!"
 
     mc "{w=1}...{w=1}Urgh."
@@ -1159,8 +1178,11 @@ label meeting_princess_6:
 
     pr "Now, what adorable thing has the cat dragged in this time~?"
 
+    $ renpy.music.set_volume(0.5, delay=0, channel="music")
+    play music "/bgm/princess_theme.mp3" fadein 5.0
     "An almost sing-songy voice rings above you, and before you can even look up, you feel a shadow looming over you."
 
+    
     scene bg blue_wonderland_dark with eyesopen
     pause 1.0
     play sound "/sfx/twinkle1.wav" volume 0.75 fadein 0.5
@@ -1178,7 +1200,7 @@ label meeting_princess_6:
 
     mc "(Is that really a princess?)"
     mc "(Even her laugh was melodic.)"
-    mc "(Do you think she can talk to birds?){w}\n(Should I ask?)"
+    mc "(Do you think she can talk to birds?{w}\n...Should I ask?)"
 
     $ princess_name = "Princess"
 
@@ -1204,11 +1226,11 @@ label meeting_princess_6:
     play sound "/meeting_charlie_5/clothing_rustle.wav" volume 0.4 fadein 0.25
     "Suddenly feeling even more out of place, you scramble up, dusting yourself off. You eye the massive pink doors looming above you."
 
-    $ renpy.music.set_volume(0.35, delay=1.5, channel="music")
-    play sound2 "/sfx/twinkle2.wav" volume 0.5 fadein 0.25
+    play sound2 "/sfx/twinkle2.wav" volume 0.7 fadein 0.25
     show bg castle_exterior 
     with dissolve
 
+    $ renpy.music.set_volume(1.0, delay=1.5, channel="music")
     stop sound2 fadeout 2.0
     pause 1.0
     
@@ -1220,6 +1242,7 @@ label meeting_princess_6:
 
     "He may as well have vanished into thin air."
 
+    $ renpy.music.set_volume(0.75, delay=1.5, channel="music")
     mc "I— He was right here, I don't underst—"
 
     show bg castle_exterior
@@ -1237,16 +1260,19 @@ label meeting_princess_6:
     mc "It's alright. I'm sure they're fine."
     mc "{w=1.0}(Okay, she’s a little close.)"
     
-    show bg castle_exterior_dark with dissolve
+    show bg castle_exterior_dark
     show princess neutral
+    with dissolve
+
     pause 0.75
     mc "(Her smile though... From here, it feels almost familiar...)"
     
     show princess smile with dissolve
     pr "If you say so~"
 
-    show bg castle_exterior with dissolve
+    show bg castle_exterior
     show princess smile_both_hands
+    with dissolve
     pr "Well anyhow, no need to dwell on that insignificant nonsense now that you’ve met the only one you'll ever need around here!"
 
     show princess surprise_one_hand with dissolve
@@ -1286,6 +1312,7 @@ label meeting_princess_6:
     
     pr "Oh, there's no need to concern yourself with all that!"
 
+    $ renpy.music.set_volume(0.75, delay=1.0, channel="music")
     show princess smile_both_hands with dissolve
     pr "I can handle it all. After all, I do know everyone who knows anyone around here!"
 
@@ -1309,7 +1336,7 @@ label meeting_princess_6:
     "The Princess' face darkens slightly before she huffs and begins to turn away."
     pause 0.75 
 
-    $ renpy.music.set_volume(0.0, delay=0.35, channel="music")
+    $ renpy.music.set_volume(0.0, delay=0.5, channel="music")
     show bg castle_exterior_dark with dissolve
     pr "Honestly, turning down royalty?"
     pr "How unbecoming."
@@ -1334,12 +1361,12 @@ label meeting_princess_6:
     pr "Use the door knocker once you've come to your senses and someone will come fetch you."
     
     stop sound fadeout 3.0
+    play sound2 "/meeting_princess_6/castle_door.wav" 
     pr "Ta ta~!"
 
-    play sound2 "/meeting_princess_6/castle_door.wav" 
     "The princess saunters back into the castle, humming as the doors slam shut behind her."
 
-    $ renpy.music.set_volume(0.75, delay=2.0, channel="music")
+    $ renpy.music.set_volume(0.75, delay=3.0, channel="music")
     mc "{w=1.0}(...Rich people.)"
 
     jump meeting_teddy_7
@@ -1351,18 +1378,19 @@ label meeting_teddy_7:
     scene bg blue_wonderland_dark with fade
     "After that unsolicited encounter with the land's reigning primadonna, you find yourself back on one of the paths, picking some lint off of your clothes."
 
-    # SFX: FOOSTEPS
+    play sound "/meeting_teddy_7/walking.wav" fadein 0.5 
 
     mc "(Fine, maybe I haven't done laundry in a while, but surely these are a step above {i}rags{/i}...)"
 
     "You shake your head away from useless thoughts, bringing your attention back up to the scenery before you."
     show bg blue_wonderland with dissolve
+    $ renpy.music.set_volume(0.4, delay=2.0, channel="music")
 
     mc "(If I was a magical spirit cat, where would I go to hide from a sparkly princess?)"
 
     mc "Charlie?"
 
-    # SFX: FURTHER FOOTSTEPS
+    play sound "/meeting_teddy_7/walking.wav" volume 1.2 
 
     mc "CHAR{w=0.5}-LIEEEEEE!"
 
@@ -1374,6 +1402,8 @@ label meeting_teddy_7:
 
     "In your futile attempts at gathering clues from the nearby fauna, you don't notice the next unlucky obstacle until it's too late."
 
+    $ renpy.music.set_volume(0.1, delay=0.5, channel="music")
+    play sound "/meeting_princess_6/fabric_whoosh.wav"
     show black with flash
     mc "Oof!"
 
@@ -1386,9 +1416,15 @@ label meeting_teddy_7:
     mc "I don't feel a bruise forming so it couldn't have been one of those lollipop trees-"
 
     show teddy sprite with flash_teddy
+    
+    stop music fadeout 0.25
+    play sound "/sfx/comedic_jumpscare.wav"
     td "Sorry ma'am!"
 
-    $ doll_name = "Floating Doll Kid?!"
+    $ doll_name = "Floating Kid?!"
+    $ renpy.music.set_volume(0.75, delay=0, channel="music")
+
+    play music "/bgm/teddy_theme.mp3" fadein 4.5
     mc "AHHHHH!"
 
     show teddy frown_tilt with flash_teddy
@@ -1398,6 +1434,7 @@ label meeting_teddy_7:
 
     show bg blue_wonderland with dissolve
 
+    $ renpy.music.set_volume(1.0, delay=0.5, channel="music")
     mc "Floating! You—"
     mc "Why are you floating?!"
 
@@ -1433,7 +1470,7 @@ label meeting_teddy_7:
     show teddy smile with dissolve
     "The doll boy brightens instantly at your name, floating to your side to join you down the paths."
 
-    # SFX: CONTINUE WALKING
+    play sound "/meeting_teddy_7/walking.wav" volume 1.3
 
     show bg wonderland with dissolve
     td "Wow! I had a friend named [player_name] too!"
@@ -1443,6 +1480,7 @@ label meeting_teddy_7:
 
     "Just as animatedly, he deflates, floating ever-so-slightly slower beside you."
 
+    $ renpy.music.set_volume(0.15, delay=1.0, channel="music")
     show bg wonderland_dark with dissolve
     show teddy frown_tilt with dissolve
     mc "It's almost funny, his little frown looks just like..."
@@ -1453,8 +1491,10 @@ label meeting_teddy_7:
     mc "His name was Theodore, but everyone also called him Teddy."
     mc "He was my next-door neighbour, and my best friend."
 
-    show bg wonderland with dissolve 
-    show teddy smile with dissolve
+    show bg wonderland 
+    show teddy smile 
+    $ renpy.music.set_volume(0.4, delay=0.5, channel="music")
+    with dissolve
     td "No way, me too!"
     show teddy frown
     td "But I like \"Teddy\" way better. \"Theodore\" sounds like it's for grown-ups, yuck!"
@@ -1470,6 +1510,8 @@ label meeting_teddy_7:
     show teddy frown_tilt 
     td "Don't laugh at me! You're just like my friend, [player_name]!"
 
+    $ renpy.music.set_volume(0.1, delay=0.25, channel="music")
+    play sound "/sfx/chime_glimmer.wav" fadein 0.3
     scene bg wonderland_dark with flash_teddy
     "Something about his whiny tone rings more than a few bells."
 
@@ -1488,6 +1530,7 @@ label meeting_teddy_7:
 
     mc "You couldn't be... right?"
 
+    $ renpy.music.set_volume(0.02, delay=0.5, channel="music")
     show teddy neutral_tilt with dissolve
     mc "...{w=1}Teddy?"
 
@@ -1514,8 +1557,10 @@ label meeting_teddy_7:
     
     "After some gruelling moments, his face lights up with the same childlike wonder as earlier."
 
-    show bg wonderland with dissolve
-    show teddy smile with dissolve
+    show bg wonderland
+    show teddy smile
+    $ renpy.music.set_volume(0.8, delay=0.85, channel="music")
+    with dissolve
 
     td "No way! [player_name]! It really is you!"
 
@@ -1555,31 +1600,42 @@ label meeting_teddy_7:
 
     show teddy neutral with dissolve
     "Teddy develops a mischievous grin that dispels any lingering doubt you may have had."
-
+    
+    $ renpy.music.set_volume(0.3, delay=2.5, channel="music")
     td "Starting..."
     pause 1.25
 
+    play sound "/sfx/cartoon_ding.mp3" fadein 0.25
     show teddy candy_hands with flash_teddy
     td "Now!"
 
+    play sound "/sfx/whoosh2.wav"
     hide teddy with dissolve
+    stop sound fadeout 3.0
     "And just like when you were kids, Teddy takes off without warning, leaving you to catch up with him."
 
     mc "H-Hey! No fair, you got a headstart, cheater!"
 
+    play sound "/meeting_teddy_7/grass_running.wav" volume 3.0  fadein 1.0
     "You chase after him without a second thought."
 
     scene bg green_wonderland with fade
+    
 
+    $ renpy.music.set_volume(1.0, delay=1.0, channel="music")
     mc "(Finally...)"
 
     menu: 
         "Gotcha!":
+            stop sound 
             show bg green_wonderland_dark
             show teddy frown_tilt with flash_teddy
-            pause 0.75
+            play sound "/sfx/chime_glimmer.wav" fadein 0.25
+            pause 0.5
 
-            show teddy smile with dissolve
+            show teddy smile
+            $ renpy.music.set_volume(0.75, delay=1.0, channel="music") 
+            with dissolve
             "Teddy yelps as you tag him, before dissolving into deeply contagious laughter."
             mc "(I haven't laughed like this in forever...)"
 
@@ -1589,14 +1645,18 @@ label meeting_teddy_7:
 
     "Still catching your breath, you smile up at him with a sorry expression."
 
+    $ renpy.music.set_volume(0.4, delay=1.0, channel="music")
     mc "I don't know about that one, Teddy."
     show teddy frown with dissolve
 
     mc "This was fun, but I still have to go find Charlie, then get to work somehow."
     mc "(If I still have a job after this...)"
 
-    td "Oh, work shmwork! You're such a grown-up now, what happened to my fun friend, [player_name]?"
+    play sound "/sfx/womp_womp.mp3"
+    td "{w=1.5}Oh, work shmwork! You're such a grown-up now, what happened to my fun friend, [player_name]?"
+    stop sound fadeout 1.5
 
+    $ renpy.music.set_volume(0.15, delay=1.5, channel="music")
     show teddy frown_tilt with dissolve
     td "Remember when you'd come over and play? It would always cheer you up!"
     td "You look so tired now...{w}and I missed you!"
@@ -1612,12 +1672,16 @@ label point_of_no_return:
     
     scene bg blue_wonderland_dark with fade
 
-    show charlie neutral_hood with flash_charlie
+    $ renpy.music.set_volume(0.01, delay=0.75, channel="music")
+    play sound "/sfx/chime_glimmer.wav" 
+    show charlie neutral_hood 
+    with flash_charlie
     ch "...!"
 
     pause 0.75
     show charlie shy with dissolve
     pause 0.5
+    play sound "/meeting_princess_6/fabric_whoosh.wav"
     hide charlie with flash_charlie
 
     mc "(Charlie!)"
@@ -1629,6 +1693,7 @@ label point_of_no_return:
     show teddy frown with dissolve
     "You turn to Teddy, suppressing a few obscenities in the face of the little boy, and force out what you hope is a cheeky grin."
 
+    $ renpy.music.set_volume(0.75, delay=1.0, channel="music")
     mc "Why don't you warm up, Teddy?"
     mc "I'll catch up with ya later, after I go check on something!"
 
@@ -1638,32 +1703,40 @@ label point_of_no_return:
     "He holds out a stitched-up pinky."
     "You link your littlest finger with his..."
 
+    play sound "/meeting_teddy_7/grass_running.wav"
     mc "Promise."
 
+    stop music fadeout 1.0
     "...then take off in Charlie's direction."
-
+    
     scene bg wonderland with fade
 
     mc "CHARLIE!"
-
     show bg wonderland_dark with dissolve 
 
     mc "Dammit..."
+    $ renpy.music.set_volume(0.55, delay=3.0, channel="music")
+    play music "/bgm/choice_theme.mp3" fadein 5.0
     mc "I lost him."
 
     "You find yourself atop a hill overlooking the rest of this wondrous, vibrant land."
     show bg wonderland with dissolve
 
     "Time has flown, but it doesn't hit you until now just how {i}exhausting{/i} all the running around has been."
+    
+    show bg wonderland_dark with dissolve
     "You can't help but chuckle as you hunch over to catch your breath."
 
     mc "What the hell kind of day has this been, seriously..."
 
     "You glance up, finding your eyes wandering to the right."
 
+    $ renpy.music.set_volume(0.35, delay=0.75, channel="music")
     show bg blue_wonderland with dissolve 
     "They follow the cascade of cotton candy-hued hills..."
     pause 0.5
+
+    $ renpy.music.set_volume(0.15, delay=0.75, channel="music")
     show bg blue_wonderland_dark with dissolve
     "...that hold the time last spent with a precious pal."
     pause 0.5
@@ -1682,15 +1755,20 @@ label point_of_no_return:
     mc "You got that scar from a nasty stray, right before we rescued you."
     pause 0.75
 
+    $ renpy.music.set_volume(0.55, delay=0.15, channel="music")
     hide charlie with dissolve
+    
     $ sepia_mode = False
     show bg wonderland at sepia_filter with flashback_charlie
 
     pause 0.75
     
+    $ renpy.music.set_volume(0.35, delay=0.75, channel="music")
     show bg pink_wonderland with dissolve
     "Your eyes trail up the pink-stained land gleaming with crystals..."
     pause 0.75
+
+    $ renpy.music.set_volume(0.15, delay=0.75, channel="music")
     show bg castle_exterior with dissolve
     "...all the way up to a magnificent castle that towers above all."
 
@@ -1704,12 +1782,19 @@ label point_of_no_return:
     pr "You best make up your mind quickly, though!"
 
     $ sepia_mode = False
+
+    $ renpy.music.set_volume(0.55, delay=0.15, channel="music")
     hide princess with dissolve 
     show bg wonderland at sepia_filter with flashback_princess
 
+    pause 0.5
+
+    $ renpy.music.set_volume(0.35, delay=0.75, channel="music")
     "Finally, you gaze upon fresh green fields of youth..."
     show bg green_wonderland with dissolve
     pause 1
+
+    $ renpy.music.set_volume(0.15, delay=0.75, channel="music")
     show bg green_wonderland_dark with dissolve
     "...where happier times live, with the friend you'd never forgotten."
     pause 0.75
@@ -1726,20 +1811,21 @@ label point_of_no_return:
     $ sepia_mode = False
     show bg wonderland at sepia_filter with flashback_teddy
 
+    $ renpy.music.set_volume(0.55, delay=0.15, channel="music")
     "Emotions well up in your chest as you look upon the horizon and recall the unforgettable encounters you've had in this peculiar land."
 
     show bg wonderland_dark with dissolve
     
     show charlie smile with dissolve
-    "A lost companion, found once more..."
+    "{b}{color=#D34444}A lost companion, found once more...{/color}{/b}"
     hide charlie with dissolve
 
     show princess smile with dissolve
-    "Wildest dreams made reality..."
+    "{b}{color=#EF839E}Your wildest dreams made reality...{/color}{/b}"
     hide princess with dissolve
 
     show teddy smile with dissolve
-    "The gateway to better times living only in memory..."
+    "{b}{color=#2EBDFB}The gateway to better times living only in memory...{/color}{/b}"
     hide teddy with dissolve
 
     jump final_choice
@@ -1754,63 +1840,91 @@ label final_choice:
     with dissolve
 
     "The inexplicable draw in your heart has become impossible to ignore."
+
+    show bg wonderland_dark with dissolve 
     "For the first time, you are certain of where the road before you leads."
 
+    show overlay with dissolve
     menu: 
-        "To the forest, reuniting with Charlie at last.":
+        "{color=#ff9898ff}To the forest, reuniting with {b}Charlie at last.{/b}{/color}":
+            $ renpy.music.set_volume(0, delay=0.0, channel="music")
+            
+            hide overlay
             hide princess
             hide teddy
             with dissolve
 
             show charlie neutral_hood at center with dissolve
+            play ambient "/bgm/charlie_theme_cut.wav" fadein 0.1
             pause 1.5
 
             menu:
                 "Are you sure?"
                 "Yes.":
+                    $ renpy.music.set_volume(0.15, delay=0.5, channel="ambient")
+                    play sound "/sfx/magic_shimmer.wav"
+                    pause 0.5
                     "Your ending has been written."
                     jump charlie_route_8
 
                 "NO WAIT GO BACK!":
                     "PLEASE click carefully, we don't have all day."
+                    stop ambient 
+                    $ renpy.music.set_volume(0.55, delay=0.5, channel="music")
                     jump final_choice
 
 
-        "To the castle, where the Princess awaits your presence.":
+        "{color=#fffad5ff}To the castle, where the {b}Princess{/b} awaits your presence.{/color}":
+            $ renpy.music.set_volume(0, delay=0.0, channel="music")
+            hide overlay
             hide charlie
             hide teddy
             with dissolve
 
             show princess smile_both_hands at center with dissolve
+            play ambient "/bgm/princess_theme_cut.wav" fadein 0.1
             pause 1.5
 
             menu:
                 "Are you sure?"
                 "Yes.":
+                    $ renpy.music.set_volume(0.15, delay=0.5, channel="ambient")
+                    play sound "/sfx/magic_shimmer.wav"
+                    pause 0.5
                     "Your ending has been written."
                     jump princess_route_8
 
                 "NO WAIT GO BACK!":
                     "PLEASE click carefully, we don't have all day."
+                    stop ambient
+                    $ renpy.music.set_volume(0.55, delay=0.5, channel="music")
                     jump final_choice
             
 
-        "To the greener grass, for sunnier days with Teddy.":
+        "{color=#93e8ffff}To the greener grass, for sunnier days with {b}Teddy.{/b}{/color}":
+            $ renpy.music.set_volume(0, delay=0.0, channel="music")
+            hide overlay
             hide charlie
             hide princess
             with dissolve
 
             show teddy candy_hands at center with dissolve
+            play ambient "/bgm/teddy_theme_cut.wav" fadein 0.1
             pause 1.5
 
             menu:
                 "Are you sure?"
                 "Yes.":
+                    $ renpy.music.set_volume(0.15, delay=0.5, channel="ambient")
+                    play sound "/sfx/magic_shimmer.wav"
+                    pause 0.5
                     "Your ending has been written."
                     jump teddy_route_8
 
                 "NO WAIT GO BACK!":
                     "PLEASE click carefully, we don't have all day."
+                    stop ambient
+                    $ renpy.music.set_volume(0.55, delay=0.5, channel="music")
                     jump final_choice        
 
 label princess_route_8:
