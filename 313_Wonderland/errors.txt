@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 155: ATL statement contains two expressions in a row; is one of them a misspelled property? If not, separate them with pass.
-    xlign 0.5
-             ^
+File "game/script.rpy", line 2570: expected simple expression
+    stop sound fadeout 2.fadeout
+                                ^
 
 Ren'Py Version: Ren'Py 8.6.2.26112614
-Wed Dec  2 22:02:41 2026
+Thu Dec  3 03:46:46 2026

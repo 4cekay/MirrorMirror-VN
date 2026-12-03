@@ -83,6 +83,10 @@ image shot teddy_1 = Transform("/teddy_route/shot teddy_1.png", xsize=1920, ysiz
 image shot teddy_2 = Transform("/teddy_route/shot teddy_2.png", xsize=1920, ysize=1080)
 image shot teddy_3 = Transform("/teddy_route/shot teddy_3.png", xsize=1920, ysize=1080)
 image shot teddy_4 = Transform("/teddy_route/shot teddy_4.png", xsize=1920, ysize=1080)
+image shot teddy_4_fading = Transform("/teddy_route/shot teddy_4_fading.png", xsize=1920, ysize=1080)
+image shot teddy_4_fading_dark = Transform("/teddy_route/shot teddy_4_fading_dark.png", xsize=1920, ysize=1080)
+image shot teddy_4_fading_last = Transform("/teddy_route/shot teddy_4_fading_last.png", xsize=1920, ysize=1080)
+image shot teddy_4_blank = Transform("/teddy_route/shot teddy_4_blank.png", xsize=1920, ysize=1080)
 
 image bg blue_wonderland_broken = Transform("/charlie_route/bg blue_wonderland_broken.png", xsize=1920, ysize=1080)
 image bg blue_wonderland_broken_dark = Transform("/charlie_route/bg blue_wonderland_broken_dark.png", xsize=1920, ysize=1080)
@@ -2379,20 +2383,31 @@ label teddy_route_8:
     mc "Teddy! I'm back, let's play!"
 
     "You spot him at the bottom of one of the hills, slumped down on the grass."
+
+    $ renpy.music.set_volume(0.3, delay=1.5, channel="music")
     show bg green_wonderland_dark with dissolve
     mc "Huh? Is he... {w=0.5}crying?"
 
     "You take a careful step in his direction, careful not to startle him, and hear his sobs grow clearer."
+    
+    $ renpy.music.set_volume(0.05, delay=0.5, channel="music")
+
+    play sound "/teddy_route_8/little_boy_whiny_cry.wav" volume 0.2 fadein 0.5 loop
     show teddy frown_tilt with dissolve
 
     td "[player_name] is taking so long..."
     td "I bet she's not even coming back, is she?"
 
+    $ renpy.music.set_volume(0.05, delay=0.5, channel="sound")
+
     "Unsure of what to say, you stay back and let him cry it out for a second."
+
+    $ renpy.music.set_volume(0.15, delay=0.25, channel="sound")
     "Unfortunately, the longer you wait, the more upset he seems to become."
 
     show bg green_wonderland_twisted_dark
     show teddy crying
+    $ renpy.music.set_volume(0.8, delay=0.6, channel="sound")
     with dissolve
 
     td "WAAAA! Where are youuuu, [player_name]?!?"
@@ -2403,28 +2418,42 @@ label teddy_route_8:
     td "You can have anything here! Why won’t you stay with me?!"
     td "Look—!"
     td "{i}SNIFFLE{/i}"
+
+    play sound2 "/teddy_route_8/candy_dropping.wav" volume 0.5 fadein 0.5 loop 
     td "Even my tears turn into candy when I'm sad, \nso nothing stays forever bad!"
 
     td "So why didn't you come baaaaaack, [player_name]?!?! {w=0.85}WAAAAAA"
 
-    "Teddy’s high-pitched cries cut through the air, accompanied by the soft clinks of candy falling to the ground."
+    stop sound fadeout 1.5 
+
+    "Teddy’s high-pitched cries cut through the air, accompanied by the soft clatter of candy falling to the ground."
     
+    $ renpy.music.set_volume(0.2, delay=0.6, channel="sound2")
     hide teddy with dissolve
+
     show bg green_wonderland_dark with dissolve
     mc "Teddy..."
     
+    play sound3 "/meeting_teddy_7/walking.wav" volume 0.8
     "You watch your old friend with an almost fond exasperation, shaking your head as you slowly make your way closer to him."
 
     mc "(Some things never change, huh? You're still a total crybaby.)"
 
+    $ renpy.music.set_volume(0.6, delay=1.0, channel="music")
     show bg green_wonderland with dissolve
-
     mc "Hey! Teddy!"
+
     "You wave wildly in the air as you jog over to his side."
 
+    stop sound 
+    stop sound2 fadeout 0.35
+    play sound "/sfx/cartoon_ding" fadein 0.4
     "Teddy immediately perks up, his frown turning upside-down as he floats up from his spot on the grass."
 
-    show teddy smile_tilt with dissolve
+    stop sound3 fadeout 1.0
+    play sound "/sfx/cartoon_ding.mp3" fadein 0.2
+    $ renpy.music.set_volume(0.85, delay=1.0, channel="music")
+    show teddy smile_tilt with flash_teddy
     td "[player_name]?!"
 
     "Both memories of your old friend and Teddy's infectious excitement in this moment tug at your heartstrings."
@@ -2440,6 +2469,7 @@ label teddy_route_8:
     td "That's right!"
     td "Now we can play together forever and ever!!!"
 
+    play sound "/teddy_route_8/cotton.wav" 
     "You laugh, patting him on his soft, plush head."
     mc "Forever's a pretty long time, Teddy, but I suppose I can stay a bit longer."
 
@@ -2449,12 +2479,17 @@ label teddy_route_8:
     td "Plus, you'll never grow old with all this—"
 
     show teddy candy_hands with flash_teddy
+    play sound "/sfx/chime_glimmer.wav" fadein 0.2
     pause 0.5
     td "CANDY!"
-    
+
     hide teddy
+    $ renpy.music.set_volume(0.6, delay=1.0, channel="music")
     show bg green_wonderland_dark 
     with dissolve
+    
+    play sound "/teddy_route_8/pinata_candy.wav" volume 0.6
+
     "You watch in astonishment as Teddy tosses heaps of candy in your direction, watching them land at your feet."
     
     mc "That's... {w=0.75}real candy...!"
@@ -2467,10 +2502,13 @@ label teddy_route_8:
     "You bite back the urge to ask him if he can even eat candy."
     "Instead, you pick up a piece, unwrap it and plop it into your mouth."
 
+    play sound "/sfx/twinkle2.wav" fadein 0.5
     mc "...!"
+    stop sound fadeout 1.5
 
     "The taste of citrus and sugar greets your tastebuds, and you turn to Teddy with wide eyes."
 
+    $ renpy.music.set_volume(0.85, delay=1.0, channel="music")
     show bg green_wonderland
     mc "This is the best orange candy I've ever had!"
 
@@ -2491,12 +2529,14 @@ label teddy_route_8:
 
     show bg green_wonderland_dark 
     show teddy neutral 
+    $ renpy.music.set_volume(0.35, delay=1.0, channel="music")
     with dissolve
     "The simplicity with which he says that has you pondering on it for a second."
 
-    mc "(Well, it's not like there are shops or credit card debt here anyway.)"
+    mc "(Well, it's not like credit card debt exists here anyway.)"
     mc  "(And if Teddy has an endless candy supply, who am I to deny the magic, right?)"
 
+    $ renpy.music.set_volume(0.85, delay=1.0, channel="music")
     show bg green_wonderland with dissolve
     mc "Huh. I guess not."
 
@@ -2507,9 +2547,12 @@ label teddy_route_8:
 
     show teddy neutral_tilt
     show bg green_wonderland_dark with dissolve 
+
+    $ renpy.music.set_volume(0.5, delay=0.5, channel="music")
     "You feel the grin forming on your lips as you watch Teddy's expectant expression."
     mc "(You've always been impossible to say no to, huh, Teddy?)"
 
+    $ renpy.music.set_volume(0.85, delay=1.0, channel="music")
     show bg green_wonderland with dissolve
     mc "Oh, alright, fine! I'll play hooky with you today."
     mc "They probably won't even miss me at work today. I mean, I sure aren't!"
@@ -2522,9 +2565,19 @@ label teddy_route_8:
 
     td "Yeah, screw it! Who cares?!"
     "His laughter rises as he copies you, throwing adult responsibilities he probably does not have to the wind."
+    
+    stop music fadeout 3.5
+    play sound "/teddy_route_8/long_shimmer.wav" volume 0.7 fadein 2.0
     "You can't help but simply laugh along with him, letting the wind carry your worries away in the sweet, sweet air."
-  
+    pause 2.0
+    stop sound fadeout 3.0
+    play music "/bgm/teddy_end_song_1.mp3" fadein 0.5
+
     scene shot teddy_1 with fade
+
+    $ renpy.music.set_volume(0.4, delay=1.0, channel="music")
+    pause 0.5
+    play sound "/teddy_route_8/boy_laugh_1.wav" fadein 1.0
     "Time flies when you're with Teddy, lively days blending into beautiful nights."
 
     td "Even the sky changes whenever you want!"
@@ -2549,19 +2602,26 @@ label teddy_route_8:
     "He turns to you once more, taking your hand as he begins to float up higher."
 
     td "So if you wanna fly—"
+
+    $ renpy.music.set_volume(0.95, delay=3.0, channel="music")
     td "FLY!"
 
     "You let him whisk you off, laughing as you run alongside him."
+
+    $ renpy.music.set_volume(0.125, delay=0.5, channel="music")
     mc "(The way he speaks and the words he says...)"
     mc "(It's straight out of a storybook.)"
 
+    $ renpy.music.set_volume(0.75, delay=0.5, channel="music")
     "You allow yourself one last wistful breath before you let the moment sweep you right off your feet."
 
     scene shot teddy_2 with fade 
 
-    # SFX:  CHILD LAUGHING SUBTLE
-    show text "SFX: CHILD LAUGHING SUBTLE"
+    $ renpy.music.set_volume(0.5, delay=1.0, channel="music")
+    pause 0.5
+    play sound "/teddy_route_8/boy_laugh_2.wav" fadein 1.0 
 
+    $ renpy.music.set_volume(0.3, delay=0.5, channel="music")
     td "Aren't they pretty, [player_name]?"
     td "All these flowers are ours too!"
     td "We can make flower crowns just like we used to, and eat candy until our bellies ache without a care in the world."
@@ -2571,25 +2631,31 @@ label teddy_route_8:
     td "Yeah, it does!"
     td "Every day of the week, all the time!"
 
+    $ renpy.music.set_volume(0.2, delay=0.5, channel="music")
     mc "Yeah..."
+    $ renpy.music.set_volume(0.05, delay=0.5, channel="music")
     mc "Every day..."
 
     "And true to your promises, you do so."
     "Day after day."
     "After day."
-    "{w=2}After... {w}\nday."
 
-    #Boredom begins to seep into the crevices of your mind.
+    stop music fadeout 3.0
+
+    "{w=1.0}After... {w}day."
+
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
+    play music "/bgm/teddy_end_song_2.mp3" volume 0.75 fadein 3.5
 
     scene shot teddy_3 with fade
-    # SFX: CHILD LAUGHING MORE
-    show text "SFX: CHILD LAUGHING MORE"
+    play sound "/teddy_route_8/child_cackle.wav" fadein 1.0
 
     td "What are you waiting for, [player_name]?!"
     td "Let's go to more places! The further we go, the more fun we have!" 
     td "You wouldn't wanna go back to all that stuff from outside, right? Like before?"
     td "Blegh!" 
 
+    $ renpy.music.set_volume(0.7, delay=1.5, channel="music")
     "You muster up a smile for Teddy, but it doesn't quite reach your eyes."
     "Or at least, you don't think it does."
     "It's been a while since you've fixed yourself up for work in front of the mirror."
@@ -2598,11 +2664,13 @@ label teddy_route_8:
 
     "You follow him through the land as per usual, but find that your mind is elsewhere today."
 
+    $ renpy.music.set_volume(0.3, delay=1.0, channel="music")
     mc "(...When {i}is{/i} today?)"
 
     "You wonder how much time has passed as Teddy takes you across the peaks and valleys you've now grown used to."
     "It's uncertain whether it's the day or the scenery itself that has lost its lustre, but amidst the strange flatness of it all, you can't help but wonder..."
 
+    $ renpy.music.set_volume(0.1, delay=1.5, channel="music")
     mc "(What would happen if I told Teddy \"no\" for once?)"
     mc "(What would I even do if I'm not playing along with our game anymore?)"
 
@@ -2619,6 +2687,7 @@ label teddy_route_8:
 
     mc "I know, I'm so—"
 
+    $ renpy.music.set_volume(0.65, delay=1.0, channel="music")
     td "No, you're not! And it's not fair!"
     td "Who else is gonna play with you, huh?!"
     td "Your dead cat?!"
@@ -2633,6 +2702,7 @@ label teddy_route_8:
 
     "You feel your world slowly go white with anger as Teddy rattles on."
 
+    $ renpy.music.set_volume(0.8, delay=1.0, channel="music")
     mc "Teddy, that's ENOU—"
 
     td "No! You've been like this every day!"
@@ -2643,30 +2713,38 @@ label teddy_route_8:
     td "I'll find you a new Charlie."
     td "TEN new Charlies, if you want!"
     td "Then we can finally go back to playing together!"
+
+    $ renpy.music.set_volume(0.4, delay=1.5, channel="music")
     td "{w=1.5}Just like you promised."
 
     scene shot teddy_4 with fade
+    $ renpy.music.set_volume(0.2, delay=1.0, channel="music")
 
     "Day after day drones on."
     "You sincerely hope they do, at least."
     "Nowadays, it's impossible to tell if even the sunrise or sunset is real."
     "It's only the same games, in the same places, every single minute of every hour of every would-be day."
-
+    
+    play ambient "/teddy_route_8/eerie_whispers.wav" volume 0.5 fadein 1.0 loop
     td "Why don't you want to play with me anymore?!"
     td "I thought you wanted to forget all that stupid adult stuff and have fun all day long."
 
     mc "(...)"
+    show shot teddy_4_fading with dissolve
+    $ renpy.music.set_volume(0.35, delay=1.0, channel="music")
 
     "You stare at Teddy, lips parted but unable to croak out a sound."
     "Talking to him has gotten harder and harder."
-    "You watch him drone on and on, but it's as if you can't tell where you end and this world around you begins."
+    "You watch him ramble on and on, but it's as if you can't tell where you end and this world around you begins."
 
     td "I gave you everything so you wouldn't have to go back to your miserable, boring life, and you're still acting like a baby!"
 
+    show shot teddy_4_fading_dark with dissolve
     "You'd laugh at his temper tantrum, if you could."
     "But you feel nothing but {i}stuck{/i}."
     "In place.{w}\nIn time.{w}\nIn this world."
 
+    $ renpy.music.set_volume(0.25, delay=1.0, channel="music")
     "So you stay and listen."
 
     td "See! No one CARES."
@@ -2674,26 +2752,35 @@ label teddy_route_8:
     td "Nobody wants a washed-up grownup who can't keep up with life anymore just because you had no other friends but your cat."
     
     "Forever,"
-
+    $ renpy.music.set_volume(0.15, delay=1.0, channel="music")
+    show shot teddy_4_fading_last with dissolve
     td "You're ruining everything just like you always do!"
 
+    $ renpy.music.set_volume(0.1, delay=1.0, channel="music")
     "and ever,"
 
     td "No wonder you have nobody."
     td "If I wasn't here with you, you'd be all alone again."
 
-    "and ever."
+    show shot teddy_4_blank with dissolve
+    $ renpy.music.set_volume(0.05, delay=1.0, channel="music")
+    "{w=1.5}and ever."
 
+    $ renpy.music.set_volume(0.0, delay=3.5, channel="music")
     pause 2.5
-    
+
     scene bg end_frame_nocrack with fade 
     pause 0.5
     show teddy_ending at ending_text_pos with dissolve 
     pause 1.5
-    show ending_screen with flash_teddy
     
-    pause 1.0
-    "The End{w=0.25}..."
+    stop music fadeout 0.2
+    play sound "mirror_break.wav" fadein 0.2
+    stop ambient 
+    show ending_screen 
+    with flash_teddy
+    
+    pause 2.0
     "Or is it ever?"
 
     jump credits
@@ -3585,6 +3672,7 @@ label charlie_bad_9:
     jump credits
 
 label credits:
+    $ renpy.music.set_volume(1, delay=0.0, channel="music")
     $ quick_menu = False
 
     scene black
