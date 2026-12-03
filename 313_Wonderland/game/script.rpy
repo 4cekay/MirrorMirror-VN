@@ -99,9 +99,11 @@ image shot cat_food_empty = Transform("/charlie_route/shot cat_food_empty.png", 
 image shot picture = Transform("/charlie_route/shot picture.png", xsize=1920, ysize=1080)
 image shot no_picture = Transform("/charlie_route/shot no_picture.png", xsize=1920, ysize=1080)
 
-image bg end_frame_crack = Transform("bg end_frame_crack.png", xsize=1920, ysize=1080)
-image bg end_frame_nocrack = Transform("bg end_frame_nocrack.png", xsize=1920, ysize=1080)
-image ending_text = Transform("gui/misc/ending.png", xsize=550, ysize=475)
+image bg end_frame_crack = Transform("/ending/bg end_frame_crack.png", xsize=1920, ysize=1080)
+image bg end_frame_nocrack = Transform("/ending/bg end_frame_nocrack.png", xsize=1920, ysize=1080)
+image ending_screen = Transform("/ending/ending_screen.png", xsize=1920, ysize=1080)
+image princess_ending = Transform("/ending/princess_ending.png", xsize=1920, ysize=1080)
+
 
 
 # Filters / Effects
@@ -146,20 +148,12 @@ transform zoom_out:
     zoom 0.5
 
 # Ending Frame Positioning
+transform hflip:
+    xzoom -1.0
+
 transform ending_text_pos:
-    xanchor 0.5
-    xpos 0.50
-    yalign 1.0
-    ypos 0.6
-    zoom 0.9
-
-transform ending_name_pos:
-    xanchor 0.5
-    xpos 0.50
-    yalign 1.0
-    ypos 0.7
-    zoom 0.9
-
+    xalign 0.5
+    yalign 0.5
 
 # Startup Sequence
 label start:
@@ -188,7 +182,9 @@ label morning_rush_1:
 
     $ save_name = "Ch. 1: Morning Rush"
 
-    scene bg bedroom with dissolve 
+    play music "/bgm/gwen_theme.mp3" fadein 2.0
+    scene bg bedroom 
+    with dissolve 
     
     mc "Ughhh…"
 
@@ -201,6 +197,7 @@ label morning_rush_1:
     "You bat an arm in the direction of the window, but the comfort of your bed refuses to release you."
 
     pause 0.5
+    $ renpy.music.set_volume(0.1, delay=0.5, channel='music')
     play sound "/morning_rush_1/phone_vibrate.wav" loop volume 0.5
     play sound2 "/morning_rush_1/phone_alarm.wav" loop volume 1.0
     with flash
@@ -209,7 +206,7 @@ label morning_rush_1:
 
     play sound3 "/morning_rush_1/blanket_shuffling2.wav"
     
-    "Your phone vibrates violently from the edge of the dresser, buzzing without a care as it blares the worst sound on Earth."
+    "Your phone vibrates violently from the edge of the dresser, buzzing without a care as it blares what may just be the worst sound on Earth."
 
     stop sound3 fadeout 3.0
 
@@ -222,7 +219,7 @@ label morning_rush_1:
     stop sound2
 
     mc "What time even is it...?"
-
+    
     show black
     stop sound3
     play sound "/morning_rush_1/suspense_reaction.wav" volume 0.5
@@ -232,12 +229,15 @@ label morning_rush_1:
     menu: 
         "{w=0.1}6:49"
         "WHAT?":
+            $ renpy.music.set_volume(0.75, delay=1.5, channel='music')
             pass
 
-        "THAT HAS TO BE A TYPO?":
+        "I MUST BE HALLUCINATING!":
+            $ renpy.music.set_volume(0.75, delay=1.5, channel='music')
             pass
             
-        "You take that back.":
+        "You take that back...!":
+            $ renpy.music.set_volume(0.75, delay=1.5, channel='music')
             pass
     
     play sound "/morning_rush_1/blanket_shuffling1.wav"
@@ -251,6 +251,7 @@ label morning_rush_1:
     pause 0.75
 
     show shot bedroom_mirror
+    $ renpy.music.set_volume(0.01, delay=0.2, channel='music')
     play sound "/morning_rush_1/goofy_suspense_lol.wav" volume 0.25
     with flash
 
@@ -259,13 +260,14 @@ label morning_rush_1:
     stop sound fadeout 0.5
 
     mc "(Why does my face look like it lost a fight?)"
-    mc "(Not to mention the bush on my head, ew.)"
+    mc "(Not to mention the rat's nest on my head, ew.)"
+    $ renpy.music.set_volume(0.25, delay=1.5, channel='music')
 
     hide shot
     show black 
     with dissolve
 
-    play sound "/morning_rush_1/rushed_hair_brushing.wav" volume 2.0
+    play sound "/morning_rush_1/rushed_hair_brushing.wav" volume 2.5
 
     mc "{w=0.35}Cooperate for ONCE…!"
 
@@ -284,7 +286,8 @@ label morning_rush_1:
 
     mc "(I swear I left that report on the desk.)"
     menu:
-        "That was not there yesterday.":
+        "Where is it?":
+            mc "That was definitely not there yesterday."
             stop sound
             pass
 
@@ -299,11 +302,13 @@ label morning_rush_1:
             pass
 
     mc "–Oh!"
+    stop music fadeout 1.5
     mc "I almost forgot your breakfast, sorry Char–"
 
-    play music "/bgm/sentimental.wav" volume 0.5 fadein 1.0
     show shot cat_food
     with dissolve
+   
+    play music "/bgm/sentimental.wav" volume 1.5 fadein 5.0
 
     mc "{w=1.0}–lie."
     mc "..."
@@ -311,7 +316,7 @@ label morning_rush_1:
 
     menu:
         mc "..."
-        "One less chore, I guess.": 
+        "...{w=0.75}One less chore, I guess.": 
             stop music fadeout 1.5
             pass
 
@@ -324,6 +329,8 @@ label morning_rush_1:
     with flash
     
     mc "(At least I’ll be on time!)"
+    $ renpy.music.set_volume(1.0, delay=3.5, channel='music')
+    play music "/bgm/daily_life.mp3" fadein 4.0
     play sound2 "/morning_rush_1/running_inside.wav" 
 
     jump dead_sprint_2
@@ -333,7 +340,7 @@ label dead_sprint_2:
 
     $ save_name = "Ch. 2: Dead Sprint"
 
-    "You fling yourself out the front door, right past the elevator to sprint down the back stairwell and out of the building."
+    "You fling yourself out the front door, right past the elevator and sprint down the back stairwell to get out of the building."
     
     stop sound2 fadeout 0.5
     play sound "/dead_sprint_2/running_stairs.wav" volume 0.4
@@ -344,7 +351,7 @@ label dead_sprint_2:
     
     "and the day before that."
 
-    play ambient "/ambient/morning_traffic.wav" loop volume 0.85 fadein 2.0
+    play ambient "/ambient/morning_traffic.wav" loop volume 0.35 fadein 2.0
     scene bg street_blurry with fade
 
     mc "(You know what they say—)"
@@ -362,7 +369,7 @@ label dead_sprint_2:
             play sound "/dead_sprint_2/car_honk2.wav" 
             with flash
 
-            mc "I'M GOING, JEEZ."
+            mc "I'M GOING, JEEZ!"
             pass
 
         "Cross the street faster.":
@@ -386,8 +393,9 @@ label dead_sprint_2:
 
     show black
     stop sound 
-    play sound "/dead_sprint_2/animal_dash.wav" volume 2.0
+    play sound "/dead_sprint_2/animal_dash.wav" volume 5.0
     play sound2 "/dead_sprint_2/running_stop.wav"
+    $ renpy.music.set_volume(0.4, delay=1.0, channel='music')
     with flash
 
     mc "GAH–!!"
@@ -400,7 +408,8 @@ label dead_sprint_2:
     scene shot cat
     with fade
 
-    "You regain your balance, glancing up in the direction of the creature, and your eyes meet a sight that freezes every bone in your body still."
+    $ renpy.music.set_volume(0.0, delay=5.0, channel='music')
+    "You regain your balance, glancing up in the direction of the creature, and your eyes meet a sight that freezes every bone in your body."
     pause 0.5
 
     $ renpy.music.set_volume(0.35, delay=0.5, channel='ambient')
@@ -411,7 +420,8 @@ label dead_sprint_2:
     play sound "/dead_sprint_2/meow1.wav" fadein 0.25
     ch "Mrow."
 
-    mc "You've really lost it now, [player_name]..."
+    $ renpy.music.set_volume(0.6, delay=3.0, channel='music')
+    mc "Oh, you've {b}really{/b} lost it now, [player_name]..."
     mc "No."
     mc "That's impossible."
 
@@ -427,15 +437,16 @@ label dead_sprint_2:
 
             "You crouch down slowly, trying your best not to get too choked up and spook the cat."
 
-            mc "Come here, buddy... {w}Let's get you home."
+            mc "Come here, buddy... {w}\nWe can go home..."
             pass
 
         "Get to work!":
             "You try to shake some sense back into your head, wiping furiously at your eyes."
 
-            mc "I have to go. {w}\nI can't afford to be losing my mind this early on a Wednesday."
+            mc "...What am I doing?"
+            mc "I can't afford to be losing my mind this early on a Wednesday."
 
-            "Taking one last glance at the alley cat, you take a step back, before freezing as its single, but intense gaze meets your own."
+            "Taking one last glance at the alley cat, you take a step back, before freezing as its intense gaze meets your own."
 
             mc "You really are the spitting image of him, though..."
             mc "If it really was you..."
@@ -448,24 +459,26 @@ label dead_sprint_2:
         "Convince yourself you're just seeing things.":
             "You rub furiously at your eyes, blinking repeatedly up at the morning sky as if it would leave your window to the world squeaky clean."
 
-            mc "I really need to get more sleep, this is insane."
+            mc "I really need to get more sleep; this is insane."
 
-            "You shake your head, running one chilly hand over your face with a defeated chuckle."
+            "You shake your head, running a chilly hand over your face with a defeated chuckle."
 
             mc "This has gotta be a new low, even for you, [player_name]."
             mc "You see dead people now! {w}\nEr, cats. Dead cats, I guess."
-            mc "Hah. {w}As if."
-            mc "...Now you're talking to yourself."
+            mc "Hah. {w}\nAs if."
+            mc "{w=1.5}...And now, you're talking to yourself!"
             mc "(Let's just get going before this craziness leaks into my work day, god forbid.)"
 
             pass
-        
+    
+    play sound "/sfx/cartoon_ding.mp3" volume 0.7
     scene shot cat_chase
     play sound "/dead_sprint_2/meow3.wav" volume 0.4
     with flash
     pause 0.25 
 
     "Before you can make another move, the cat suddenly perks up and begins to sprint away from you."
+    stop music fadeout 0.5
     play sound2 "/dead_sprint_2/animal_scurry.wav" volume 1.5
 
     menu:
@@ -487,19 +500,19 @@ label alley_chase_3:
 
     $ save_name = "Ch. 3: Alley Chase"
 
-    "Despite the clock ticking closer to the start of your shift, you feel an inexplicable draw towards the creature that was before you moments ago."
-    "Without a second thought, {w}\ncrazy as it may be, {w}\nyou find yourself unable to do anything but–"
+    "Despite the clock ticking closer to the start of your workday, you feel an inexplicable draw towards the creature currently booking it through the alleyway."
+    "Without a second thought,{w}\nyou find yourself unable to do anything but–"
 
     menu:
         "RUN AFTER HIM!":
             
             play sound "/alley_chase_3/running_outside.wav" loop 
-            $ renpy.music.set_volume(0.3, delay=0.5, channel='ambient')
+            $ renpy.music.set_volume(0.5, delay=0.5, channel='ambient')
             "You take off after the cat, abandoning the path to your bus stop and launching into a clumsy pursuit through the dark corridor."
             pass
     
-    "The alleyway narrows the further you go in, but like the responsibilities hanging above your head to wish you a lovely morning,"
-    "your musty, dilapidated surroundings, {w}\nare out of sight, out of mind."
+    "The alleyway narrows the further you go in, but like the responsibilities hanging above your head,"
+    "the musty, dilapidated surroundings are out of sight, out of mind."
     "Your focus is trained on nothing but the pawprints ahead of you."
     
     mc "Charlie! Stop-"
@@ -507,7 +520,7 @@ label alley_chase_3:
     stop sound fadeout 0.5
     play sound "/alley_chase_3/stumbling_outside.wav" volume 0.75 loop 
 
-    mc "You know my cardio sucks, Char–!"
+    mc "You know I can't do {b}cardio{/b}, Char–!"
     pause 0.65
     stop sound
     play sound "/alley_chase_3/ground_impact.mp3" fadein 0.5
@@ -516,7 +529,7 @@ label alley_chase_3:
     mc "WHOA!"
 
     $ renpy.music.set_volume(0.2, delay=0.5, channel='ambient')
-    pause 2.0
+    pause 1.5
 
     scene shot gwen_dizzy
     with dissolve
@@ -527,7 +540,7 @@ label alley_chase_3:
             mc "I knew I shouldn't have worn these boots today..."
 
             play sound "/alley_chase_3/clothes_wipe.wav" 
-            "You get up slowly, hand firm on your now-pounding head."
+            "You get up slowly, hand pressed firmly against your now-pounding head."
 
             pass 
     
@@ -538,7 +551,7 @@ label alley_chase_3:
     
     play sound "/alley_chase_3/dusting_clothing.wav"
 
-    "You squint back down at the little paw prints, their trail stopping at a wall."
+    "You squint back down at the little paw prints, the trail stopping at a wall."
 
     $ renpy.music.set_volume(0.15, delay=0.3, channel='ambient')
     mc "Damn. A dead en-"
@@ -546,7 +559,7 @@ label alley_chase_3:
     scene shot tight_alley
     with dissolve
 
-    play sound "/alley_chase_3/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.wav" fadein 0.2
     mc "Oh!"
 
     "As you reach the wall, the dim light of the alley reveals a dangerously tight opening that offers little more than darkness at first glance."
@@ -562,7 +575,8 @@ label alley_chase_3:
             "You steel yourself with a shivering inhale, shedding your coat and letting the extra bulk fall onto the ground."
             play sound2 "/alley_chase_3/take_off_jacket.wav" volume 1.5
 
-            mc "I swear, if my eyes have been playing tricks on me all morning..."
+            mc "It's only a creepy opening in a dark alley, what could go wrong?"
+            mc "(Please don't get stuck...)"
             
             pass
     
@@ -581,7 +595,7 @@ label alley_chase_3:
     menu:
         "Go further.":
             mc "Gah!"
-            mc "Where does this even go?"
+            mc "Oh COME ON, where does this even go?"
 
             show shot gwen_squeeze_darker with dissolve 
 
@@ -593,15 +607,15 @@ label alley_chase_3:
     mc "You're really giving me a tough time here, huh, Charlie?"
     mc "(At least I'm no stranger to things going sideways...)"
 
-    "You continue struggling towards what you hope is an end to this passageway."
+    "You continue struggling towards what you hope is the end to this passageway."
 
     menu: 
-        "Almost!":
+        "Almost—!":
             menu:
-                "There!":
+                "...there—!":
                     pass
     
-    mc "Hold on, Charlie!"
+    mc "Hold on, Charlie—!"
 
     stop sound fadeout 0.5
     play sound2 "/alley_chase_3/alley_shove.wav"
@@ -622,17 +636,17 @@ label alley_chase_3:
 
     mc "Great. A concussion on top of everyth-"
     
-    play sound2 "/alley_chase_3/whoosh4.mp3"
+    play sound2 "/sfx/whoosh4.mp3"
     show shot beginning_transition_darkest 
     with dissolve
 
-    "As your eyes finish adjusting, you finally notice the sparks and colours beginning to whirl around you."
+    "As your eyes finish adjusting, you finally notice the sparks and colours beginning to swirl around you."
 
     show shot beginning_transition_darker with dissolve
 
     mc "Huh?"
 
-    play sound3 "/alley_chase_3/whoosh1.wav"
+    play sound3 "/sfx/whoosh1.wav"
     show shot beginning_transition with dissolve
     "Before you can take another step, the colourful vortex ramps up violently, seemingly sucking you in with no effort."
 
@@ -643,10 +657,10 @@ label alley_chase_3:
             with flash
 
             pause 0.5
-            play sound "/alley_chase_3/whoosh_magic.mp3"
+            play sound "/sfx/whoosh_magic.mp3"
             mc "{w=0.5}AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH!"
             pause 0.5
-            play sound4 "/alley_chase_3/whoosh3.wav"
+            play sound4 "/sfx/whoosh3.wav"
             pause 0.25 
             
             pass
@@ -681,8 +695,8 @@ label welcome_to_wonderland_4:
 
     mc "(There's no way it's this quiet outside at 7 A.M. on a weekday.)"
 
-    "As you begin to lift your head to investigate the lack of noise, you realize the rest of you needs lifting too."
-    "All at once, your senses zone back in, making you very aware of your current face-down, flat-as-a-pancake position on the ground."
+    "As you try to investigate, you realize you've been plopped flat down on the ground."
+    "All at once, your senses zone back in, making you very aware of your current, face-down, flat-as-a-pancake position on the ground."
 
     menu:
         "Get UP, loser!":
@@ -696,7 +710,7 @@ label welcome_to_wonderland_4:
     pause 0.75
 
     stop ambient 
-    play sound2 "/morning_rush_1/suspense_reaction.wav" volume 0.5 fadein 0.25
+    play sound2 "/sfx/suspense_reaction.wav" volume 0.5 fadein 0.25
     show black 
     with eyesclose
 
@@ -709,12 +723,10 @@ label welcome_to_wonderland_4:
     
     mc "Where even {i}are{/i} you, Charl-"
     
-    play music "/bgm/wonderland_theme.mp3" fadein 4.0
+    play music "/bgm/wonderland_theme.mp3" fadein 3.0
     show bg wonderland with dissolve
-
-    mc "{w=1.0}... {w=0.5}\n...{w=0.5}\n..."
     
-    mc "WHERE THE HELL AM I?"
+    mc "{w=3.0}WHERE THE HELL AM {b}I{/b}?"
 
     menu: 
         "The alley..?":
@@ -733,17 +745,20 @@ label welcome_to_wonderland_4:
             mc "I have no friends to punk me!"
             
             "You laugh mockingly at yourself."
-            "Perhaps a little too loudly—A bird or two get startled out of the trees nearby."
+            "Perhaps a little too loudly—A bird startles out of the trees nearby."
             "Either that, or they couldn't tell if you were laughing or crying and wanted to give you a moment."
             pass
 
         "I died.":
             mc "{w=1.5}(My god...)"
             mc "(I'm dead... aren't I?)"
-            mc "(It's the only reasonable explanation:){w}\n(I've died and gotten reincarnated in a 5-year-old's colouring book.)"
+            mc "(It's the only reasonable explanation:{w}\nI've died, and gotten REINCARNATED IN A 5-YEAR-OLD'S COLOURING BOOK.)"
             mc "(As PUNISHMENT for a life of mediocrity!)"
             pass
         
+
+    mc "...{w}Did I really just die?"
+    play sound "/meeting_teddy_7/walking.wav" volume 0.6 loop
 
     $ renpy.music.set_volume(0.5, delay=0.5, channel='music')
 
@@ -759,7 +774,7 @@ label meeting_charlie_5:
     $ cat_name = "???"
 
     stop music fadeout 1.5
-    play sound "/alley_chase_3/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.wav" fadein 0.2
     with flash_charlie
 
     ch "{i}[player_name!u]{/i}?!"
@@ -775,7 +790,7 @@ label meeting_charlie_5:
     mc " Don't come closer! I have a yellow belt in Karate!"
     "You get into a flimsy stance, hands ready to chop at any threat."
 
-    "A nearby shuffle clues you in, and you squint as a scraggly cat-like person slowly emerges from behind cover."
+    "A nearby shuffle clues you in, and you squint as a scraggly cat-like person slowly emerges."
 
     mc "What the—"
 
@@ -794,24 +809,24 @@ label meeting_charlie_5:
     mc "Who are you?"
     mc "How do you know my name?"
 
-    "Sensing fear in the creature instead, you slowly continue towards it for a closer look."
+    "Sensing fear in the creature's eyes, you slowly continue towards it for a closer look."
 
     mc "Are those ears... real?"
     mc "What even are you?"
 
-    "The creature winces and begans to back off."
+    "The creature winces and begins to back off."
     "Its voice is uncharacteristically timid for a black-cloaked figure emerging from the shadows of Candyland."
 
     $ cat_name = "Cat-Person?"
     ch "We don't have time for all these questions, [player_name]. \nYou can't be here!"
     ch "You have to go back from where you came!"
 
-    mc "And where is that?"
+    mc "...And where is that?"
 
     show charlie neutral with dissolve
     "You back off from the creature and stomp back to the path, exaggeratedly looking around for a nonexistent exit before hollering back at it."
 
-    mc "As you can see, there aren't exactly any emergency exits around here!"
+    mc "As you can SEE, there aren't exactly any emergency exits around here!"
     mc "I sorta just...{w=0.75} fell from the sky!"
 
     "The cat-person groans and leaves its station to join you on the path."
@@ -820,11 +835,11 @@ label meeting_charlie_5:
     $ cat_name = "Cat Person"
     ch "You've gotta remember {i}something{/i}.\nPeople don't just end up in a place like this!"
 
-    mc "Well, I do, apparently!"
+    mc "Well, {i}clearly{/i}, I have!"
     
     show charlie neutral with dissolve
     
-    "You can't tell whether you're laugh or crying anymore, either."
+    "You can't tell whether you're laughing or crying anymore, either."
 
     mc "I shouldn't even be here!\nI've definitely missed my bus now, dammit!"
 
@@ -843,18 +858,18 @@ label meeting_charlie_5:
     
     ch "{i}[player_name]{/i}..."
     "The creature's voice softens in a way you've heard far too often from the people in your life this year."
-    "It feels sorry for you."
+    "With pity."
 
     mc "(Right.)"
 
     play sound "/meeting_charlie_5/slump_pavement.wav" volume 0.75 fadein 0.5 
-    "You slump down onto ground, right in the middle of the path."
+    "You slump down onto the ground, right in the middle of the path."
 
     $ eyesclose = ImageDissolve("irismask", 0.5, reverse=True)
     scene black with eyesclose
 
     mc "I followed my cat.{w}\nMy {i}dead{/i} cat.{w}\nInto a dark, creepy alleyway!"
-    mc "I'm crazy, cat-dude!"
+    mc "I'm crazy, cat-man!"
     mc "I don't know what I'm doing or why I'm even here!"
 
     "You bury your face in your hands, trying very hard not to have a total meltdown in the most colourful place on earth."
@@ -921,7 +936,7 @@ label meeting_charlie_5:
 
     mc "You got that scar from a nasty stray, right before we rescued you."
 
-    "A flood of emotions begin to fill you, and your hand trembles in Charlie's clawed, yet soft grip."
+    "A flood of emotion begins to fill you, and your hand trembles in Charlie's clawed, yet soft grip."
 
     mc "(I can't believe it.)"
 
@@ -935,7 +950,7 @@ label meeting_charlie_5:
 
     menu:
         "I have Charlie back.":
-            mc "I've missed you so much, did you know that?"
+            mc "I've missed you so much; do you know that?"
             mc "I never thought I'd get to tell you that again."
             
             "Despite the tears now spilling from your eyes, you break into the realest smile you've worn in months."
@@ -943,7 +958,8 @@ label meeting_charlie_5:
 
     ch "[player_name], I'm so sorry."
 
-    mc "No! Nothing was your fault, buddy, not ever."
+    mc "No!"
+    mc "No. {w}\nNothing was your fault, buddy, not ever."
     mc "I'm just glad to be here with you again."
 
     show bg wonderland with dissolve
@@ -953,12 +969,12 @@ label meeting_charlie_5:
 
     "Charlie averts his gaze, looking down at his feet as he gently takes his hand out of your grasp." 
     show charlie neutral_one_hand with dissolve
-    "His expression is somber in a way you had yet to see."
+    "His expression is sombre in a way you've had yet to see."
 
     ch "That's just the thing."
 
     stop music fadeout 0.5
-    play sound "/meeting_charlie_5/record_scratch.wav" fadein 0.2
+    play sound "/sfx/record_scratch.wav" fadein 0.2
     ch "You can't be here with me, [player_name]."
 
     pause 0.75
@@ -1029,7 +1045,7 @@ label meeting_charlie_5:
             
             mc "Everyone's always so busy, but the one thing I was always sure of?"
             mc "It was that I could come back home to you, {w}\nsitting in your spot by the window, waiting for me."
-            mc "I have no one to talk to, nothing on the foot of my bed when I wake up."
+            mc "I have NO ONE to talk to,{w} NOTHING on the foot of my bed when I wake up."
 
             show charlie shy with dissolve 
 
@@ -1038,7 +1054,7 @@ label meeting_charlie_5:
             "You wipe furiously at the tears rolling down your face as you try to get ahold of yourself."
 
             menu:
-                "Isn't it lonely here without me?":
+                "Aren't you lonely here without me?":
                     mc "I know this place is basically Wonderland, but surely you've missed me too..."
                     mc "Don't you miss curling up by my feet while I watch trashy T.V.? Or knocking over all the things on my desk?"
 
@@ -1051,11 +1067,11 @@ label meeting_charlie_5:
                     mc "As far as I'm concerned, the current reality of things is that you're here, and I'm here."
                     mc "I don't really care where we are, Charlie!"
                     mc "As long as we're together, I can be happy, I promise."
-                    mc "So I'm not leave you alone again!"
+                    mc "So I'm not leaving you alone again!"
 
                     pass
 
-                "Maybe I don't belong here, but neither do you!":
+                "Maybe I don't belong here, but then neither do you!":
                     $ charlie_bad_1 = True
 
                     show charlie angry with dissolve
@@ -1070,8 +1086,8 @@ label meeting_charlie_5:
                     ch "...{w=0.85}It's not about turning your back on anyone, [player_name]."
                     ch "This isn't real, it can't be."
 
-                    mc "It looks pretty real to me!"
-                    mc "And lemme tell you, I'm still aching from the fall I took when the world {i}dropped me{/i} face-flat into this place."
+                    mc "It looks pretty damn real to me!"
+                    mc "And lemme tell you, I'm still aching from the fall I took from the world {i}dropped me{/i} SPLAT into this place."
                     mc "So, y'know what?"
 
                     show charlie neutral with dissolve
@@ -1086,7 +1102,7 @@ label meeting_charlie_5:
     ch "Huh? No, I—"
 
     play music "/bgm/wonderland_theme.mp3" volume 0.85 fadein 4.0
-    "You take his hand before he can say another word, a watery laugh escaping you as you pull him along the path, past rows upon rows of luminscent flora."
+    "You take his hand before he can say another word, a watery laugh escaping you as you pull him along the path, past rows upon rows of luminescent flora."
     
     mc "Loosen up, buddy!"
     mc "You're here with me again, and now we have this entire world to explore together!"
@@ -1147,7 +1163,7 @@ label meeting_princess_6:
 
     scene bg blue_wonderland_dark with eyesopen
     pause 1.0
-    play sound "/meeting_princess_6/twinkle1.wav" volume 0.75 fadein 0.5
+    play sound "/sfx/twinkle1.wav" volume 0.75 fadein 0.5
     show princess surprise_both_hands 
     with dissolve
     pause 1.0
@@ -1180,7 +1196,7 @@ label meeting_princess_6:
     
     pr "Naturally! Anything less than perfection is hardly worth the effort, no?"
 
-    pr "However did you make it here in such a state anyway? You'd never have been permitted past my gates, you poor thing."
+    pr "{i}However{/i} did you make it here in such a state anyway? You'd never have been permitted past my gates, you poor thing."
     
     show princess neutral
     scene bg castle_exterior_dark with dissolve
@@ -1189,24 +1205,27 @@ label meeting_princess_6:
     "Suddenly feeling even more out of place, you scramble up, dusting yourself off. You eye the massive pink doors looming above you."
 
     $ renpy.music.set_volume(0.35, delay=1.5, channel="music")
-    play sound2 "/meeting_princess_6/twinkle2.wav" volume 0.5 fadein 0.25
+    play sound2 "/sfx/twinkle2.wav" volume 0.5 fadein 0.25
     show bg castle_exterior 
     with dissolve
 
     stop sound2 fadeout 2.0
     pause 1.0
     
-    mc "I don’t really know myself, I was just with a friend and—"
+    mc "I don’t really know myself; I was just with a friend and—"
 
-    "You finally realize that your hand had slipped from Charlie's and turn back."
+    "You finally realize that your hand has slipped from Charlie's and turn back."
 
-    # show bg 
+    show bg blue_wonderland with dissolve
 
     "He may as well have vanished into thin air."
 
     mc "I— He was right here, I don't underst—"
 
+    show bg castle_exterior
     show princess surprise_one_hand
+    with dissolve 
+
     pr "A friend! My, how quaint!" 
 
     show princess surprise_both_hands with dissolve
@@ -1247,7 +1266,7 @@ label meeting_princess_6:
     pr "Aren't you lucky to have run into me, then!"
 
     show princess smile_one_hand with dissolve 
-    pr "No need to worry your little self about that."
+    pr "No need to worry your poor, little self about that."
     pr "You'll be coming to join me in the castle. We'll get you fixed up right away."
     
     show princess neutral with dissolve
@@ -1261,14 +1280,14 @@ label meeting_princess_6:
     pause 0.5
 
     $ renpy.music.set_volume(0.1, delay=1.0, channel="music")
-    play sound "/morning_rush_1/suspense_reaction.wav" volume 0.5
+    play sound "/sfx/suspense_reaction.wav" volume 0.5
     show bg castle_exterior 
     with flash_princess
     
     pr "Oh, there's no need to concern yourself with all that!"
 
     show princess smile_both_hands with dissolve
-    pr "I can handle it all. After all, I do know everyone who knows everyone around here!"
+    pr "I can handle it all. After all, I do know everyone who knows anyone around here!"
 
     show princess surprise_one_hand with dissolve
     pr "Aaaaand I'm an exceptionally generous host!"
@@ -1351,7 +1370,7 @@ label meeting_teddy_7:
 
     mc "Sorry. I'm just looking for my friend, you see."
     mc "Maybe you know him?"
-    mc "About yay high, {w}\nmay or may not be cloaked, {w}\nprobably skulking about in the shadows?"
+    mc "About yay high, {w}\nmay or may not be cloaked, {w}\nprobably sulking about in the shadows?"
 
     "In your futile attempts at gathering clues from the nearby fauna, you don't notice the next unlucky obstacle until it's too late."
 
@@ -1375,7 +1394,7 @@ label meeting_teddy_7:
     show teddy frown_tilt with flash_teddy
     td "AHHHHH!"
 
-    "You nearly trip over your own feet backing away from the {i}armed and floating doll{/i}, who in fairness, seems equally frightened by your scream."
+    "You nearly trip over your own feet backing away from the {i}armed and floating doll{/i}, who, in all fairness, seems equally frightened by your scream."
 
     show bg blue_wonderland with dissolve
 
@@ -1386,7 +1405,7 @@ label meeting_teddy_7:
     td "Hey! It's not nice to ask why someone's floating!"
     td "It's not like I ask why you're {i}walking!{/i}"
 
-    "You stammer, wracking your headd for a retort, but find yourself too astonished by the bizarre boy before you."
+    "You stammer, wracking your head for a retort, but find yourself too astonished by the bizarre boy before you."
 
     show teddy smile with dissolve
     td "But it's okay! Everyone makes mistakes, and I'd rather make a new friend today!"
@@ -1397,10 +1416,10 @@ label meeting_teddy_7:
     $ doll_name = "Teddy"
 
     show teddy neutral_tilt with dissolve
-    "He examines you with two unmistakeably button eyes."
+    "He examines you with two unmistakably button eyes."
 
     td "You know, you kinda look like this other lady I see around sometimes."
-    td "But she's always wearing these big, poofy clothes so I don't think she even sees me most days."
+    td "But she's always wearing these big, poofy clothes, so I don't think she even sees me most days."
 
     "Though he doesn't give a name, you have an inkling you know precisely who he's referring to."
 
@@ -1449,7 +1468,7 @@ label meeting_teddy_7:
     "It would be too easy to get lost in nostalgia if it wasn't for this Teddy."
 
     show teddy frown_tilt 
-    td "Don't laugh at me! You're just like my friend, Gwen!"
+    td "Don't laugh at me! You're just like my friend, [player_name]!"
 
     scene bg wonderland_dark with flash_teddy
     "Something about his whiny tone rings more than a few bells."
@@ -1480,7 +1499,7 @@ label meeting_teddy_7:
     mc "Do you still remember me? [player_name]?"
     mc "I think I might be the [player_name] you knew before too."
 
-    mc "It's just been so long... I haven't seen my Teddy since we were 8, when he moved away."
+    mc "It's just been so long... I haven't seen my Teddy since we were 8, after I moved away."
     mc "Which is why you might not recognize me now, hah!"
 
     "A familiar ache builds up in your throat as you continue with a slight quiver."
@@ -1493,7 +1512,7 @@ label meeting_teddy_7:
     show teddy frown_tilt with dissolve
     "You wait for the recognition to arrive on Teddy's face as he peers down at you from where he floats."
     
-    "After some grueling moments, his face lights up with the same childlike wonder as earlier."
+    "After some gruelling moments, his face lights up with the same childlike wonder as earlier."
 
     show bg wonderland with dissolve
     show teddy smile with dissolve
@@ -1508,7 +1527,7 @@ label meeting_teddy_7:
     show teddy smile_tilt with dissolve
     td "Of course I do, and of course it is!"
 
-    "He begans to float ahead of you in excitement, looking around from side-to-side."
+    "He begins to float ahead of you in excitement, looking around from side-to-side."
 
     show teddy neutral_tilt
     td "Do you see any other \"me\"'s around here, huh?"
@@ -1520,7 +1539,7 @@ label meeting_teddy_7:
     
     "You can't help the childlike huff that escapes you."
 
-    mc "You promised to write me! I never heard from you again!"
+    mc "You promised to write to me! I never heard from you again!"
     
     show teddy frown with dissolve
     td "I'm sorry, [player_name]. I guess things got in the way, huh..."
@@ -1616,7 +1635,7 @@ label point_of_no_return:
     show teddy frown_tilt
     td "You promise?"
 
-    "He holds out stitched-up pinky."
+    "He holds out a stitched-up pinky."
     "You link your littlest finger with his..."
 
     mc "Promise."
@@ -1635,7 +1654,7 @@ label point_of_no_return:
     "You find yourself atop a hill overlooking the rest of this wondrous, vibrant land."
     show bg wonderland with dissolve
 
-    "Time had flown, but it doesn't hit you until now just how {i}exhausting{/i} all the running around has been."
+    "Time has flown, but it doesn't hit you until now just how {i}exhausting{/i} all the running around has been."
     "You can't help but chuckle as you hunch over to catch your breath."
 
     mc "What the hell kind of day has this been, seriously..."
@@ -1870,7 +1889,8 @@ label princess_route_8:
     show princess smile_both_hands
     pr "It’s pink, just like me. We’ll match!"
 
-    mc  "Wait, for me? No no, I couldn't—"
+    mc "Wait, for me?"
+    mc "No, no. {w}I couldn't—"
 
     show princess smile with dissolve
     pr "Of course it's for you, silly."
@@ -2106,14 +2126,17 @@ label princess_route_8:
 
     pause 2.5
     
-    scene bg end_frame_nocrack with fade
-    pause 0.85
-    show bg end_frame_crack with flash_princess
-    show text "\"THE FAIREST OF THEM ALL\""
+    scene bg end_frame_nocrack with fade 
+    pause 0.5
+    show princess_ending at ending_text_pos with dissolve 
+    pause 1.5
+    show ending_screen with flash_princess
+    
+    pause 1.0
+    "The End{w=0.25}..."
+    "Or is it ever?"
 
-    "The End{w=1.5}...?"
-
-    return
+    jump credits
 
 label teddy_route_8:
 
@@ -2205,17 +2228,18 @@ label teddy_route_8:
     "You watch in astonishment as Teddy tosses heaps of candy in your direction, watching them land at your feet."
     
     mc "That's... {w=0.75}real candy...!"
+    mc "(It's even branded...)"
 
     show teddy neutral with dissolve
     td "Duh. Obviously it's real candy, [player_name]."
     td "What's the point of fake candy?"
 
     "You bite back the urge to ask him if he can even eat candy."
-    "Instead, you pick catch a piece, unwrapping it and plopping it into your mouth."
+    "Instead, you pick up a piece, unwrap it and plop it into your mouth."
 
     mc "...!"
 
-    "The taste of citrus and sugar greet your tastebuds, and you turn to Teddy with wide eyes."
+    "The taste of citrus and sugar greets your tastebuds, and you turn to Teddy with wide eyes."
 
     show bg green_wonderland
     mc "This is the best orange candy I've ever had!"
@@ -2301,7 +2325,7 @@ label teddy_route_8:
     mc "(The way he speaks and the words he says...)"
     mc "(It's straight out of a storybook.)"
 
-    "You allow yourself one last wistful breath before you let the moment sweep you light off your feet."
+    "You allow yourself one last wistful breath before you let the moment sweep you right off your feet."
 
     scene shot teddy_2 with fade 
 
@@ -2314,7 +2338,8 @@ label teddy_route_8:
     
     mc "That sounds awesome, Teddy!"
 
-    td "Yeah it does! Every day of the week, all the time!"
+    td "Yeah, it does!"
+    td "Every day of the week, all the time!"
 
     mc "Yeah..."
     mc "Every day..."
@@ -2346,7 +2371,7 @@ label teddy_route_8:
     mc "(...When {i}is{/i} today?)"
 
     "You wonder how much time has passed as Teddy takes you across the peaks and valleys you've now grown used to."
-    "It's uncertain whether the it's the day or the scenery itself that's lost its luster, but amidst the strange flatness of it all, you can't help but wonder..."
+    "It's uncertain whether it's the day or the scenery itself that has lost its lustre, but amidst the strange flatness of it all, you can't help but wonder..."
 
     mc "(What would happen if I told Teddy \"no\" for once?)"
     mc "(What would I even do if I'm not playing along with our game anymore?)"
@@ -2368,7 +2393,7 @@ label teddy_route_8:
     td "Who else is gonna play with you, huh?!"
     td "Your dead cat?!"
 
-    "You're taken aback by his outburst, but its those words specifically that hit way too close for comfort, even with Teddy."
+    "You're taken aback by his outburst, but it's those words specifically that hit way too close for comfort, even with Teddy."
 
     mc "Hey! Don't you talk about Charlie like that!"
 
@@ -2431,14 +2456,17 @@ label teddy_route_8:
 
     pause 2.5
     
-    scene bg end_frame_nocrack with fade
-    pause 0.85
-    show bg end_frame_crack with flash_teddy
-    show text "\"FOREVER IN EVERLAND\""
+    scene bg end_frame_nocrack with fade 
+    pause 0.5
+    show teddy_ending at ending_text_pos with dissolve 
+    pause 1.5
+    show ending_screen with flash_teddy
+    
+    pause 1.0
+    "The End{w=0.25}..."
+    "Or is it ever?"
 
-    "The End{w=1.5}...?"
-
-    return
+    jump credits
 
 label charlie_route_8:
 
@@ -2498,7 +2526,7 @@ label charlie_route_8:
             show charlie shy with dissolve
             ch "I'm okay, [player_name], see?"
             ch "I can handle myself in this world."
-            ch "But there's nothing in it for you to discover, {w}\nnothing that won't hurt just hurt you in the end."
+            ch "But there's nothing in it for you to discover, {w}\nnothing that won't just hurt you in the end."
 
             mc "I don't get it."
             mc "You're here."
@@ -2519,7 +2547,7 @@ label charlie_route_8:
             show charlie neutral_one_hand with flash_charlie
 
             mc "Dammit, Charlie!"
-            mc "I'd been miserable for {i}months{/i} since that day!"
+            mc "I've been miserable for {i}months{/i} since that day!"
             mc "I know how impossible it seems, but the universe somehow bent all these rules to let us see each other again!"
             mc "Can't you at least {i}pretend{/i} to be happy to see me?!\nLike you missed me even half as much as I missed you?"
 
@@ -2527,7 +2555,7 @@ label charlie_route_8:
             ch "I—"
             ch "[player_name], of course I di—"
 
-            mc "Well it sure doesn't feel like it!"
+            mc "Well, it sure doesn't feel like it!"
 
             ch "..."
 
@@ -2573,7 +2601,7 @@ label charlie_route_8:
             menu:
                 "I can take care of myself.": # insisting that you can handle yourself, potentially detrimental
                     show charlie neutral with dissolve 
-                    mc "I appreciate the heads up, okay?"
+                    mc "I appreciate the heads-up, okay?"
                     mc "It's been duly noted, I promise, but I can look out for myself."
                     mc "I like to think I'm still capable of judging who I can and can't trust, y'know."
                     
@@ -2698,7 +2726,7 @@ label charlie_route_8:
     mc "(It's like my words went in one ear, out the other...)"
 
     mc "We {i}just{/i} met again. Can't we just explore this place a little more?"
-    mc "It’s so much better than back home, don't you think?"
+    mc "It’s so much better than being back home, don't you think?"
     mc "Even if I do have to go back no matter what, surely a few more minutes with you isn't gonna hurt."
 
     show charlie neutral with dissolve 
@@ -2751,7 +2779,7 @@ label charlie_route_8:
     
     "Despite how sore your face has gotten from crying, you can't help but smile at the memory."
 
-    mc "I miss having you around Charlie. I just want to be with you again..."
+    mc "I miss having you around,Charlie. {w}\nI just want to be with you again..."
     mc "Is it really too much to ask?"
 
     show charlie neutral_one_hand with dissolve 
@@ -2788,7 +2816,7 @@ label charlie_route_8:
     mc "Especially now that we're here!"
     show bg blue_wonderland with dissolve 
 
-    mc "This place looks so nice! I can be with you all the time, and won't even have to leave you alone just to go to work."
+    mc "This place seems so nice!\nI can be with you all the time, and won't even have to leave you alone just to go to work."
     mc "I can introduce you to the others I met!"
     mc "I never got the chance to introduce you to Teddy before, but now you two can meet!"
 
@@ -2801,7 +2829,7 @@ label charlie_route_8:
 
     "You don't want to agree with him, but find yourself growing too exhausted to think up a rebuttal."
 
-    mc "I still don't know I even got here, let alone how to get out."
+    mc "I still don't know how I even got here, let alone how to get out."
     mc "Can I really not just stay with you?"
     mc "I don’t know how to live life without you— without my only friend."
     mc "I don't have anyone, or anything to go back to there, Charlie."
@@ -2859,7 +2887,7 @@ label charlie_route_8:
     ch "...!"
     "Before you can even finish the thought, you wrap Charlie in a full-on embrace, crying right into his cloak."
 
-    mc "I miss you Charlie!"
+    mc "I miss you, Charlie!"
 
     pause 1.5
     show charlie smile_one_hand with dissolve
@@ -2882,7 +2910,7 @@ label charlie_route_8:
     mc "{w=1.5}(It's really goodbye, isn't it?)"
     mc "I don't know how I'm gonna do this, Charlie."
 
-    ch "You're already doing great, Gwen, I know it."
+    ch "You're already doing great, [player_name], I know it."
     ch "Just know I'm always watching over you, even if you can't see me."
 
     show bg blue_wonderland_twisted_dark with dissolve 
@@ -2894,7 +2922,7 @@ label charlie_route_8:
     show bg blue_wonderland_broken with flash_charlie
     mc "W-WAIT!"
     
-    "You grab hold onto Charlie, holding him back as if he'd disappear the moment you let go."
+    "You grab hold of Charlie, holding him back as if he'd disappear the moment you let go."
     show charlie grab with dissolve
 
     if charlie_bad_1 and charlie_bad_2:
@@ -2923,7 +2951,7 @@ label charlie_good_9:
 
     show charlie neutral with dissolve
     
-    "Charlie turns around to face you once more, wearing an expression of equal parts concerned and confused."
+    "Charlie turns around to face you once more, wearing an expression of equal parts concern and confusion."
 
     "You force yourself to meet his gaze through your tear-blurred eyes, steeling yourself one last time with a shaky inhale."
 
@@ -2948,7 +2976,7 @@ label charlie_good_9:
 
     "You feel a force pulling the two of you apart."
     "You take in the sight of Charlie's reassuring grin one last time as he begins to disintegrate into sparkles."
-    "You look down to your hands, which have begun to do the same as the world around you dims completely."
+    "You look down at your hands, which have begun to do the same as the world around you dims completely."
 
     "Until..."
     #SFX: GLASS SHATTERING
@@ -2970,7 +2998,7 @@ label charlie_good_9:
 
     # SFX: ALARM RINGING
 
-    "You feel a wamrth on one side of your face as you're greeted by an unwelcome ringing in your ears."
+    "You feel a warmth on one side of your face as you're greeted by an unwelcome ringing in your ears."
     "That was not a good sleep, was it?"
 
     show shot gwen_asleep with dissolve 
@@ -3041,7 +3069,7 @@ label charlie_good_9:
 
     show shot no_picture with dissolve
     "After putting the bowl away, your eyes land on the empty spot by the windowsill."
-    "Time seems to slow as your your brain registers the empty space currently occupied by nothing other than sunlight sneaking in through the blinds."
+    "Time seems to slow as your brain registers the empty space currently occupied by nothing other than sunlight sneaking in through the blinds."
     "You've wiped away the tears by now, but it still feels wrong to see that spot unoccupied."
 
     #SFX: FOOSTEPS
@@ -3071,15 +3099,17 @@ label charlie_good_9:
 
     pause 2.5
     
-    scene bg end_frame_nocrack with fade
-    pause 0.25
-    show ending_text at ending_text_pos with dissolve 
-    pause 0.85
-    show text "\"DON'T FORGET ME COME DAYBREAK\"" at ending_name_pos with dissolve 
+    scene bg end_frame_nocrack with fade 
+    pause 0.5
+    show charlie_good_ending at ending_text_pos with dissolve 
+    pause 1.5
+    show ending_screen with flash_princess
+    
+    pause 1.0
+    "The End{w=0.25}..."
+    "Or is it ever?"
 
-    "{w}Thank you for playing."
-
-    return
+    jump credits
 
 label charlie_bad_9:
 
@@ -3251,10 +3281,10 @@ label charlie_bad_9:
     with dissolve
     "You start to feel dizzy under his grip and the weight of his words."
 
-    "You don't even enough energy left to process the shock, let alone move away—it's like you've been left limbless."
+    "You don't even have enough energy left to process the shock, let alone move away—it's like you've been left limbless."
 
     # SFX: THUD
-    "Luckily, Charlie lets go off you, letting you fall and turning his back on you without a second glance."
+    "Luckily, Charlie lets go of you, letting you fall and turning his back on you without a second glance."
 
     show charlie shy with dissolve
 
@@ -3303,7 +3333,7 @@ label charlie_bad_9:
     "So you simply lay there for a while longer."
 
     # SFX: ALARM fading out
-    "Long enough that the alarm begins fade into background noise."
+    "Long enough that the alarm begins to fade into background noise."
     "Long enough for your body to look away from the fatigue until it forgets about it."
     "Long enough that... you don't feel it anymore."
     "The loneliness,{w}\nthe disappointment, {w}\nthe crippling devastation of waking up to another day."
@@ -3312,12 +3342,25 @@ label charlie_bad_9:
 
     pause 2.0
     
-    scene bg end_frame_nocrack with fade
-    pause 0.85
-    show bg end_frame_crack with flash
-    show text "\"TRAPPED IN TOMORROW\""
-
-    "The End{w=1.5}...?"
+    scene bg end_frame_nocrack with fade 
+    pause 0.5
+    show charlie_bad_ending at ending_text_pos with dissolve 
+    pause 1.5
+    show ending_screen with flash_charlie
     
-  
+    pause 1.0
+    "The End{w=0.25}..."
+    "Or is it ever?"
+    
+    jump credits
+
+label credits:
+    $ quick_menu = False
+
+    scene menu_screen at hflip with fade
+    play music "/bgm/ending_roll.mp3" 
+
+    # CREDITS ROLL
+    "Thank you for playing"
     return
+

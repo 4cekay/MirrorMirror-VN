@@ -82,11 +82,16 @@ style frame:
 screen say(who, what):
 
     if who is None:
-        
+        ## narration: glass off
+        timer 0.01 action Function(glass_set, dialogue=False)
+
         frame:
             style "narration"
             text what id "what" style "narration_text"
     else:
+        ## dialogue: glass on
+        timer 0.01 action Function(glass_set, dialogue=True)
+
         window:
             id "window"
 
@@ -205,6 +210,8 @@ style input:
 
 screen choice(items):
     style_prefix "choice"
+
+    timer 0.01 action Function(glass_set, choices=len(items))
 
     vbox:
         for i in items:
@@ -704,6 +711,11 @@ screen file_slots(title):
                             textbutton _("Delete") :
                                 action FileDelete(slot_num)
                                 style "slot_delete_button"
+
+            add (gui.main_menu_background if main_menu else gui.game_menu_background):
+                at glass_save
+                xpos -GLASS_SAVE_ORIGIN[0]
+                ypos -GLASS_SAVE_ORIGIN[1]
                         
             ## This ensures the input will get the enter event before any of the
             ## buttons do.

@@ -23,13 +23,17 @@ define gui.show_name = False
 
 ## The version of the game.
 
-define config.version = "1.0"
+define config.version = "1.5"
 
 
 ## Text that is placed on the game's about screen. Place the text between the
 ## triple-quotes, and leave a blank line between paragraphs.
 
 define gui.about = _p("""
+"Mirror  Mirror" Visual Novel by Studio HKKJ:
+Hannah Leung, KC Fedellaga, Kristyn Tsui, & Jenny Nguyen
+
+IAT313, Fall 2026
 """)
 
 
@@ -37,7 +41,7 @@ define gui.about = _p("""
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,
 ## or semicolons.
 
-define build.name = "313_Wonderland"
+define build.name = "MirrorMirror_HKKJ"
 
 
 ## Sounds and music ############################################################

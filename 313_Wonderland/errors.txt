@@ -2,9 +2,9 @@
 errors listed below, and try again.
 
 
-File "game/screens.rpy", line 718: keyword argument 'xpos' appears more than once in a fixed statement.
-    xpos -GLASS_SAVE_ORIGIN[0]
-        ^
+File "game/script.rpy", line 155: ATL statement contains two expressions in a row; is one of them a misspelled property? If not, separate them with pass.
+    xlign 0.5
+             ^
 
-Ren'Py Version: Ren'Py 8.5.3.26051504
-Wed Dec  2 01:11:54 2026
+Ren'Py Version: Ren'Py 8.6.2.26112614
+Wed Dec  2 22:02:41 2026

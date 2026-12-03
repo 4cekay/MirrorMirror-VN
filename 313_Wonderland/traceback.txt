@@ -1,48 +1,45 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
-While running game code:
-  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
-  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
-  File "renpy/gl2/gl2draw.pyx", line 1136, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
-  File "renpy/gl2/gl2draw.pyx", line 1186, in renpy.gl2.gl2draw.GL2Draw.render_to_texture
-  File "renpy/gl2/gl2texture.pyx", line 215, in renpy.gl2.gl2texture.TextureLoader.render_to_texture
-  File "renpy/gl2/gl2texture.pyx", line 421, in renpy.gl2.gl2texture.GLTexture.from_render
-  File "renpy/gl2/gl2draw.pyx", line 1809, in renpy.gl2.gl2draw.draw_render
-  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-[Previous line repeated 7 more times]
-  File "renpy/gl2/gl2draw.pyx", line 1648, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-  File "renpy/gl2/gl2draw.pyx", line 1578, in renpy.gl2.gl2draw.GL2DrawingContext.draw_model
-  File "renpy/gl2/gl2shader.pyx", line 287, in renpy.gl2.gl2shader.Program.load
-  File "renpy/gl2/gl2shader.pyx", line 270, in renpy.gl2.gl2shader.Program.load_shader
-renpy.gl2.gl2shader.ShaderError: 0(32) : error C1503: undefined variable "u_zoom"
-0(34) : error C1503: undefined variable "u_distort"
-0(36) : error C1503: undefined variable "u_disp"
-0(38) : error C1503: undefined variable "u_disp"
-0(39) : error C1503: undefined variable "u_dim"
-
+While loading <renpy.display.im.Image object ('/images/bg end_frame_nocrack.png') at 0x0000000061004410>:
+  File "renpy/display/render.pyx", line 494, in renpy.display.render.render_screen
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/accelerator.pyx", line 1024, in renpy.display.accelerator.RenderTransform.render
+  File "renpy/display/accelerator.pyx", line 441, in renpy.display.accelerator.RenderTransform.render_child
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+FileNotFoundError: Couldn't find file 'images/bg end_frame_nocrack.png'.
 
 -- Full Traceback ------------------------------------------------------------
 
 Traceback (most recent call last):
-  File "renpy/common/_layout/screen_main_menu.rpym", line 28, in script
-    python hide:
-  File "renpy/ast.py", line 1193, in execute
+  File "renpy/common/_layout/screen_load_save.rpym", line 35, in script
+    $ ui.interact()
+  File "renpy/ast.py", line 1230, in execute
     renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/python.py", line 1276, in py_exec_bytecode
+  File "renpy/python.py", line 1262, in py_exec_bytecode
     exec(bytecode, globals, locals)
     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/common/_layout/screen_main_menu.rpym", line 28, in <module>
-    python hide:
-  File "renpy/common/_layout/screen_main_menu.rpym", line 35, in _execute_python_hide
-    ui.interact()
-    ~~~~~~~~~~~^^
-  File "renpy/ui.py", line 306, in interact
+  File "renpy/common/_layout/screen_load_save.rpym", line 35, in <module>
+    $ ui.interact()
+      ~~~~~~~~~~~^^
+  File "renpy/ui.py", line 312, in interact
     rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 2163, in interact
+  File "renpy/display/core.py", line 2389, in interact
     repeat, rv = self.interact_core(
                  ~~~~~~~~~~~~~~~~~~^
         preloads=preloads,
@@ -52,38 +49,82 @@ Traceback (most recent call last):
         ^^^^^^^^^
     )
     ^
-  File "renpy/display/core.py", line 2842, in interact_core
-    self.draw_screen(root_widget, fullscreen_video, (not fullscreen_video) or video_frame_drawn)
-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "renpy/display/core.py", line 1286, in draw_screen
-    renpy.display.draw.draw_screen(surftree)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
-  File "renpy/gl2/gl2draw.pyx", line 1016, in renpy.gl2.gl2draw.GL2Draw.draw_screen
-  File "renpy/gl2/gl2draw.pyx", line 1099, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
-  File "renpy/gl2/gl2draw.pyx", line 1136, in renpy.gl2.gl2draw.GL2Draw.load_all_textures
-  File "renpy/gl2/gl2draw.pyx", line 1186, in renpy.gl2.gl2draw.GL2Draw.render_to_texture
-  File "renpy/gl2/gl2texture.pyx", line 215, in renpy.gl2.gl2texture.TextureLoader.render_to_texture
-  File "renpy/gl2/gl2texture.pyx", line 421, in renpy.gl2.gl2texture.GLTexture.from_render
-  File "renpy/gl2/gl2draw.pyx", line 1809, in renpy.gl2.gl2draw.draw_render
-  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-  File "renpy/gl2/gl2draw.pyx", line 1748, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-[Previous line repeated 7 more times]
-  File "renpy/gl2/gl2draw.pyx", line 1648, in renpy.gl2.gl2draw.GL2DrawingContext.draw_one
-  File "renpy/gl2/gl2draw.pyx", line 1578, in renpy.gl2.gl2draw.GL2DrawingContext.draw_model
-  File "renpy/gl2/gl2shadercache.py", line 372, in get
-    rv.load()
-    ~~~~~~~^^
-  File "renpy/gl2/gl2shader.pyx", line 287, in renpy.gl2.gl2shader.Program.load
-  File "renpy/gl2/gl2shader.pyx", line 270, in renpy.gl2.gl2shader.Program.load_shader
-renpy.gl2.gl2shader.ShaderError: 0(32) : error C1503: undefined variable "u_zoom"
-0(34) : error C1503: undefined variable "u_distort"
-0(36) : error C1503: undefined variable "u_disp"
-0(38) : error C1503: undefined variable "u_disp"
-0(39) : error C1503: undefined variable "u_dim"
+  File "renpy/display/core.py", line 3119, in interact_core
+    self.draw_screen(root_widget, fullscreen_video, presented)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 1379, in draw_screen
+    surftree = renpy.display.render.render_screen(
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        root_widget,
+        ^^^^^^^^^^^^
+        renpy.config.screen_width,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        renpy.config.screen_height,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "renpy/display/render.pyx", line 494, in renpy.display.render.render_screen
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/transition.py", line 397, in render
+    top = render(self.new_widget, width, height, st, at)
+          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/screen.py", line 787, in render
+    child = renpy.display.render.render(self.child, w, h, st, at)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/layout.py", line 896, in render
+    surf = render(child, width, height, cst, cat)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/image.py", line 532, in render
+    return wrap_render(self.target, width, height, st, at)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/image.py", line 307, in wrap_render
+    rend = render(child, w, h, st, at)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/render.pyx", line 170, in renpy.display.render.render
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/transform.py", line 1180, in render
+    return RenderTransform(self).render(width, height, st, at)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/accelerator.pyx", line 1024, in renpy.display.accelerator.RenderTransform.render
+  File "renpy/display/accelerator.pyx", line 441, in renpy.display.accelerator.RenderTransform.render_child
+  File "renpy/display/render.pyx", line 267, in renpy.display.render.render
+  File "renpy/display/im.py", line 756, in render
+    return cache.get(d, render=True)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/im.py", line 316, in get
+    surf = image.load()
+           ~~~~~~~~~~^^
+  File "renpy/display/im.py", line 967, in load
+    raise e
+  File "renpy/display/im.py", line 921, in load
+    filelike = renpy.loader.load(self.filename, directory="images")
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/loader.py", line 759, in load
+    raise FileNotFoundError("Couldn't find file '%s'." % name)
+FileNotFoundError: Couldn't find file 'images/bg end_frame_nocrack.png'.
 
-
-Windows-11-10.0.26200-SP0 AMD64
-Ren'Py 8.5.3.26051504
-Mirror Mirror 1.0
-Wed Dec  2 01:21:55 2026
+Windows-11-10.0.26300-SP0 AMD64
+Ren'Py 8.6.2.26112614
+Mirror Mirror 1.5
+Wed Dec  2 21:54:42 2026
