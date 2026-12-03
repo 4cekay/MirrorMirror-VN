@@ -2,9 +2,13 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 2570: expected simple expression
-    stop sound fadeout 2.fadeout
-                                ^
+File "game/script.rpy", line 3765: invalid syntax. Perhaps you forgot a comma?
+    renpy.music.set_volume(0.5 delay=2.5, channel="music")
+                           ^^^^^^^^^
+
+File "game/script.rpy", line 3765: invalid syntax. Perhaps you forgot a comma?
+    renpy.music.set_volume(0.5 delay=2.5, channel="music")
+                                 ^^^^^^^^^
 
 Ren'Py Version: Ren'Py 8.6.2.26112614
-Thu Dec  3 03:46:46 2026
+Thu Dec  3 08:30:15 2026

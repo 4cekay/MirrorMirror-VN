@@ -224,7 +224,7 @@ label morning_rush_1:
     
     show black
     stop sound3
-    play sound "/morning_rush_1/suspense_reaction.wav" volume 0.5
+    play sound "/sfx/suspense_reaction.wav" volume 0.5
     with flash_charlie
 
 
@@ -1867,6 +1867,8 @@ label final_choice:
                     play sound "/sfx/magic_shimmer.wav"
                     pause 0.5
                     "Your ending has been written."
+                    pause 2.0
+
                     jump charlie_route_8
 
                 "NO WAIT GO BACK!":
@@ -1894,6 +1896,7 @@ label final_choice:
                     play sound "/sfx/magic_shimmer.wav"
                     pause 0.5
                     "Your ending has been written."
+                    pause 2.0
                     jump princess_route_8
 
                 "NO WAIT GO BACK!":
@@ -1921,6 +1924,7 @@ label final_choice:
                     play sound "/sfx/magic_shimmer.wav"
                     pause 0.5
                     "Your ending has been written."
+                    pause 2.0
                     jump teddy_route_8
 
                 "NO WAIT GO BACK!":
@@ -2788,10 +2792,20 @@ label teddy_route_8:
 label charlie_route_8:
 
     $ save_name = "Ch. 8: Final Farewell"
-    
+
+    stop ambient
+    stop music
+    $ renpy.music.set_volume(0.55, delay=0.0, channel="music")
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="sound")
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="sound2")
+
+    play music "/bgm/charlie_ending.mp3" fadein 1.0
+    play sound "/meeting_charlie_5/grassy_steps.wav" volume 0.75 fadein 0.5
+
     scene bg blue_wonderland with fade
 
     "You proceed in the direction you saw Charlie retreat to, treading carefully to avoid stirring up a ruckus and alerting him."
+    $ renpy.music.set_volume(0.3, delay=0.65, channel="sound")
 
     "After some sneaking about, you catch a vague glimpse of a familiar pointy-eared hood sticking out from behind a fluorescent bush."
 
@@ -2800,31 +2814,48 @@ label charlie_route_8:
     with dissolve
 
     mc "(Charlie...!)"
-
+    stop sound fadeout 2.0
+    
     hide charlie with dissolve 
+
+    $ renpy.music.set_volume(0.2, delay=0.5, channel="music")
     "Holding your breath, you tip-toe up to the bush and crouch down before it."
 
     mc "...{w=0.75}Charlie?"
+ 
+    play sound "/charlie_route_8/bush_rustle.wav" volume 0.9 fadein 0.5
     "You speak gently, before reaching forward to rustle the bush just enough to get his attention."
 
+    show charlie angry
+    play sound "/charlie_route_8/cat_hiss.wav" volume 1.5
+    play sound2 "/sfx/cartoon_surprised.wav" fadein 1.0
+    $ renpy.music.set_volume(0.00, delay=0.35, channel="music")
+    with flash_charlie
     ch "!!!"
-    show charlie angry with flash_charlie
-        
+    
     "The figure behind the bush screeches in surprise, springing out from behind to land behind you with a hiss."
     hide charlie with dissolve
     
+    play sound "/meeting_charlie_5/grassy_steps.wav" volume 0.75 fadein 0.2
+
     mc "Sorry!"
 
+    $ renpy.music.set_volume(0.15, delay=4.0, channel="music")
+
     "Charlie's face softens upon recognizing you, retracting his defensive stance to curl up within himself."
-    
+    stop sound fadeout 0.5
+
     show charlie shy with dissolve
 
     ch "[player_name], I thought I told you to leave this place..."
-
+    
     "You sigh. It's not as if you were given any reason to expect a different response, but a part of you had hoped regardless."
+    $ renpy.music.set_volume(0.4, delay=1.5, channel="music")
 
     menu:
         "I couldn't just leave you here.": # sentimental, still trying to cope and reason
+            $ renpy.music.set_volume(0.75, delay=1.5, channel="music")
+
             show charlie neutral_one_hand with dissolve 
 
             mc "I don't even know where I am or how I got here!"
@@ -2861,15 +2892,19 @@ label charlie_route_8:
         "Do you really hate me that much?": # desperate, heartbroken, goes over the edge emotionally
             $ charlie_bad_2 = True
 
+            $ renpy.music.set_volume(0.0, delay=0.25, channel="music")
+            play sound "/sfx/suspense_reaction.wav"  
             show charlie neutral_one_hand with flash_charlie
 
             mc "Dammit, Charlie!"
             mc "I've been miserable for {i}months{/i} since that day!"
-            mc "I know how impossible it seems, but the universe somehow bent all these rules to let us see each other again!"
+            mc "I know how impossible it seems, but the universe somehow bent all these rules to let us see each other again!"    
             mc "Can't you at least {i}pretend{/i} to be happy to see me?!\nLike you missed me even half as much as I missed you?"
 
             show charlie neutral with dissolve
             ch "I—"
+
+            $ renpy.music.set_volume(0.5, delay=4.0, channel="music")
             ch "[player_name], of course I di—"
 
             mc "Well, it sure doesn't feel like it!"
@@ -2881,6 +2916,7 @@ label charlie_route_8:
             ch "[player_name]..."
             ch "I don't know what I can say to—"
 
+            $ renpy.music.set_volume(0.75, delay=1.0, channel="music")
             mc "You don't have to say anything, Charlie!"
             mc "I didn't even know you could talk until today!"
             mc "I just need you to be here with me!"
@@ -2889,7 +2925,7 @@ label charlie_route_8:
             
             "You stare down at your feet, fists balling up beside you in a last-ditch attempt to keep your emotions from boiling over."
 
-            mc "I promise I can still take good care of you, Charles."
+            mc "I promise I can still take good care of you."
             mc "I always have, haven't I?"
             mc "I won't get in your way! I just..."
             mc "I can't leave you behind."
@@ -2897,13 +2933,16 @@ label charlie_route_8:
             pass
 
         "You totally disappeared on me earlier!": # inquiring more info, opening other doors that could potentially be detrimental.
+            $ renpy.music.set_volume(0.75, delay=1.5, channel="music")
+            
             mc "Where did you go, anyway?"
             mc "I don't remember you being very scared of princesses, but I guess I never had anything {i}poofy{/i} in my wardrobe."
 
+            play sound "/dead_sprint_2/meow3.wav" fadein 0.5
             show charlie angry with dissolve
             "Charlie's face contorts with displeasure at the mention of the Princess, hissing vehemently."
 
-            ch "You have to stay away from her, and anyone else like here in this place, [player_name]."
+            ch "You have to stay away from her, and anyone else like her in this place, [player_name]."
 
             mc "What— Why?"
             mc "She seemed pretty nice. Definitely the most hospitable one I've met in this place."
@@ -2917,15 +2956,17 @@ label charlie_route_8:
 
             menu:
                 "I can take care of myself.": # insisting that you can handle yourself, potentially detrimental
+                    $ renpy.music.set_volume(0.3, delay=0.5, channel="music")
+                    
                     show charlie neutral with dissolve 
                     mc "I appreciate the heads-up, okay?"
                     mc "It's been duly noted, I promise, but I can look out for myself."
                     mc "I like to think I'm still capable of judging who I can and can't trust, y'know."
                     
-
                     "Charlie shakes his head, his simmering frustration clearly getting close to boiling over."
                     show charlie angry with dissolve
 
+                    $ renpy.music.set_volume(0.5, delay=4.0, channel="music")
                     ch "That's just the thing— you {i}can't{/i}."
 
                     mc "Excuse me?"
@@ -2933,11 +2974,14 @@ label charlie_route_8:
                     ch "It's their whole thing!{w}\nIt's this place's whole thing!"
 
                     show charlie shy with dissolve
+                    $ renpy.music.set_volume(0.2, delay=2.0, channel="music")
                     ch "They'll have you believing all of it is fine and dandy so you'll let your guard down."
 
                     menu:
                         "You're being paranoid.": # dismissing Charlie's warnings about Wonderland
                             $ charlie_bad_2 = True
+
+                            $ renpy.music.set_volume(0.75, delay=1.0, channel="music")
 
                             mc "Do you even hear yourself, Charles?"
                             mc "An evil princess and her evil henchmen or whatever here in {i}candyland{/i}?"
@@ -2946,7 +2990,10 @@ label charlie_route_8:
                             show charlie angry with dissolve 
                             ch "This isn't a joke, [player_name]!"
 
-                            mc "It isn't a joke to me!"
+                            $ renpy.music.set_volume(0.15, delay=0.1, channel="music")
+                            play sound "/sfx/suspense_reaction.wav" volume 0.5
+
+                            mc "IT ISN'T A JOKE TO ME!"
                             mc "Having you back is NOT a joke to me!"
 
                             show charlie neutral_one_hand with dissolve 
@@ -2955,6 +3002,8 @@ label charlie_route_8:
                             show charlie neutral with dissolve 
                             mc "If anything, it's a blessing."
                             mc "This place allowed me to see you again."
+
+                            $ renpy.music.set_volume(0.5, delay=0.5, channel="music")
                             mc "So you know what? They can send whatever they want at me!"
                             mc "Evil princesses, {w=0.5}eviller hags, {w=0.5}DRAGONS for all I care!"
 
@@ -2977,7 +3026,6 @@ label charlie_route_8:
                             
                             pass
 
-                        
                 "But I'm supposed to trust {i}you?{/i}": # aggressive option, doubting Charlie now too
                     $ charlie_bad_2 = True
 
@@ -2988,17 +3036,21 @@ label charlie_route_8:
                     mc "Because by that logic, am I really supposed to just take {i}your{/i} word for everything?"
                     mc "Y'know, since you've been telling me what to do since we got here."
                     mc "Which, by the way, is also on YOU for leading me here!"
-
+                    
                     show charlie angry
                     ch "I {i}didn't{/i} lead you here!"
                     ch "How many times do I have to tell you—"
 
+                    $ renpy.music.set_volume(0.9, delay=1.5, channel="music")
                     show charlie neutral_one_hand
                     mc "How many times do I have to tell {i}you{/i} that I'm not leaving without you!"
 
                     show charlie neutral with dissolve
                     "Charlie's brows furrow as he mutters under his breath."
+
+                    $ renpy.music.set_volume(0.25, delay=0.75, channel="music")
                     ch "{i}She really doesn't listen...{/i}"
+                    
 
                     pass
 
@@ -3035,6 +3087,8 @@ label charlie_route_8:
     show charlie neutral_one_hand with dissolve 
 
     ch "[player_name]..."
+
+    stop music fadeout 5.0
     ch "You don't need to worry about me, I promise."
     ch "Please worry about yourself first— You need to get out of here."
     ch "I'll be fine."
@@ -3061,23 +3115,32 @@ label charlie_route_8:
     mc "It’s the first time the world has felt so bright in ages!"
 
     show charlie angry with dissolve 
+
     ch "Snap out of it, [player_name]."
     ch "You’re not supposed to be here, this isn’t a place for you."
 
+    play sound "/sfx/suspense_reaction.wav" 
     show charlie neutral with flash_charlie
     mc "STOP SAYING THAT!"
     "You finally lose your cool, snapping at Charlie as your heart breaks in two."
 
     mc "I don't know how I got here, but YOU'RE here, and that's all I really care about!"
+    
+    $ renpy.music.set_volume(1.0, delay=0, channel="music")
+    play music "/bgm/charlie_end_song_1.mp3" fadein 2.0
 
     "The tears flow down your face in full-force now, beyond your control."
 
     mc "I’ve been so lonely without you, Charlie. So lonely, it feels like I could drown in it some days."
     mc "Then I get this miracle of an opportunity to have you back, and the moment I see you?"
 
+    play sound "/meeting_charlie_5/grassy_steps.wav" 
     "You take a step back, lips quivering as you try to get out your next words."
+    stop sound fadeout 0.5
 
     mc "All you do is try to push me away."
+
+    $ renpy.music.set_volume(0.4, delay=0.5, channel="music")
     mc "(I don't get it.)"
     mc "(I really don't get it.)"
 
@@ -3088,6 +3151,7 @@ label charlie_route_8:
 
     "Your vision blurs as hot tears streak down your face."
 
+    $ renpy.music.set_volume(0.3, delay=0.3, channel="music")
     mc "Do you still remember when I first found you in that alleyway?"
 
     show charlie neutral with dissolve 
@@ -3096,9 +3160,10 @@ label charlie_route_8:
     
     "Despite how sore your face has gotten from crying, you can't help but smile at the memory."
 
-    mc "I miss having you around,Charlie. {w}\nI just want to be with you again..."
+    mc "I miss having you around, Charlie. {w}\nI just want to be with you again..."
     mc "Is it really too much to ask?"
 
+    $ renpy.music.set_volume(0.75, delay=1.5, channel="music")
     show charlie neutral_one_hand with dissolve 
     "Charlie reaches out and puts one clawed hand on your shoulder."
     "You look up at him and see your own heartbreak reflected in his eye."
@@ -3111,14 +3176,19 @@ label charlie_route_8:
     ch "We can’t be together anymore, I think you know that."
     ch "...{w=1.5}It's time to let me go."
 
+    $ renpy.music.set_volume(0.0, delay=1.0, channel="music")
     "You shake your head, eyes shut tight as you sob harder."
     
     mc "How could I let go just like that? Everything reminds me of you!" 
     mc "I can't stop thinking about whether there was {i}anything{/i} I could've done differently to buy us some more time!"
 
+    pause 1.0
     ch "No, [player_name]." 
-    pause 0.5
+
+    $ renpy.music.set_volume(1.0, delay=4, channel="music")
+    pause 1.0
     show charlie smile_one_hand with dissolve 
+    pause 0.5
     ch "You did so much for me already, never forget that." 
     ch "You gave me my name, and my home. {w}\nYou took care of me until the very end."
 
@@ -3129,8 +3199,11 @@ label charlie_route_8:
     "You shake your head frantically, looking up to see the guilt in his face."
 
     mc "You have nothing to apologize for."
-
+    
+    pause 1.0
     mc "Especially now that we're here!"
+
+    pause 0.5
     show bg blue_wonderland with dissolve 
 
     mc "This place seems so nice!\nI can be with you all the time, and won't even have to leave you alone just to go to work."
@@ -3140,6 +3213,8 @@ label charlie_route_8:
     show charlie neutral with dissolve 
     ch "[player_name], that’s not true."
     ch "This place is not paradise; it’s not real."
+
+    pause 1.5
 
     show bg blue_wonderland_twisted_dark with dissolve 
     ch "You’re meant to be in the real world, living a real life.{w}\nThis place can't give you that."
@@ -3152,6 +3227,8 @@ label charlie_route_8:
     mc "I don't have anyone, or anything to go back to there, Charlie."
     mc "Can't we just build a new life here, together?"
 
+    pause 2.0
+    
     ch "...That sounds beautiful, [player_name]. {w=0.85}I wish it were possible." 
     ch "But it's not."
 
@@ -3190,27 +3267,48 @@ label charlie_route_8:
     mc "Living is so hard, Charlie."
     mc "Look at me, I'm pathetic."
 
-    hide charlie with dissolve 
+    pause 1.0
+
+    hide charlie 
+    show overlay
+    with dissolve
+
     "Charlie shakes his head, bringing his forehead to yours and his voice down to a mere whisper."
 
     ch "Don’t say that about yourself."
     ch "You were my world, [player_name]..."
+
+    pause 1.0
+
     ch "...but {i}your{/i} world doesn’t end with me."
 
-    show bg blue_wonderland with dissolve
+    pause 1.0
+
+    hide overlay
+    show bg blue_wonderland 
+    with dissolve
     "You take in the warmth for another moment, trying to memorize the way it fills the cold emptiness you've felt every day since Charlie's passing."
 
+    $ renpy.music.set_volume(0.25, delay=0.5, channel="music")
+
+    play sound "/charlie_route_8/hug.wav" volume 1.75
     show charlie neutral_hood with flash_charlie
+
     ch "...!"
+    
     "Before you can even finish the thought, you wrap Charlie in a full-on embrace, crying right into his cloak."
 
     mc "I miss you, Charlie!"
 
     pause 1.5
+
+    $ renpy.music.set_volume(1.0, delay=1.5, channel="music")
+
     show charlie smile_one_hand with dissolve
     ch "...I miss you too, [player_name]."
     ch "But it's time. It's not safe here anymore."
 
+    play sound "/dead_sprint_2/meow1.wav" fadein 0.3
     "You pull back to meet Charlie's warm gaze."
 
     mc "What about you...? What's gonna happen to you if I disappear?"
@@ -3224,20 +3322,33 @@ label charlie_route_8:
     ch "You've done an amazing job taking care of me, so now it's time to take care of yourself, too."
 
     show bg blue_wonderland_dark with dissolve
+    $ renpy.music.set_volume(0.35, delay=1.5, channel="music")
+
     mc "{w=1.5}(It's really goodbye, isn't it?)"
     mc "I don't know how I'm gonna do this, Charlie."
 
     ch "You're already doing great, [player_name], I know it."
     ch "Just know I'm always watching over you, even if you can't see me."
 
+    $ renpy.music.set_volume(1.0, delay=2.5, channel="music")
+    play ambient "/charlie_route_8/cracking.wav" volume 0.2 fadein 1.0 loop
+
+    pause 0.5
+
     show bg blue_wonderland_twisted_dark with dissolve 
+
     "You feel a crackle in the air,{w}\nthen another,{w}\nand another."
     
     hide charlie with dissolve 
-    "Charlie slowly begins to pull away from you as your senses begin to tingle with sparks."
+    "Charlie slowly begins to pull away from you as your senses start tingling with sparks."
+
+    play sound "/sfx/chime_glimmer.wav"
+    stop ambient fadeout 0.5
 
     show bg blue_wonderland_broken with flash_charlie
     mc "W-WAIT!"
+
+    play sound2 "/charlie_route_8/grab.wav"
     
     "You grab hold of Charlie, holding him back as if he'd disappear the moment you let go."
     show charlie grab with dissolve
@@ -3245,28 +3356,39 @@ label charlie_route_8:
     if charlie_bad_1 and charlie_bad_2:
         menu:
             "Don't let go.":
+                stop music fadeout 2.0
+                pause 1.0
                 jump charlie_bad_9
 
     elif charlie_bad_1 or charlie_bad_2:
         menu:
             "Say one last goodbye.":
+                stop music fadeout 2.0
+                pause 1.0
                 jump charlie_good_9
 
             "Don't let go.":
+                stop music fadeout 2.0
+                pause 1.0
                 jump charlie_bad_9
         
     else:
         menu:
             "Say one last goodbye":
+                stop music fadeout 2.0
+                pause 1.0
                 jump charlie_good_9
 
 label charlie_good_9:
 
     $ save_name = "Epilogue: Don't Forget Me Come Daybreak"
 
+    scene bg blue_wonderland_dark with dissolve
     ch "Huh?"
 
-    show charlie neutral with dissolve
+    play music "/bgm/charlie_end_song_2_good.mp3" fadein 2.5
+
+    show charlie neutral_one_hand with dissolve
     
     "Charlie turns around to face you once more, wearing an expression of equal parts concern and confusion."
 
@@ -3278,48 +3400,89 @@ label charlie_good_9:
     
     mc "{w=1.5}I'll never, ever forget you."
 
+    $ renpy.music.set_volume(0.65, delay=0.4, channel="music")
+    play sound "/sfx/chime_glimmer.wav"
     ch "...!"
+
+    pause 0.75
+
+    play ambient "/sfx/final_shimmer.wav" fadein 1.0 loop
+    $ renpy.music.set_volume(0.4, delay=0.5, channel="music")
+
     show charlie smile with dissolve
     "Charlie looks taken aback for a second, before the worry on his face melts completely."
 
-    ch "...Heh."
+    ch "{w=0.5}...Heh."
     ch "You better not."
 
-    # SFX: SHIMMERING
+    $ renpy.music.set_volume(1.5, delay=0.75, channel="ambient")
+
     "He turns to face you as colourful sparks shimmer and sizzle around you, dimming the bright lights of this once-vibrant world."
 
     scene shot charlie_fade with fade
+    $ renpy.music.set_volume(2.5, delay=0.5, channel="ambient")
+
     ch "Goodbye, [player_name]."
 
+    play sound "/ambient/whoosh_ambient.wav" fadein 1.0 loop
     "You feel a force pulling the two of you apart."
-    "You take in the sight of Charlie's reassuring grin one last time as he begins to disintegrate into sparkles."
+
+    $ renpy.music.set_volume(1, delay=1.0, channel="music")
+    "You take in the sight of Charlie's reassuring smile one last time as he begins to disintegrate into sparkles."
+    
+    stop ambient fadeout 2.0
+    $ renpy.music.set_volume(1.2, delay=0.5, channel="sound")
+
+    show overlay with dissolve
     "You look down at your hands, which have begun to do the same as the world around you dims completely."
 
     "Until..."
-    #SFX: GLASS SHATTERING
+
+    play sound "mirror_break.wav" volume 1.5 fadein 0.25
+    stop music fadeout 0.1
+
     show black with flash
 
     "It shatters into complete darkness."
-    pause 0.5
+    pause 0.5 
 
     "You are left with nothing but a stunning, weightless silence—"
+
+    pause 1.0
+
     hide black
     show shot ending_transition
     with dissolve
+
+    play ambient "/ambient/portal.mp3" fadein 0.5
     "—until a bright light calls out to you from a distance, sending colourful stars soaring around you."
+
+    play sound "/sfx/whoosh4.mp3"
+
     "Somehow, even in the darkness,"
     "it still feels like magic."
 
-    # add flicker transition if possible    
-    scene black with eyesclose
+    play sound2 "/sfx/whoosh3.wav" volume 1.3
+    stop ambient 
+    stop sound fadeout 1.0
+    scene black with flash
 
-    # SFX: ALARM RINGING
+    pause 2.5
+    
+    $ renpy.music.set_volume(1, delay=0.0, channel="sound")
+
+    play sound "/morning_rush_1/phone_vibrate.wav" loop volume 0.5
+    play sound2 "/morning_rush_1/phone_alarm.wav" loop volume 1.0
 
     "You feel a warmth on one side of your face as you're greeted by an unwelcome ringing in your ears."
     "That was not a good sleep, was it?"
 
     show shot gwen_asleep with dissolve 
     "You open your eyes just to immediately close them upon taking in the sunlight."
+
+    $ renpy.music.set_volume(0.5, delay=0.5, channel="sound")
+    $ renpy.music.set_volume(0.5, delay=0.5, channel="sound2")
+
     "You simply lay there for some time while your alarm continues its assault on your ears."
     pause 1.0
     
@@ -3329,24 +3492,49 @@ label charlie_good_9:
     show shot gwen_asleep with dissolve
     "Though you could probably lie here until the earth reclaims you, a voice you can't quite place beckons you to rise and shine."
     "You attribute it to lingering traces of a bad dream, or perhaps a sleepy hallucination."
+    
+    play sound3 "/morning_rush_1/blanket_shuffling2.wav"
     "Either way, you heave yourself up with a sigh."
 
+    stop sound3 fadeout 3.0
+
     show bg ending_bedroom with dissolve
+
+    stop sound fadeout 0.2
+    stop sound2
+
     "You finally turn to the side, silencing the phone vibrating frantically on your nightstand."
-    "Your drops as you notice the picture frame that had fallen on its face."
+
+    "Your expression drops as you notice the picture frame that had fallen flat down on its face."
+
+    play music "/bgm/charlie_epilogue_good.mp3" fadein 2.5
 
     show bg ending_bedroom_dark with dissolve
+    
+    pause 2.0
+
     mc "Oh, Charlie..."
 
     "You stand it back up to see a picture of you and Charlie from last year, gently caressing the edge of the frame with your thumb as tears prick at your eyelashes once more."
+    
+    $ renpy.music.set_volume(0.5, delay=0.5, channel="music")
+    
     mc "(You'd be so disappointed to see our place like this, huh...?)"
     mc "(I'm sorry for letting you down, buddy.)"
 
     show bg ending_bedroom with dissolve
+
     "Ready to face the music, you turn to the rest of your room and grimace at the sight of it."
+    
+    $ renpy.music.set_volume(0.35, delay=0.5, channel="music")
+
     mc "(Well, it's not as if I can leave it like this forever.)"
 
+    play sound "/meeting_charlie_5/soft_steps.wav"
+
     "You walk carefully to the other side of your room, where glass is scattered across the floor around your mirror."
+
+    play sound2 "/charlie_good_9/mirror_shards.wav" 
 
     mc "(Ugh, something must've fallen off the shelf and hit it while I was asleep.)"
 
@@ -3356,13 +3544,17 @@ label charlie_good_9:
     mc "(I {i}have{/i} been meaning to cut my hair for a while...)"
     
     "You pick up one of the mirror's shards off of the ground,"
-    #SFX: CUTTING HAIR
 
+    pause 3.0
+    play sound "/charlie_good_9/snip.wav" volume 5.0
+
+    pause 1.0
     show mc haircut with flash_princess
     "and slice off the blonde ends of your hair."
 
     pause 1.0
     hide mc with dissolve
+    
     mc "(I guess as far as chores go, that one was the most overdue.)"
 
     hide bg
@@ -3370,9 +3562,11 @@ label charlie_good_9:
     show black
     with dissolve 
 
-    # SFX: footsteps
+    $ renpy.music.set_volume(1, delay=2.0, channel="music")
+
     "You retreat to the kitchen to grab a bin for the rest of the shards and hair on the floor."
 
+    play sound "/sfx/chime_glimmer.wav" fadein 0.2
     show shot cat_food with dissolve 
     "Instead, your foot nudges Charlie's old food bowl."
     
@@ -3382,31 +3576,47 @@ label charlie_good_9:
     "You crouch down by the bowl, taking a deep breath at the sight of Charlie's name before picking it up for the first time this year."
 
     show shot cat_food_empty with dissolve
-    pause 1.5
+    play sound "/morning_rush_1/rummaging1.wav"
+
+    pause 2.5
+    stop sound fadeout 1.0
 
     show shot no_picture with dissolve
     "After putting the bowl away, your eyes land on the empty spot by the windowsill."
+    
+    $ renpy.music.set_volume(0.25, delay=0.75, channel="music")
     "Time seems to slow as your brain registers the empty space currently occupied by nothing other than sunlight sneaking in through the blinds."
     "You've wiped away the tears by now, but it still feels wrong to see that spot unoccupied."
 
-    #SFX: FOOSTEPS
+    pause 1.0
+    play sound "/morning_rush_1/running_inside.wav" fadein 1.5 loop
+    pause 0.5
 
     show bg ending_bedroom with fade 
+    
+    pause 0.5
+    $ renpy.music.set_volume(0.0, delay=0.2, channel="sound")
 
-
-    #SFX: HASTILY PICKING SOMETHING UP
     pause 1.0
 
-    mc "(C'mere, Charles...)"
+    play sound2 "/charlie_good_9/wood_grab.wav"
 
-    #SFX: FOOTSTEPS
-    #SFX: PUTTING SOMETHING DOWN
+    pause 1.0
 
-    pause 0.85
+    mc "(C'mere, Charlie...)"
+    $ renpy.music.set_volume(0.2, delay=0.2, channel="sound")
+
+    pause 1.5
+    stop sound fadeout 1.0
+
     hide bg
+    pause 2.0
+
+    $ renpy.music.set_volume(1.0, delay=1.5, channel="music")
+
     show shot picture 
     with fade
-    pause 0.85
+    pause 1.5
 
     mc "There ya go, buddy."
     mc "...Your favourite spot."
@@ -3415,15 +3625,19 @@ label charlie_good_9:
     "With a shaky smile, you lean over and place a soft kiss atop the view of your happiest day, before leaving it where it belongs."
 
     pause 2.5
-    
+
     scene bg end_frame_nocrack with fade 
     pause 0.5
     show charlie_good_ending at ending_text_pos with dissolve 
     pause 1.5
-    show ending_screen with flash_princess
     
-    pause 1.0
-    "The End{w=0.25}..."
+    stop music fadeout 0.3
+    play sound "mirror_break.wav" fadein 0.2
+    stop ambient 
+    show ending_screen 
+    with flash_charlie
+    
+    pause 2.0
     "Or is it ever?"
 
     jump credits
@@ -3432,9 +3646,17 @@ label charlie_bad_9:
 
     $ save_name = "Epilogue: Trapped in Tomorrow"
 
-    show bg blue_wonderland_twisted_dark with dissolve
+    scene bg blue_wonderland_twisted_dark with dissolve
+    pause 1.0
 
+    play sound "/sfx/suspense_reaction.wav"
+    show overlay   
+    show charlie grab 
+    with flash_charlie
     ch "Huh?"
+
+    play music "/bgm/charlie_end_song_2_bad.mp3" fadein 4.0
+
     ch "[player_name], what are you doing?"
 
     "You bite your lip, heart aching at the sudden fear in Charlie's voice."
@@ -3457,6 +3679,9 @@ label charlie_bad_9:
     mc "Not again!"
 
     pause 0.5
+
+    $ renpy.music.set_volume(0.3, delay=0.25, channel="music")
+    play sound "/sfx/suspense_reaction.wav" fadein 0.2
     show charlie angry
     with flash_charlie
     ch "Are you serious?!"
@@ -3470,13 +3695,15 @@ label charlie_bad_9:
     "You open your eyes, gritting your teeth for one final attempt to plead with him."
     "Even behind the blurriness of your tears, Charlie looks angry."
     
+    $ renpy.music.set_volume(0.85, delay=0.5, channel="music")
     mc "I don't {i}care{/i} if I get stuck here!"
 
     ch "You don't know what you're talking about, [player_name]!"
     ch "The longer you stay here, the more it'll hurt."
     ch "The longer you succumb to its illusions, the harder it'll be to break out of them!"
 
-    show charlie neutral with flash_charlie
+    show charlie neutral
+    $ renpy.music.set_volume(1.0, delay=0.0, channel="music")
     mc "What if I don't wanna break out of them, huh?!"
 
     "Charlie is stunned silent."
@@ -3491,10 +3718,15 @@ label charlie_bad_9:
     mc "I hate my life!"
     mc "I hate myself!"
     mc "I hate waking up,{w}\nand going to my dead-end job,{w}\nand coming home to {i}nothing{/i} and {i}nobody{/i}!"
-    mc "{w=0.85}I have nothing left, Charlie."
+    
+    $ renpy.music.set_volume(0.15, delay=1.2, channel="music")
+    
+    mc "{w=1}I have nothing left, Charlie."
 
     ch "You can't mean that..."
 
+    play sound "mirror_break.wav" fadein 0.4
+    play ambient "/ambient/whoosh_ambient.wav" fadein 0.8 loop
     show bg blue_wonderland_broken with flash
     mc "But I do!"
 
@@ -3503,12 +3735,19 @@ label charlie_bad_9:
     mc "I don't wanna go back, Charlie!"
     mc "I don't care where this place is, it's better than whatever's waiting for me back home!"
 
+    $ renpy.music.set_volume(0.07, delay=0.5, channel="music")
+    $ renpy.music.set_volume(0.8, delay=1.2, channel="ambient")
     show charlie shy with dissolve
     ch "[player_name], I need you to breathe."
     ch "Take a second to calm down, okay?"
     ch "Oh, I know it's been so hard."
     ch "I'm sorry—"
 
+    stop ambient
+    play sound "/sfx/comedic_jumpscare.wav" fadein 0.3
+    $ renpy.music.set_volume(0.0, delay=0, channel="music")
+
+    show overlay with flash_princess
     mc "No, you're not!"
 
     pause 0.5
@@ -3517,9 +3756,13 @@ label charlie_bad_9:
 
     show bg blue_wonderland_broken_dark
     show charlie neutral_one_hand 
+    play sound "mirror_break.wav" fadein 0.
     with flash_charlie
     mc "If you really were sorry, you wouldn't LEAVE ME AGAIN!"
     ch "...!"
+
+    pause 1.5
+    $ renpy.music.set_volume(0.5, delay=2.5, channel="music")
 
     "The only thing you can think about is how genuinely hysterical you must look right now."
     "You can only feel desperation, and sheer anguish, as Charlie looks back at you with one big, shiny, heartbroken eye."
@@ -3537,6 +3780,9 @@ label charlie_bad_9:
     hide bg
     show charlie neutral
     with dissolve
+
+    $ renpy.music.set_volume(0.01, delay=1.0, channel="music")
+
     ch "..."
     ch "(There's really no getting through to you, is there?)"
 
@@ -3547,12 +3793,22 @@ label charlie_bad_9:
     ch "(I'm sorry.)"
     ch "{w=1.0}(...{i}I'm so sorry{/i}.)"
 
+    pause 1.5
+
     mc "...Charlie?"
     pause 2.0
-    #SFX: DEEP BREATH
 
+    play sound "/morning_rush_1/deep_breath.wav" volume 1.4
+
+    pause 2.5
+    
+    $ renpy.music.set_volume(1.0, delay=1.0, channel="music")
+    play sound2 "/morning_rush_1/goofy_suspense_lol.wav" fadein 0.5
+    play sound3 "/charlie_route_8/hug.wav" volume 5.0
     show shot charlie_jumpscare with flash_charlie
     mc "...!"
+    stop sound2 fadeout 1.5
+    stop sound3 fadeout 0.5
 
     "Charlie whips around, catching you off-guard and grabbing your shoulders."
 
@@ -3572,6 +3828,7 @@ label charlie_bad_9:
 
     mc "Ch-Charlie, {w=0.5}I did everything I could!"
     
+    play sound "/charlie_route_8/cat_hiss.wav" volume 2.0
     ch "Well {i}clearly{/i} it wasn't good enough, was it?"
 
     "He hisses in your face, tears beginning to flow down his face."
@@ -3581,7 +3838,7 @@ label charlie_bad_9:
 
     "You feel your heart shatter with his every word."
 
-    ch "I thought I could scare you off,{w}\npush you away far enough that you'd just stay away,"
+    ch "I thought I could scare you off,{w}\npush you away far enough that you'd just {b}stay away{/b},"
     ch "but NO!"
     ch "You just can't listen to anyone else, can you?"
 
@@ -3589,45 +3846,64 @@ label charlie_bad_9:
     "You let out one shuddering breath as your tears continue to fall silently."
 
     ch "So here's me spelling it out for you, [player_name]:"
-    ch "LEAVE.{w=0.75} ME.{w=0.75} ALONE."
+    ch "LEAVE.{w=0.75} \nME.{w=0.75} \n{b}ALONE.{/b}"
 
     pause 2.0
     hide shot
     hide charlie
     show black
     with dissolve
+    
+    $ renpy.music.set_volume(0.25, delay=2.0, channel="music")
     "You start to feel dizzy under his grip and the weight of his words."
 
     "You don't even have enough energy left to process the shock, let alone move away—it's like you've been left limbless."
 
-    # SFX: THUD
+    play sound "/meeting_charlie_5/slump_pavement.wav"
     "Luckily, Charlie lets go of you, letting you fall and turning his back on you without a second glance."
 
     show charlie shy with dissolve
 
+    $ renpy.music.set_volume(0.01, delay=2.5, channel="music")
     ch "{w=1.5}(I'm so, so sorry, [player_name].)"
     ch "(I hope you'll find it in your heart to forgive me, someday.)"
 
     hide charlie with dissolve
+    play ambient "/ambient/whoosh_ambient.wav" fadein 1.0 loop
     ch "{w=1.0}(...In the real world.)"
+    $ renpy.music.set_volume(0.8, delay=2.5, channel="music")
     pause 1.0
 
+    $ renpy.music.set_volume(0.75, delay=1.5, channel="ambient")
     show bg blue_wonderland_broken with dissolve
     pause 0.75
     show bg blue_wonderland_broken_dark with dissolve
     pause 0.5
     "You feel colour around you begin to drain, fading out into a vast nothing as the cracks grow and expand."
+    
+    $ renpy.music.set_volume(1.0, delay=1.5, channel="ambient")
     "It continues until you're left in a vast expanse of nothing, save for the world's fragments in stars now whirling around you."
     show shot ending_transition with dissolve
     pause 1.0
+
+    $ renpy.music.set_volume(1.0, delay=0.5, channel="music")
     "Until you lose even that."
+
+    stop ambient fadeout 0.1
+    play sound "/sfx/whoosh2.wav" volume 2.5
     hide shot 
     hide bg
-    with dissolve
+    with flash
 
     "Leaving you with nothing, and nobody, but—"
 
-    #SFX: ALARM
+    stop music fadeout 3.5
+    pause 3.5 
+
+    play sound "/morning_rush_1/phone_vibrate.wav" loop volume 0.5
+    play sound2 "/morning_rush_1/phone_alarm.wav" loop volume 1.5
+
+    play sound3 "/sfx/suspense_reaction.wav" fadein 0.4
     scene bg ending_bedroom_dark with flash
     
     mc "GAH!"
@@ -3635,10 +3911,14 @@ label charlie_bad_9:
     show bg ending_bedroom with dissolve
     "Morning light greets you as your alarm continues its unwelcome assault on your ears."
 
+    play sound3 "/morning_rush_1/blanket_shuffling1.wav" 
+
     mc "(God, that had to have been the worst sleep I've had in ages.)"
 
     "A low, {i}low{/i} bar."
 
+    stop sound3 fadeout 1.0
+    
     show shot gwen_asleep with dissolve 
     "Yet, you find yourself more weary than usual."
     "One glance at your room was all it took to decide that the bed was the better option."
@@ -3649,26 +3929,37 @@ label charlie_bad_9:
     with dissolve
     "So you simply lay there for a while longer."
 
-    # SFX: ALARM fading out
+    $ renpy.music.set_volume(0.5, delay=1.5, channel="sound2")
     "Long enough that the alarm begins to fade into background noise."
+
+    $ renpy.music.set_volume(0.3, delay=1.0, channel="sound")
+    $ renpy.music.set_volume(0.3, delay=1.0, channel="sound2")
     "Long enough for your body to look away from the fatigue until it forgets about it."
+
+    $ renpy.music.set_volume(0.05, delay=1.0, channel="sound2")
     "Long enough that... you don't feel it anymore."
+
     "The loneliness,{w}\nthe disappointment, {w}\nthe crippling devastation of waking up to another day."
     pause 1.0
+    $ renpy.music.set_volume(0.01, delay=0.0, channel="sound3")
     "As long as it takes."
 
-    pause 2.0
+    pause 2.5
     
     scene bg end_frame_nocrack with fade 
     pause 0.5
     show charlie_bad_ending at ending_text_pos with dissolve 
     pause 1.5
-    show ending_screen with flash_charlie
     
-    pause 1.0
-    "The End{w=0.25}..."
+    stop music fadeout 0.3
+    stop sound2 
+    play sound "mirror_break.wav" fadein 0.2 
+    show ending_screen 
+    with flash_charlie
+    
+    pause 2.0
     "Or is it ever?"
-    
+
     jump credits
 
 label credits:
