@@ -102,8 +102,6 @@ image shot no_picture = Transform("/charlie_route/shot no_picture.png", xsize=19
 image bg end_frame_crack = Transform("/ending/bg end_frame_crack.png", xsize=1920, ysize=1080)
 image bg end_frame_nocrack = Transform("/ending/bg end_frame_nocrack.png", xsize=1920, ysize=1080)
 image ending_screen = Transform("/ending/ending_screen.png", xsize=1920, ysize=1080)
-image princess_ending = Transform("/ending/princess_ending.png", xsize=1920, ysize=1080)
-
 
 
 # Filters / Effects
@@ -1931,59 +1929,83 @@ label princess_route_8:
 
     $ save_name = "Epilogue: Fairest of Them All"
 
+    stop ambient
+    stop music
+    $ renpy.music.set_volume(0.55, delay=0.0, channel="music")
+
+    play music "/bgm/princess_ending.mp3" fadein 1.0
+
     scene bg castle_exterior with fade
 
     "You arrive at the castle entrance. Even looking up at the tall doors fills you with a strong sense of inadequacy."
 
     mc "(Do I just knock? This place is {i}way{/i} too fancy for me.)"
 
-    show bg castle_exterior_dark with dissolve
+    show bg castle_exterior_dark 
+    play sound "/princess_route_8/castle_knock.wav"
+    with dissolve
     "One firm thump of the door-knocker is enough to echo through the gates."
+    play sound "/princess_route_8/castle_door_open.wav"
     "Almost instantly, there's a scramble of panicked rustling from within. You're ushered inside not even a moment after the doors open."
 
     scene bg castle_interior_coveredmirror with fade
 
+    $ renpy.music.set_volume(0.2, delay=1.0, channel="music")
     "...And find yourself left alone in a very, very bright pink room."
 
     mc "(Funny, I almost miss the colourful eyesore of the world outside.)"
     pause 1.0
 
     show bg castle_interior_coveredmirror_dark with dissolve
-    # SFX: HEELS CLICK-CLACK DOWN THE HALLWAY
-    show text "SFX: HEELS CLICK-CLACK DOWN THE HALLWAY" with dissolve
-    pause 0.75
-
-    # SFX: DOOR SLAMS OPEN
-    show text "SFX: DOOR SLAMS OPEN" with flash
+    play sound "/meeting_princess_6/heels_walking.wav" loop
+    
+    pause 1.0
+    play sound2 "/princess_route_8/door_slam.wav" volume 0.35
+    with flash_princess
 
     mc "...!"
 
+    play sound3 "/sfx/twinkle1.wav" volume 0.75 fadein 0.5
     show princess smile_one_hand with dissolve
+    stop sound fadeout 3.0
+
     "The Princess makes her grand entrance, still issuing orders to one of her many staff."
     pr "—and set that table, promptly."
 
     show princess neutral with dissolve
     "When her eyes land on you, one could only describe her as inexplicably pleased with herself."
 
-    show princess neutral_both_hands with dissolve
+    show princess smile_both_hands with dissolve
     pr "Welcome [player_name]!"
+    show princess neutral_both_hands
     pr "I knew you had a little smarts in that head of yours!"
 
     mc "Thanks again for the invite." 
-    mc "This room is very... {w}pink!"
+    mc "This room is very... {w}pink!" 
     
     show bg castle_interior_coveredmirror with dissolve
     show princess surprise_both_hands
+
+    $ renpy.music.set_volume(0.4, delay=0.5, channel="music")
     pr "I know, isn't it lovely?"
+
     pr "And you will have your very own room here! How exciting."
     
+    play sound "/sfx/record_scratch.wav" fadein 0.5
+    $ renpy.music.set_volume(0.0, delay=0.25, channel="music")
     "You blink in confusion."
 
     mc "Oh, I’m just visiting for the day."
 
+    play sound "/meeting_princess_6/heels_walking.wav" volume 0.75
+    play sound2 "/morning_rush_1/blanket_shuffling2.wav" loop 
     show princess smile with dissolve
+
     "The princess laughs, stepping into a closet and rummaging around."
+    stop sound fadeout 1.0
     pause 0.75
+
+    $ renpy.music.set_volume(0.15, delay=0.5, channel="music")
     hide princess with dissolve
 
     pr "Don’t be silly." 
@@ -1993,12 +2015,18 @@ label princess_route_8:
     mc "..."
     mc "(I guess she isn’t wrong?)"
 
+    pause 0.5
+    stop sound2 fadeout 0.5
     show princess surprise_both_hands with dissolve
+
+    play sound "/morning_rush_1/bag_thud.wav"
     "The princess emerges from the closet moments later, shoving a pink dress into your hands with a dazzling grin."
 
     show bg castle_interior_coveredmirror with dissolve
 
+    $ renpy.music.set_volume(0.25, delay=0.25, channel="music")
     pr "Well? Go on and change!"
+    stop sound fadeout 1.0 
 
     show princess smile_both_hands
     pr "It’s pink, just like me. We’ll match!"
@@ -2006,16 +2034,30 @@ label princess_route_8:
     mc "Wait, for me?"
     mc "No, no. {w}I couldn't—"
 
+    $ renpy.music.set_volume(0.05, delay=1.5, channel="music")
+    pause 1.0
     show princess smile with dissolve
     pr "Of course it's for you, silly."
+    
+    stop music fadeout 0.8
 
     show princess smile at zoom with dissolve  
+    
     "The Princess leans in closer, her gaze unsettling."
-    show princess neutral at zoom with dissolve
-
+    $ renpy.music.set_volume(0.25, delay=0.5, channel="music")
+    play music "/bgm/princess_end_song.mp3" fadein 1.0
+    
+    show princess neutral at zoom
     show bg castle_interior_coveredmirror_dark with dissolve
+
+    pause 0.75 
+
     pr "All of it is for you."
+
+    $ renpy.music.set_volume(0.4, delay=0.75, channel="music")
     pr "Anything, and everything, {w}\nthat you could ever possibly want..."
+
+    $ renpy.music.set_volume(0.65, delay=1.0, channel="music")
     pr "{w=0.75}...[player_name]."
 
     hide princess with dissolve
@@ -2023,9 +2065,15 @@ label princess_route_8:
     show bg castle_interior_coveredmirror with dissolve
     "With a flick of her wrist, the princess whisks the sheet away from the mirror."
     pause 0.35
-    show bg castle_interior_nomirror with dissolve
+
+    play sound "/meeting_princess_6/cloth_impact.wav" volume 1.8
+    show bg castle_interior_nomirror 
+    with dissolve
+    
     pause 0.25
+    play sound2 "/sfx/chime_glimmer.wav" volume 0.65
     show mirror sprite at zoom_out with flash_princess
+
     pause 0.75
     
     "There you stand beside her, the two of you framed in gilded glass."
@@ -2050,13 +2098,17 @@ label princess_route_8:
     with dissolve
 
     pr "Well, put it on then!"
+    
+    play sound "/meeting_princess_6/heels_walking.wav" volume 0.5
 
     "She leaves the dress in your hands, strolling over to the door."
 
     hide princess with dissolve
+    stop sound fadeout 1.5
 
     pr "Don’t keep me waiting too long~"
 
+    play sound "/princess_route_8/gentle_door.wav"
     "With a rustle of silk, the door closes with a gentle click—"
     "and she's gone."
 
@@ -2064,20 +2116,26 @@ label princess_route_8:
     show bg castle_interior_nomirror_dark with dissolve
     "The polished appearance you lack; the poise you couldn't fake if you tried."
 
+    $ renpy.music.set_volume(0.3, delay=0.5, channel="music")
     mc "(Can I really wear something so pink and eye-catching?)"
     mc "(Even if I put it on, it won’t look as good on me.)"
-
+    
     "You glance over at the closed door, knowing the Princess waits behind it."
     
+    play sound "/princess_route_8/getting_dressed.wav"
     mc "Just hurry up, [player_name]. Stop overthinking."
     mc "(She wouldn't think twice about this.)"
 
     pause 1.5
-    # SFX: GETTING DRESSED FABRIC 
 
     "You examine your appearance in the mirror, running your hands over the new outfit."
 
+    $ renpy.music.set_volume(0.55, delay=1.5, channel="music")
+    stop sound fadeout 1.0
+    
     mc "This is kind of pretty, I think. Maybe I should put a little more effort in the mornings."
+    pause 1.0
+    play sound "/princess_route_8/knock_gentle.wav"
 
     "A dainty knock sounds on the other side of the door."
 
@@ -2085,17 +2143,29 @@ label princess_route_8:
 
     show bg castle_interior_nomirror with dissolve
     show princess neutral with dissolve
-    "Stepping back inside, the Princess looks you over, before humming with half-hearted satisfaction."
+    play sound "/meeting_princess_6/heels_walking.wav" volume 0.65 fadein 0.5
+
+    "Stepping back inside, the Princess looks you over." 
+
+    pr "She hums with a half-hearted satisfaction."
+    stop sound
 
     show princess neutral_one_hand with dissolve
     pr "Well... {w=1}it’s certainly a {i}start!{/i}" 
 
-    show princess surprise_both_hands with dissolve
+    show princess surprise_both_hands 
+    $ renpy.music.set_volume(0.65, delay=0.5, channel="music")
+    with dissolve
     pr "But don’t you just feel so much better already?"
 
-    show bg castle_interior_nomirror_dark with dissolve
-    hide princess with dissolve
+    show bg castle_interior_nomirror_dark
+    hide princess 
+    play sound "/meeting_princess_6/heels_walking.wav" volume 0.65 fadein 0.5
+    with dissolve
+
     "She steps in front of you, blocking your view of the mirror while throwing the cover back on."
+    stop sound 
+    play sound "/meeting_princess_6/cloth_impact.wav" volume 2.25
 
     show bg castle_interior_coveredmirror_dark with dissolve
 
@@ -2113,15 +2183,18 @@ label princess_route_8:
     mc "Ah, alright then."
     mc "I’m just not sure if stuff like this really suits me."
 
-    show princess surprise_both_hands with dissolve
+    $ renpy.music.set_volume(0.75, delay=1.0, channel="music")
+    show princess surprise_both_hands 
+    with dissolve
+
     pr "Not {i}yet{/i}, it doesn't!"
     pr "But just you wait, the makeover has yet to be completed."
     
     show bg castle_interior_coveredmirror_darker with dissolve
     hide princess with dissolve
 
+    play sound "/princess_route_8/makeup_face.wav" volume 1.5 fadein 0.5
     pause 1.5
-    #SFX: MAKEUP BRUSHING AND STUFF
 
     pr "We’ll just have to give you a little makeup, {w=0.85}fill in those gaunt cheeks."
 
@@ -2135,6 +2208,7 @@ label princess_route_8:
     hide mc with dissolve
 
     show princess smile_both_hands with dissolve
+    stop sound fadeout 0.75
     "The Princess laughs, a hand flying up to cover her mouth."
     "Your eyes catch on her nails: perfectly groomed and lacquered."
 
@@ -2146,14 +2220,17 @@ label princess_route_8:
     show princess smile_one_hand
     pr "We’ll have your nails done of course—there’s absolutely no room for sloppiness."
 
-    show bg castle_interior_coveredmirror_evendarker with dissolve
+    play sound "/princess_route_8/tinkering.wav" fadein 0.7
+    play sound2 "/princess_route_8/awful_saw.wav" volume 1.5 fadein 2.0
+    show bg castle_interior_coveredmirror_evendarker
     hide princess with dissolve
 
-    pause 2.0
-    #SFX: INCREASINGLY CONCERNING TINKERING NOISE
+    pause 2.5
     
     show mc princess_2 at princess_filter with dissolve
 
+    stop sound fadeout 1.5
+    stop sound2 fadeout 0.75
     "You admire your nails, freshly painted with a coat of bubblegum pink."
 
     mc "(I wonder why I was so hesitant before.)"
@@ -2161,17 +2238,20 @@ label princess_route_8:
 
     hide mc with dissolve
 
+    $ renpy.music.set_volume(0.8, delay=0.5, channel="music")
     show princess smile_one_hand with dissolve
     pr "That’s more like it!" 
 
     show princess surprise_one_hand
     pr "Now, for a finishing touch:"
 
-    show bg castle_interior_coveredmirror_neardarkest with dissolve
+    $ renpy.music.set_volume(0.2, delay=3.0, channel="music")
+    play sound "/meeting_princess_6/heels_walking.wav" volume 0.5 fadein 2.0
+    show bg castle_interior_coveredmirror_neardarkest 
     hide princess with dissolve
 
     pause 2.0
-    #SFX: LIPSTICK CAP, FOOTSTEPS GETTING CLOSER
+    stop sound fadeout 0.5
     
     pr "Every princess needs a signature look, and it’s never complete without lipstick!"
     pr "Lucky for you, I’ve got just the thing!"
@@ -2185,23 +2265,27 @@ label princess_route_8:
 
     "The Princess' lips twist into a wicked smile."
 
-    pr "{i}Ours{/i} now."
+    pr "{w=0.75}{i}Ours{/i} now."
 
+    play sound "/princess_route_8/lipgloss.wav" volume 3.0 fadein 0.25
     pause 0.85
     show princess lipstick_smear with dissolve
 
-    #SFX: PUTTING ON LIPSTICK
+    pr "Perfect."
+    hide princess with dissolve
+    stop sound
 
-    pr "Perfect." 
     pr "Aren’t you glad you decided to stay~?"
-    pr "There’s absolutely no reason to be elsewhere!"
 
-    hide princess
+    play sound "/princess_route_8/horror_shrill.wav" fadein 1.5
+    $ renpy.music.set_volume(0.9, delay=1.5, channel="music")
     show mc princess_3 at princess_filter 
     with dissolve
 
+    pr "There’s absolutely no reason to be elsewhere!"
+
     mc "You’re right!"
-    mc "It’s so nice here, I can’t imagine why I’d want to go back to that tiny, cramped apartment."
+    mc "It’s so nice here, I can’t imagine why I’d want to go back to that tiny, decrepit apartment."
 
     hide mc
     show princess smile_both_hands with dissolve
@@ -2210,7 +2294,12 @@ label princess_route_8:
     mc "I hope my time here will let me grow to be just like you."
     mc "(Just like I always dreamed of.)"
 
+    pause 0.75
+
+    play sound "/sfx/chime_glimmer.wav" fadein 0.2
     show princess surprise_both_hands
+    with flash_princess
+
     "You smile at the Princess, watching your own smile reflected back in her face."
     mc "(No wonder the mirror wasn't necessary anymore!)"
 
@@ -2219,35 +2308,56 @@ label princess_route_8:
     show bg castle_interior_coveredmirror_darkest with dissolve
     hide princess with dissolve
 
+    play sound "/princess_route_8/tool_start.wav" volume 0.8 fadein 1.5
     pr "Oh, we still have much left to do!"
+    pause 0.5
+
+    play sound2 "/princess_route_8/whirring.wav" volume 1.4 fadein 0.5 loop
     pr "Let’s make sure we fix those pesky, sad, and gray eyebags you have." 
+    pause 0.5
+    $ renpy.music.set_volume(0.0, delay=5.0, channel="sound2")
     pr "Maybe sharpen those cheekbones!"
-
-    #SFX: VERY CONCERNING SOUND EFFECTS LIKE GO CRAZY PUT CONSTRUCTION SOUNDS FOR ALL I CARE PUT A BUZZSAW
-    show text "SFX: VERY CONCERNING SOUND EFFECTS LIKE GO CRAZY PUT CONSTRUCTION SOUNDS FOR ALL I CARE PUT A BUZZSAW" with flash_princess
-
+    play sound3 "/princess_route_8/buzzsaw.wav" volume 0.45 fadein 1.0 loop 
     pause 2.0
+
     show princess surprise_one_hand with dissolve
     pr "Anything less than perfection is not acceptable!"
+    $ renpy.music.set_volume(0.05, delay=3.5, channel="sound3")
     pause 1.0
+
+    $ renpy.music.set_volume(0.6, delay=2.5, channel="sound2")
     show princess neutral with dissolve
     pause 1.5
 
-    show mc princess_4 at princess_filter with dissolve
+    play sound4 "/sfx/comedic_jumpscare.wav" fadein 0.2
+    show mc princess_4 at princess_filter with flash
 
     mc "Whatever you say!" 
+
+    play sound "/princess_route_8/tinkering.wav" fadein 0.7
+    play sound "/princess_route_8/painful_screech.mp3" volume 0.35 fadein 3.0 loop
     mc "We have all the time in the world here now."
+    $ renpy.music.set_volume(1.0, delay=1.5, channel="sound2")
 
     pause 2.5
     
+    stop sound fadeout 0.5
+    stop sound2 fadeout 0.5
+    stop sound3 fadeout 0.5
+    stop sound4 fadeout 0.5
+    $ renpy.music.set_volume(0.5, delay=0.5, channel="music")
+
     scene bg end_frame_nocrack with fade 
     pause 0.5
     show princess_ending at ending_text_pos with dissolve 
     pause 1.5
-    show ending_screen with flash_princess
     
-    pause 1.0
-    "The End{w=0.25}..."
+    stop music fadeout 0.2
+    play sound "mirror_break.wav" fadein 0.2
+    show ending_screen 
+    with flash_princess
+    
+    pause 2.0
     "Or is it ever?"
 
     jump credits
@@ -2255,6 +2365,12 @@ label princess_route_8:
 label teddy_route_8:
 
     $ save_name = "Epilogue: Forever in Everland"
+
+    stop ambient
+    stop music
+    $ renpy.music.set_volume(0.55, delay=0.0, channel="music")
+
+    play music "/bgm/teddy_ending.mp3" fadein 1.0
 
     scene bg green_wonderland with fade
 
@@ -3471,7 +3587,8 @@ label charlie_bad_9:
 label credits:
     $ quick_menu = False
 
-    scene menu_screen at hflip with fade
+    scene black
+    show menu_screen at hflip with fade
     play music "/bgm/ending_roll.mp3" 
 
     # CREDITS ROLL
