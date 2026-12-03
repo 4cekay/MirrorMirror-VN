@@ -358,7 +358,7 @@ default quick_menu = True
 
 screen navigation():
 
-    variant "pc"
+    variant ["web", "pc"]
 
     if main_menu and renpy.get_screen("main_menu"):
 

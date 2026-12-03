@@ -223,7 +223,7 @@ label morning_rush_1:
     
     show black
     stop sound3
-    play sound "/sfx/suspense_reaction.wav" volume 0.5
+    play sound "/sfx/suspense_reaction.mp3" volume 0.5
     with flash_charlie
 
 
@@ -352,7 +352,7 @@ label dead_sprint_2:
     
     "and the day before that."
 
-    play ambient "/ambient/morning_traffic.wav" loop volume 0.35 fadein 2.0
+    play ambient "/ambient/morning_traffic.mp3" loop volume 0.35 fadein 2.0
     scene bg street_blurry with fade
 
     mc "(You know what they say—)"
@@ -511,7 +511,7 @@ label alley_chase_3:
         "RUN AFTER HIM!":
             $ renpy.music.set_volume(1.0, delay=1.0, channel='music')
 
-            play sound "/alley_chase_3/running_outside.wav" volume 1.75 loop 
+            play sound "/alley_chase_3/running_outside.mp3" volume 1.75 loop 
             $ renpy.music.set_volume(0.5, delay=0.5, channel='ambient')
             "You take off after the cat, abandoning the path to your bus stop and launching into a clumsy pursuit through the dark corridor."
             pass
@@ -523,7 +523,7 @@ label alley_chase_3:
     mc "Charlie! Stop-"
 
     stop sound fadeout 0.5
-    play sound "/alley_chase_3/stumbling_outside.wav" volume 1.25 loop 
+    play sound "/alley_chase_3/stumbling_outside.mp3" volume 1.25 loop 
 
     $ renpy.music.set_volume(0.65, delay=0.5, channel='music')
     mc "You know I can't do {b}cardio{/b}, Char–!"
@@ -546,7 +546,7 @@ label alley_chase_3:
             mc "Ugh, that really hurt."
             mc "I knew I shouldn't have worn these boots today..."
 
-            play sound "/alley_chase_3/clothes_wipe.wav" 
+            play sound "/alley_chase_3/clothes_wipe.mp3" 
             "You get up slowly, hand pressed firmly against your now-pounding head."
 
             pass 
@@ -556,7 +556,7 @@ label alley_chase_3:
 
     mc "...Charlie?"
     
-    play sound "/alley_chase_3/dusting_clothing.wav"
+    play sound "/alley_chase_3/dusting_clothing.mp3"
 
     "You squint back down at the little paw prints, the trail stopping at a wall."
 
@@ -567,7 +567,7 @@ label alley_chase_3:
     with dissolve
 
     $ renpy.music.set_volume(0.05, delay=1.5, channel='music')
-    play sound "/sfx/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.mp3" fadein 0.2
     mc "Oh!"
     
 
@@ -584,7 +584,7 @@ label alley_chase_3:
             play sound "/morning_rush_1/deep_breath.wav" volume 0.75 fadein 0.2
 
             "You steel yourself with a shivering inhale, shedding your coat and letting the extra bulk fall onto the ground."
-            play sound2 "/alley_chase_3/take_off_jacket.wav" volume 1.5
+            play sound2 "/alley_chase_3/take_off_jacket.mp3" volume 1.5
 
             mc "It's only a creepy opening in a dark alley, what could go wrong?"
             mc "(Please don't get stuck...)"
@@ -599,7 +599,7 @@ label alley_chase_3:
     "You begin to squeeze your frame through the gap."
     
     scene shot gwen_squeeze
-    play sound "/alley_chase_3/alley_squeeze.wav" loop 
+    play sound "/alley_chase_3/alley_squeeze.mp3" loop 
     with dissolve
 
     menu:
@@ -634,11 +634,11 @@ label alley_chase_3:
     mc "Hold on, Charlie—!"
 
     stop sound fadeout 0.5
-    play sound2 "/alley_chase_3/alley_shove.wav"
+    play sound2 "/alley_chase_3/alley_shove.mp3"
 
     pause 0.5
 
-    play sound2 "/alley_chase_3/falling_carpet.wav" volume 0.75 fadein 0.75
+    play sound2 "/alley_chase_3/falling_carpet.mp3" volume 0.75 fadein 0.75
     scene black
     with flash
 
@@ -662,7 +662,7 @@ label alley_chase_3:
 
     mc "Huh?"
 
-    play sound3 "/sfx/whoosh1.wav"
+    play sound3 "/sfx/whoosh1.mp3"
     show shot beginning_transition with dissolve
     "Before you can take another step, the colourful vortex ramps up violently, seemingly sucking you in with no effort."
 
@@ -676,7 +676,7 @@ label alley_chase_3:
             play sound "/sfx/whoosh_magic.mp3"
             mc "{w=0.5}AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH!"
             pause 0.5
-            play sound4 "/sfx/whoosh3.wav"
+            play sound4 "/sfx/whoosh3.mp3"
             pause 0.25 
             
             pass
@@ -693,7 +693,7 @@ label welcome_to_wonderland_4:
 
     pause 0.5
     stop ambient fadeout 1.0
-    play sound "/welcome_to_wonderland_4/fallplop1.wav"
+    play sound "/welcome_to_wonderland_4/fallplop1.mp3"
     with flash
 
     pause 0.75
@@ -719,14 +719,14 @@ label welcome_to_wonderland_4:
             play ambient "/ambient/delirium.mp3" fadein 1.0
             scene bg wonderland_dark with eyesopen
             
-            play sound "/welcome_to_wonderland_4/standing_up.wav" 
+            play sound "/welcome_to_wonderland_4/standing_up.mp3" 
             "You scramble up to your feet, dusting yourself off."
             pass
     
     pause 0.75
 
     stop ambient 
-    play sound2 "/sfx/suspense_reaction.wav" volume 0.5 fadein 0.25
+    play sound2 "/sfx/suspense_reaction.mp3" volume 0.5 fadein 0.25
     show black 
     with eyesclose
 
@@ -793,12 +793,12 @@ label meeting_charlie_5:
     $ cat_name = "???"
 
     stop music fadeout 1.5
-    play sound "/sfx/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.mp3" fadein 0.2
     with flash_charlie
 
     ch "{i}[player_name!u]{/i}?!"
 
-    play ambient "/ambient/comedy_sneaking.wav" fadein 0.5 loop
+    play ambient "/ambient/comedy_sneaking.mp3" fadein 0.5 loop
     "You whip around in the voice's direction immediately."
     
     mc "Who's there?!"
@@ -993,7 +993,7 @@ label meeting_charlie_5:
     ch "That's just the thing."
 
     stop music fadeout 0.5
-    play sound "/sfx/record_scratch.wav" fadein 0.2
+    play sound "/sfx/record_scratch.mp3" fadein 0.2
     ch "You can't be here with me, [player_name]."
 
     pause 0.75
@@ -1186,7 +1186,7 @@ label meeting_princess_6:
     
     scene bg blue_wonderland_dark with eyesopen
     pause 1.0
-    play sound "/sfx/twinkle1.wav" volume 0.75 fadein 0.5
+    play sound "/sfx/twinkle1.mp3" volume 0.75 fadein 0.5
     show princess surprise_both_hands 
     with dissolve
     pause 1.0
@@ -1227,7 +1227,7 @@ label meeting_princess_6:
     play sound "/meeting_charlie_5/clothing_rustle.wav" volume 0.4 fadein 0.25
     "Suddenly feeling even more out of place, you scramble up, dusting yourself off. You eye the massive pink doors looming above you."
 
-    play sound2 "/sfx/twinkle2.wav" volume 0.7 fadein 0.25
+    play sound2 "/sfx/twinkle2.mp3" volume 0.7 fadein 0.25
     show bg castle_exterior 
     with dissolve
 
@@ -1307,7 +1307,7 @@ label meeting_princess_6:
     pause 0.5
 
     $ renpy.music.set_volume(0.1, delay=1.0, channel="music")
-    play sound "/sfx/suspense_reaction.wav" volume 0.5
+    play sound "/sfx/suspense_reaction.mp3" volume 0.5
     show bg castle_exterior 
     with flash_princess
     
@@ -1343,7 +1343,7 @@ label meeting_princess_6:
     pr "How unbecoming."
 
 
-    play sound "/meeting_princess_6/heels_walking.wav"
+    play sound "/meeting_princess_6/heels_walking.mp3"
     pause 1.0
     stop sound fadeout 0.5
     show princess neutral_one_hand with dissolve
@@ -1358,7 +1358,7 @@ label meeting_princess_6:
     with flash_princess
     "She swivels toward the castle entrance, not even sparing another glance over her shoulder."
 
-    play sound "/meeting_princess_6/heels_walking.wav" loop
+    play sound "/meeting_princess_6/heels_walking.mp3" loop
     pr "Use the door knocker once you've come to your senses and someone will come fetch you."
     
     stop sound fadeout 3.0
@@ -1419,7 +1419,7 @@ label meeting_teddy_7:
     show teddy sprite with flash_teddy
     
     stop music fadeout 0.25
-    play sound "/sfx/comedic_jumpscare.wav"
+    play sound "/sfx/comedic_jumpscare.mp3"
     td "Sorry ma'am!"
 
     $ doll_name = "Floating Kid?!"
@@ -1512,7 +1512,7 @@ label meeting_teddy_7:
     td "Don't laugh at me! You're just like my friend, [player_name]!"
 
     $ renpy.music.set_volume(0.1, delay=0.25, channel="music")
-    play sound "/sfx/chime_glimmer.wav" fadein 0.3
+    play sound "/sfx/chime_glimmer.mp3" fadein 0.3
     scene bg wonderland_dark with flash_teddy
     "Something about his whiny tone rings more than a few bells."
 
@@ -1610,7 +1610,7 @@ label meeting_teddy_7:
     show teddy candy_hands with flash_teddy
     td "Now!"
 
-    play sound "/sfx/whoosh2.wav"
+    play sound "/sfx/whoosh2.mp3"
     hide teddy with dissolve
     stop sound fadeout 3.0
     "And just like when you were kids, Teddy takes off without warning, leaving you to catch up with him."
@@ -1631,7 +1631,7 @@ label meeting_teddy_7:
             stop sound 
             show bg green_wonderland_dark
             show teddy frown_tilt with flash_teddy
-            play sound "/sfx/chime_glimmer.wav" fadein 0.25
+            play sound "/sfx/chime_glimmer.mp3" fadein 0.25
             pause 0.5
 
             show teddy smile
@@ -1674,7 +1674,7 @@ label point_of_no_return:
     scene bg blue_wonderland_dark with fade
 
     $ renpy.music.set_volume(0.01, delay=0.75, channel="music")
-    play sound "/sfx/chime_glimmer.wav" 
+    play sound "/sfx/chime_glimmer.mp3" 
     show charlie neutral_hood 
     with flash_charlie
     ch "...!"
@@ -1863,7 +1863,7 @@ label final_choice:
                 "Are you sure?"
                 "Yes.":
                     $ renpy.music.set_volume(0.15, delay=0.5, channel="ambient")
-                    play sound "/sfx/magic_shimmer.wav"
+                    play sound "/sfx/magic_shimmer.mp3"
                     pause 0.5
                     "Your ending has been written."
                     pause 2.0
@@ -1892,7 +1892,7 @@ label final_choice:
                 "Are you sure?"
                 "Yes.":
                     $ renpy.music.set_volume(0.15, delay=0.5, channel="ambient")
-                    play sound "/sfx/magic_shimmer.wav"
+                    play sound "/sfx/magic_shimmer.mp3"
                     pause 0.5
                     "Your ending has been written."
                     pause 2.0
@@ -1920,7 +1920,7 @@ label final_choice:
                 "Are you sure?"
                 "Yes.":
                     $ renpy.music.set_volume(0.15, delay=0.5, channel="ambient")
-                    play sound "/sfx/magic_shimmer.wav"
+                    play sound "/sfx/magic_shimmer.mp3"
                     pause 0.5
                     "Your ending has been written."
                     pause 2.0
@@ -1952,7 +1952,7 @@ label princess_route_8:
     play sound "/princess_route_8/castle_knock.wav"
     with dissolve
     "One firm thump of the door-knocker is enough to echo through the gates."
-    play sound "/princess_route_8/castle_door_open.wav"
+    play sound "/princess_route_8/castle_door_open.mp3"
     "Almost instantly, there's a scramble of panicked rustling from within. You're ushered inside not even a moment after the doors open."
 
     scene bg castle_interior_coveredmirror with fade
@@ -1964,15 +1964,15 @@ label princess_route_8:
     pause 1.0
 
     show bg castle_interior_coveredmirror_dark with dissolve
-    play sound "/meeting_princess_6/heels_walking.wav" loop
+    play sound "/meeting_princess_6/heels_walking.mp3" loop
     
     pause 1.0
-    play sound2 "/princess_route_8/door_slam.wav" volume 0.35
+    play sound2 "/princess_route_8/door_slam.mp3" volume 0.35
     with flash_princess
 
     mc "...!"
 
-    play sound3 "/sfx/twinkle1.wav" volume 0.75 fadein 0.5
+    play sound3 "/sfx/twinkle1.mp3" volume 0.75 fadein 0.5
     show princess smile_one_hand with dissolve
     stop sound fadeout 3.0
 
@@ -1998,13 +1998,13 @@ label princess_route_8:
 
     pr "And you will have your very own room here! How exciting."
     
-    play sound "/sfx/record_scratch.wav" fadein 0.5
+    play sound "/sfx/record_scratch.mp3" fadein 0.5
     $ renpy.music.set_volume(0.0, delay=0.25, channel="music")
     "You blink in confusion."
 
     mc "Oh, I’m just visiting for the day."
 
-    play sound "/meeting_princess_6/heels_walking.wav" volume 0.75
+    play sound "/meeting_princess_6/heels_walking.mp3" volume 0.75
     play sound2 "/morning_rush_1/blanket_shuffling2.wav" loop 
     show princess smile with dissolve
 
@@ -2078,7 +2078,7 @@ label princess_route_8:
     with dissolve
     
     pause 0.25
-    play sound2 "/sfx/chime_glimmer.wav" volume 0.65
+    play sound2 "/sfx/chime_glimmer.mp3" volume 0.65
     show mirror sprite at zoom_out with flash_princess
 
     pause 0.75
@@ -2106,7 +2106,7 @@ label princess_route_8:
 
     pr "Well, put it on then!"
     
-    play sound "/meeting_princess_6/heels_walking.wav" volume 0.5
+    play sound "/meeting_princess_6/heels_walking.mp3" volume 0.5
 
     "She leaves the dress in your hands, strolling over to the door."
 
@@ -2115,7 +2115,7 @@ label princess_route_8:
 
     pr "Don’t keep me waiting too long~"
 
-    play sound "/princess_route_8/gentle_door.wav"
+    play sound "/princess_route_8/gentle_door.mp3"
     "With a rustle of silk, the door closes with a gentle click—"
     "and she's gone."
 
@@ -2129,7 +2129,7 @@ label princess_route_8:
     
     "You glance over at the closed door, knowing the Princess waits behind it."
     
-    play sound "/princess_route_8/getting_dressed.wav"
+    play sound "/princess_route_8/getting_dressed.mp3"
     mc "Just hurry up, [player_name]. Stop overthinking."
     mc "(She wouldn't think twice about this.)"
 
@@ -2142,7 +2142,7 @@ label princess_route_8:
     
     mc "This is kind of pretty, I think. Maybe I should put a little more effort in the mornings."
     pause 1.0
-    play sound "/princess_route_8/knock_gentle.wav"
+    play sound "/princess_route_8/knock_gentle.mp3"
 
     "A dainty knock sounds on the other side of the door."
 
@@ -2150,7 +2150,7 @@ label princess_route_8:
 
     show bg castle_interior_nomirror with dissolve
     show princess neutral with dissolve
-    play sound "/meeting_princess_6/heels_walking.wav" volume 0.65 fadein 0.5
+    play sound "/meeting_princess_6/heels_walking.mp3" volume 0.65 fadein 0.5
 
     "Stepping back inside, the Princess looks you over." 
 
@@ -2167,7 +2167,7 @@ label princess_route_8:
 
     show bg castle_interior_nomirror_dark
     hide princess 
-    play sound "/meeting_princess_6/heels_walking.wav" volume 0.65 fadein 0.5
+    play sound "/meeting_princess_6/heels_walking.mp3" volume 0.65 fadein 0.5
     with dissolve
 
     "She steps in front of you, blocking your view of the mirror while throwing the cover back on."
@@ -2200,7 +2200,7 @@ label princess_route_8:
     show bg castle_interior_coveredmirror_darker with dissolve
     hide princess with dissolve
 
-    play sound "/princess_route_8/makeup_face.wav" volume 1.5 fadein 0.5
+    play sound "/princess_route_8/makeup_face.mp3" volume 1.5 fadein 0.5
     pause 1.5
 
     pr "We’ll just have to give you a little makeup, {w=0.85}fill in those gaunt cheeks."
@@ -2227,8 +2227,8 @@ label princess_route_8:
     show princess smile_one_hand
     pr "We’ll have your nails done of course—there’s absolutely no room for sloppiness."
 
-    play sound "/princess_route_8/tinkering.wav" fadein 0.7
-    play sound2 "/princess_route_8/awful_saw.wav" volume 1.5 fadein 2.0
+    play sound "/princess_route_8/tinkering.mp3" fadein 0.7
+    play sound2 "/princess_route_8/awful_saw.mp3" volume 1.5 fadein 2.0
     show bg castle_interior_coveredmirror_evendarker
     hide princess with dissolve
 
@@ -2253,7 +2253,7 @@ label princess_route_8:
     pr "Now, for a finishing touch:"
 
     $ renpy.music.set_volume(0.2, delay=3.0, channel="music")
-    play sound "/meeting_princess_6/heels_walking.wav" volume 0.5 fadein 2.0
+    play sound "/meeting_princess_6/heels_walking.mp3" volume 0.5 fadein 2.0
     show bg castle_interior_coveredmirror_neardarkest 
     hide princess with dissolve
 
@@ -2274,7 +2274,7 @@ label princess_route_8:
 
     pr "{w=0.75}{i}Ours{/i} now."
 
-    play sound "/princess_route_8/lipgloss.wav" volume 3.0 fadein 0.25
+    play sound "/princess_route_8/lipgloss.mp3" volume 3.0 fadein 0.25
     pause 0.85
     show princess lipstick_smear with dissolve
 
@@ -2284,7 +2284,7 @@ label princess_route_8:
 
     pr "Aren’t you glad you decided to stay~?"
 
-    play sound "/princess_route_8/horror_shrill.wav" fadein 1.5
+    play sound "/princess_route_8/horror_shrill.mp3" fadein 1.5
     $ renpy.music.set_volume(0.9, delay=1.5, channel="music")
     show mc princess_3 at princess_filter 
     with dissolve
@@ -2303,7 +2303,7 @@ label princess_route_8:
 
     pause 0.75
 
-    play sound "/sfx/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.mp3" fadein 0.2
     show princess surprise_both_hands
     with flash_princess
 
@@ -2315,16 +2315,16 @@ label princess_route_8:
     show bg castle_interior_coveredmirror_darkest with dissolve
     hide princess with dissolve
 
-    play sound "/princess_route_8/tool_start.wav" volume 0.8 fadein 1.5
+    play sound "/princess_route_8/tool_start.mp3" volume 0.8 fadein 1.5
     pr "Oh, we still have much left to do!"
     pause 0.5
 
-    play sound2 "/princess_route_8/whirring.wav" volume 1.4 fadein 0.5 loop
+    play sound2 "/princess_route_8/whirring.mp3" volume 1.4 fadein 0.5 loop
     pr "Let’s make sure we fix those pesky, sad, and gray eyebags you have." 
     pause 0.5
     $ renpy.music.set_volume(0.0, delay=5.0, channel="sound2")
     pr "Maybe sharpen those cheekbones!"
-    play sound3 "/princess_route_8/buzzsaw.wav" volume 0.45 fadein 1.0 loop 
+    play sound3 "/princess_route_8/buzzsaw.mp3" volume 0.45 fadein 1.0 loop 
     pause 2.0
 
     show princess surprise_one_hand with dissolve
@@ -2336,12 +2336,12 @@ label princess_route_8:
     show princess neutral with dissolve
     pause 1.5
 
-    play sound4 "/sfx/comedic_jumpscare.wav" fadein 0.2
+    play sound4 "/sfx/comedic_jumpscare.mp3" fadein 0.2
     show mc princess_4 at princess_filter with flash
 
     mc "Whatever you say!" 
 
-    play sound "/princess_route_8/tinkering.wav" fadein 0.7
+    play sound "/princess_route_8/tinkering.mp3" fadein 0.7
     play sound "/princess_route_8/painful_screech.mp3" volume 0.35 fadein 3.0 loop
     mc "We have all the time in the world here now."
     $ renpy.music.set_volume(1.0, delay=1.5, channel="sound2")
@@ -2395,7 +2395,7 @@ label teddy_route_8:
     
     $ renpy.music.set_volume(0.05, delay=0.5, channel="music")
 
-    play sound "/teddy_route_8/little_boy_whiny_cry.wav" volume 0.2 fadein 0.5 loop
+    play sound "/teddy_route_8/little_boy_whiny_cry.mp3" volume 0.2 fadein 0.5 loop
     show teddy frown_tilt with dissolve
 
     td "[player_name] is taking so long..."
@@ -2422,7 +2422,7 @@ label teddy_route_8:
     td "Look—!"
     td "{i}SNIFFLE{/i}"
 
-    play sound2 "/teddy_route_8/candy_dropping.wav" volume 0.5 fadein 0.5 loop 
+    play sound2 "/teddy_route_8/candy_dropping.mp3" volume 0.5 fadein 0.5 loop 
     td "Even my tears turn into candy when I'm sad, \nso nothing stays forever bad!"
 
     td "So why didn't you come baaaaaack, [player_name]?!?! {w=0.85}WAAAAAA"
@@ -2472,7 +2472,7 @@ label teddy_route_8:
     td "That's right!"
     td "Now we can play together forever and ever!!!"
 
-    play sound "/teddy_route_8/cotton.wav" 
+    play sound "/teddy_route_8/cotton.mp3" 
     "You laugh, patting him on his soft, plush head."
     mc "Forever's a pretty long time, Teddy, but I suppose I can stay a bit longer."
 
@@ -2482,7 +2482,7 @@ label teddy_route_8:
     td "Plus, you'll never grow old with all this—"
 
     show teddy candy_hands with flash_teddy
-    play sound "/sfx/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.mp3" fadein 0.2
     pause 0.5
     td "CANDY!"
 
@@ -2491,7 +2491,7 @@ label teddy_route_8:
     show bg green_wonderland_dark 
     with dissolve
     
-    play sound "/teddy_route_8/pinata_candy.wav" volume 0.6
+    play sound "/teddy_route_8/pinata_candy.mp3" volume 0.6
 
     "You watch in astonishment as Teddy tosses heaps of candy in your direction, watching them land at your feet."
     
@@ -2505,7 +2505,7 @@ label teddy_route_8:
     "You bite back the urge to ask him if he can even eat candy."
     "Instead, you pick up a piece, unwrap it and plop it into your mouth."
 
-    play sound "/sfx/twinkle2.wav" fadein 0.5
+    play sound "/sfx/twinkle2.mp3" fadein 0.5
     mc "...!"
     stop sound fadeout 1.5
 
@@ -2570,7 +2570,7 @@ label teddy_route_8:
     "His laughter rises as he copies you, throwing adult responsibilities he probably does not have to the wind."
     
     stop music fadeout 3.5
-    play sound "/teddy_route_8/long_shimmer.wav" volume 0.7 fadein 2.0
+    play sound "/teddy_route_8/long_shimmer.mp3" volume 0.7 fadein 2.0
     "You can't help but simply laugh along with him, letting the wind carry your worries away in the sweet, sweet air."
     pause 2.0
     stop sound fadeout 3.0
@@ -2580,7 +2580,7 @@ label teddy_route_8:
 
     $ renpy.music.set_volume(0.4, delay=1.0, channel="music")
     pause 0.5
-    play sound "/teddy_route_8/boy_laugh_1.wav" fadein 1.0
+    play sound "/teddy_route_8/boy_laugh_1.mp3" fadein 1.0
     "Time flies when you're with Teddy, lively days blending into beautiful nights."
 
     td "Even the sky changes whenever you want!"
@@ -2622,7 +2622,7 @@ label teddy_route_8:
 
     $ renpy.music.set_volume(0.5, delay=1.0, channel="music")
     pause 0.5
-    play sound "/teddy_route_8/boy_laugh_2.wav" fadein 1.0 
+    play sound "/teddy_route_8/boy_laugh_2.mp3" fadein 1.0 
 
     $ renpy.music.set_volume(0.3, delay=0.5, channel="music")
     td "Aren't they pretty, [player_name]?"
@@ -2651,7 +2651,7 @@ label teddy_route_8:
     play music "/bgm/teddy_end_song_2.mp3" volume 0.75 fadein 3.5
 
     scene shot teddy_3 with fade
-    play sound "/teddy_route_8/child_cackle.wav" fadein 1.0
+    play sound "/teddy_route_8/child_cackle.mp3" fadein 1.0
 
     td "What are you waiting for, [player_name]?!"
     td "Let's go to more places! The further we go, the more fun we have!" 
@@ -2728,7 +2728,7 @@ label teddy_route_8:
     "Nowadays, it's impossible to tell if even the sunrise or sunset is real."
     "It's only the same games, in the same places, every single minute of every hour of every would-be day."
     
-    play ambient "/teddy_route_8/eerie_whispers.wav" volume 0.5 fadein 1.0 loop
+    play ambient "/teddy_route_8/eerie_whispers.mp3" volume 0.5 fadein 1.0 loop
     td "Why don't you want to play with me anymore?!"
     td "I thought you wanted to forget all that stupid adult stuff and have fun all day long."
 
@@ -2827,7 +2827,7 @@ label charlie_route_8:
 
     show charlie angry
     play sound "/charlie_route_8/cat_hiss.wav" volume 1.5
-    play sound2 "/sfx/cartoon_surprised.wav" fadein 1.0
+    play sound2 "/sfx/cartoon_surprised.mp3" fadein 1.0
     $ renpy.music.set_volume(0.00, delay=0.35, channel="music")
     with flash_charlie
     ch "!!!"
@@ -2892,7 +2892,7 @@ label charlie_route_8:
             $ charlie_bad_2 = True
 
             $ renpy.music.set_volume(0.0, delay=0.25, channel="music")
-            play sound "/sfx/suspense_reaction.wav"  
+            play sound "/sfx/suspense_reaction.mp3"  
             show charlie neutral_one_hand with flash_charlie
 
             mc "Dammit, Charlie!"
@@ -2990,7 +2990,7 @@ label charlie_route_8:
                             ch "This isn't a joke, [player_name]!"
 
                             $ renpy.music.set_volume(0.15, delay=0.1, channel="music")
-                            play sound "/sfx/suspense_reaction.wav" volume 0.5
+                            play sound "/sfx/suspense_reaction.mp3" volume 0.5
 
                             mc "IT ISN'T A JOKE TO ME!"
                             mc "Having you back is NOT a joke to me!"
@@ -3118,7 +3118,7 @@ label charlie_route_8:
     ch "Snap out of it, [player_name]."
     ch "You’re not supposed to be here, this isn’t a place for you."
 
-    play sound "/sfx/suspense_reaction.wav" 
+    play sound "/sfx/suspense_reaction.mp3" 
     show charlie neutral with flash_charlie
     mc "STOP SAYING THAT!"
     "You finally lose your cool, snapping at Charlie as your heart breaks in two."
@@ -3341,7 +3341,7 @@ label charlie_route_8:
     hide charlie with dissolve 
     "Charlie slowly begins to pull away from you as your senses start tingling with sparks."
 
-    play sound "/sfx/chime_glimmer.wav"
+    play sound "/sfx/chime_glimmer.mp3"
     stop ambient fadeout 0.5
 
     show bg blue_wonderland_broken with flash_charlie
@@ -3400,12 +3400,12 @@ label charlie_good_9:
     mc "{w=1.5}I'll never, ever forget you."
 
     $ renpy.music.set_volume(0.65, delay=0.4, channel="music")
-    play sound "/sfx/chime_glimmer.wav"
+    play sound "/sfx/chime_glimmer.mp3"
     ch "...!"
 
     pause 0.75
 
-    play ambient "/sfx/final_shimmer.wav" fadein 1.0 loop
+    play ambient "/sfx/final_shimmer.mp3" fadein 1.0 loop
     $ renpy.music.set_volume(0.4, delay=0.5, channel="music")
 
     show charlie smile with dissolve
@@ -3423,7 +3423,7 @@ label charlie_good_9:
 
     ch "Goodbye, [player_name]."
 
-    play sound "/ambient/whoosh_ambient.wav" fadein 1.0 loop
+    play sound "/ambient/whoosh_ambient.mp3" fadein 1.0 loop
     "You feel a force pulling the two of you apart."
 
     $ renpy.music.set_volume(1, delay=1.0, channel="music")
@@ -3461,7 +3461,7 @@ label charlie_good_9:
     "Somehow, even in the darkness,"
     "it still feels like magic."
 
-    play sound2 "/sfx/whoosh3.wav" volume 1.3
+    play sound2 "/sfx/whoosh3.mp3" volume 1.3
     stop ambient 
     stop sound fadeout 1.0
     scene black with flash
@@ -3565,7 +3565,7 @@ label charlie_good_9:
 
     "You retreat to the kitchen to grab a bin for the rest of the shards and hair on the floor."
 
-    play sound "/sfx/chime_glimmer.wav" fadein 0.2
+    play sound "/sfx/chime_glimmer.mp3" fadein 0.2
     show shot cat_food with dissolve 
     "Instead, your foot nudges Charlie's old food bowl."
     
@@ -3648,7 +3648,7 @@ label charlie_bad_9:
     scene bg blue_wonderland_twisted_dark with dissolve
     pause 1.0
 
-    play sound "/sfx/suspense_reaction.wav"
+    play sound "/sfx/suspense_reaction.mp3"
     show overlay   
     show charlie grab 
     with flash_charlie
@@ -3680,7 +3680,7 @@ label charlie_bad_9:
     pause 0.5
 
     $ renpy.music.set_volume(0.3, delay=0.25, channel="music")
-    play sound "/sfx/suspense_reaction.wav" fadein 0.2
+    play sound "/sfx/suspense_reaction.mp3" fadein 0.2
     show charlie angry
     with flash_charlie
     ch "Are you serious?!"
@@ -3725,7 +3725,7 @@ label charlie_bad_9:
     ch "You can't mean that..."
 
     play sound "mirror_break.wav" fadein 0.4
-    play ambient "/ambient/whoosh_ambient.wav" fadein 0.8 loop
+    play ambient "/ambient/whoosh_ambient.mp3" fadein 0.8 loop
     scene bg blue_wonderland_broken with flash
     mc "But I do!"
 
@@ -3743,7 +3743,7 @@ label charlie_bad_9:
     ch "I'm sorry—"
 
     stop ambient
-    play sound "/sfx/comedic_jumpscare.wav" fadein 0.3
+    play sound "/sfx/comedic_jumpscare.mp3" fadein 0.3
     $ renpy.music.set_volume(0.0, delay=0, channel="music")
 
     show charlie shy 
@@ -3872,7 +3872,7 @@ label charlie_bad_9:
     ch "(I hope you'll find it in your heart to forgive me, someday.)"
 
     hide charlie with dissolve
-    play ambient "/ambient/whoosh_ambient.wav" fadein 1.0 loop
+    play ambient "/ambient/whoosh_ambient.mp3" fadein 1.0 loop
     ch "{w=1.0}(...In the real world.)"
     $ renpy.music.set_volume(0.8, delay=2.5, channel="music")
     pause 1.0
@@ -3893,7 +3893,7 @@ label charlie_bad_9:
     "Until you lose even that."
 
     stop ambient fadeout 0.1
-    play sound "/sfx/whoosh2.wav" volume 2.5
+    play sound "/sfx/whoosh2.mp3" volume 2.5
     hide shot 
     hide bg
     with flash
@@ -3906,7 +3906,7 @@ label charlie_bad_9:
     play sound "/morning_rush_1/phone_vibrate.wav" loop volume 0.5
     play sound2 "/morning_rush_1/phone_alarm.wav" loop volume 1.5
 
-    play sound3 "/sfx/suspense_reaction.wav" fadein 0.4
+    play sound3 "/sfx/suspense_reaction.mp3" fadein 0.4
     scene bg ending_bedroom_dark with flash
     
     mc "GAH!"
