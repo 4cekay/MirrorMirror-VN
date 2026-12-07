@@ -1,27 +1,28 @@
-2026-12-03 18:26:56 UTC
+2026-12-03 20:04:51 UTC
 Windows-11-10.0.26300-SP0
 Ren'Py 8.6.2.26112614
 
-Early init took 51 ms
-Loading error handling took 23 ms
-Loading script took 145 ms
-Loading save slot metadata took 44 ms
+Early init took 98 ms
+Loading error handling took 46 ms
+Loading script took 551 ms
+Loading save slot metadata took 30 ms
 Loading persistent took 0 ms
-Running init code took 66 ms
-Loading analysis data took 3 ms
-Analyze and compile ATL took 1 ms
-Reloading save slot metadata took 19 ms
-Dump and make backups took 49 ms
+Running init code took 60 ms
+Loading analysis data took 0 ms
+Analyze and compile ATL took 8 ms
+Reloading save slot metadata took 12 ms
+Backing up script files to 'C:\\Users\\kacey\\AppData\\Roaming/RenPy/backups\\313_Wonderland':
+Dump and make backups took 40 ms
 Cleaning cache took 0 ms
-Making clean stores took 0 ms
-Initial gc took 29 ms
+Making clean stores took 1 ms
+Initial gc took 63 ms
 nvdrs: Loaded, about to disable thread optimizations.
 nvdrs: Disabled thread optimizations.
-Creating interface object took 186 ms
-Init translation took 1 ms
+Creating interface object took 276 ms
+Init translation took 0 ms
 Cleaning stores took 0 ms
-Load screen analysis took 5 ms
-Analyze screens took 1 ms
-Save screen analysis took 0 ms
-Save pyanalysis took 0 ms
+Load screen analysis took 0 ms
+Analyze screens took 16 ms
+Save screen analysis took 8 ms
+Save pyanalysis took 8 ms
 Save bytecode took 0 ms
